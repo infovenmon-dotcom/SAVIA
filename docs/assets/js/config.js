@@ -27,6 +27,10 @@ window.SAVIA_CONFIG = {
   metaPixelId: "1137867945797162",
   tiktokPixelId: "",
   clarityId: "zh8uxpbb67",
+  /* Google Ads: se rellena al crear la cuenta (Herramientas → Conversiones → etiqueta).
+     googleAdsId = "AW-XXXXXXXXXX"; googleAdsCompraLabel = la parte tras la "/" del send_to. */
+  googleAdsId: "",
+  googleAdsCompraLabel: "",
 
   /* PRODUCTOS AGOTADOS (sin stock) — lista rápida
      Pon aquí los "handle" de los productos sin stock. Esos mostrarán la etiqueta

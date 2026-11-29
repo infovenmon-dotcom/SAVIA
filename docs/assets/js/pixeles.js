@@ -19,7 +19,9 @@
   var META = String(CFG.metaPixelId || '').trim();
   var TT = String(CFG.tiktokPixelId || '').trim();
   var CLARITY = String(CFG.clarityId || '').trim(); // mapas de calor y grabaciones anónimas
-  if (!META && !TT && !CLARITY) return;           // sin IDs: no hacemos nada
+  var GADS = String(CFG.googleAdsId || '').trim();          // AW-XXXXXXXXXX
+  var GADS_COMPRA = String(CFG.googleAdsCompraLabel || '').trim(); // etiqueta de la conversión "Compra"
+  if (!META && !TT && !CLARITY && !GADS) return;  // sin IDs: no hacemos nada
 
   var CLAVE = 'savia_cookies';                    // 'si' | 'no'
   function leer() { try { return localStorage.getItem(CLAVE); } catch (e) { return null; } }
@@ -56,6 +58,20 @@
     }(window, document, 'ttq');
   }
 
+  /* Google Ads (gtag): solo con consentimiento, igual que Meta. Mide la compra
+     como conversión para saber qué anuncios de Shopping venden de verdad. */
+  function cargarGoogleAds() {
+    if (!GADS || window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GADS);
+    document.head.appendChild(s);
+    window.gtag('js', new Date());
+    window.gtag('config', GADS);
+  }
+
   /* Envía un evento a los píxeles (o lo guarda hasta que haya consentimiento). */
   function enviar(nombre, datos) {
     if (!activo) { cola.push([nombre, datos]); if (cola.length > 20) cola.shift(); return; }
@@ -70,6 +86,11 @@
         var mapaTT = { ver: 'ViewContent', carrito: 'AddToCart', pago: 'InitiateCheckout', compra: 'CompletePayment', alta: 'SubmitForm' };
         if (mapaTT[nombre]) window.ttq.track(mapaTT[nombre], datos);
         if (nombre === 'alta') window.ttq.track('CompleteRegistration', datos);
+      }
+      if (window.gtag && GADS) {
+        if (nombre === 'compra' && GADS_COMPRA) window.gtag('event', 'conversion', { send_to: GADS + '/' + GADS_COMPRA, value: datos.value || 0, currency: 'EUR' });
+        else if (nombre === 'carrito') window.gtag('event', 'add_to_cart', { value: datos.value || 0, currency: 'EUR' });
+        else if (nombre === 'pago') window.gtag('event', 'begin_checkout', { value: datos.value || 0, currency: 'EUR' });
       }
     } catch (e) { /* los píxeles nunca deben romper la tienda */ }
   }
@@ -89,7 +110,7 @@
   function activar() {
     if (activo) return;
     activo = true;
-    cargarMeta(); cargarTikTok(); cargarClarity();
+    cargarMeta(); cargarTikTok(); cargarClarity(); cargarGoogleAds();
     var c = cola; cola = [];
     c.forEach(function (x) { enviar(x[0], x[1]); });
   }
