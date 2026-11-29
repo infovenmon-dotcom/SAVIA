@@ -2560,8 +2560,8 @@ const ENVIOS_PROGRAMADOS = [
   { id: 'bf-lanzamiento', cuando: '2026-11-20T08:00:00+01:00' },
   { id: 'bf-domingo', cuando: '2026-11-22T10:00:00+01:00' },
   { id: 'bf-viernes', cuando: '2026-11-27T09:00:00+01:00' },
-  { id: 'bf-ultimos', cuando: '2026-11-29T10:00:00+01:00' },
-  { id: 'bf-horas', cuando: '2026-11-30T18:00:00+01:00', hasta: '2026-12-01T00:00:00+01:00' },
+  { id: 'bf-ultimos', cuando: '2026-11-29T10:00:00+01:00', hasta: '2026-11-30T12:00:00+01:00' },
+  { id: 'bf-horas', cuando: '2026-11-30T17:00:00+01:00', hasta: '2026-12-01T00:00:00+01:00', loteCron: 34 },
 ];
 
 /* ---------- Sorteo Black Friday ----------
@@ -2720,7 +2720,7 @@ async function revisarProgramados(env, ahora = Date.now()) {
 }
 
 /* Manda una tanda del primer trabajo de la cola. */
-async function procesarCola(env) {
+async function procesarCola(env, desdeCron = false) {
   if (!env.SAVIA_KV || !hayEmail(env)) return { ok: false };
   let jobs = []; try { jobs = JSON.parse(await env.SAVIA_KV.get('colajobs')) || []; } catch { jobs = []; }
   if (!jobs.length) return { ok: true, vacia: true };
@@ -2750,7 +2750,10 @@ async function procesarCola(env) {
     try { ctxBF = { prods: await cargarCatalogoCompleto(env.PRODUCTS_URL), cfg: await getConfig(env) }; } catch (e) { console.error('ctx bf-domingo', e); }
   }
   let n = 0;
-  while (job.pos < job.emails.length && n < COLA_LOTE) {
+  /* Campañas con prisa (loteCron): desde el temporizador se mandan tandas más
+     grandes para que salgan todos en ~1 h. Desde las visitas, siempre la normal. */
+  const tope = (desdeCron && prog && prog.loteCron) || COLA_LOTE;
+  while (job.pos < job.emails.length && n < tope) {
     const quedaResend = hayResend && cupo.resend < CUPO_DIA.resend;
     const quedaBrevo = hayBrevo && cupo.brevo < CUPO_DIA.brevo;
     if (!quedaResend && !quedaBrevo) break; // cupo del día agotado: sigue mañana
@@ -4045,7 +4048,7 @@ export default {
       if (!frecuente && new Date().getUTCDay() === 0) { const t = await tareasSemanales(env); if (!t.yaHecho) return; }
       await env.SAVIA_KV.put('cola:ultima', String(Date.now()), { expirationTtl: 86400 });
       await revisarProgramados(env);
-      await procesarCola(env);
+      await procesarCola(env, frecuente);
       if (frecuente && new Date(Date.now()).getUTCMinutes() < 15) await recuperarPagosAMedias(env);
     })().catch((e) => console.error('cron:', e)));
   },
