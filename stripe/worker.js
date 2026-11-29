@@ -2561,6 +2561,7 @@ const ENVIOS_PROGRAMADOS = [
   { id: 'bf-domingo', cuando: '2026-11-22T10:00:00+01:00' },
   { id: 'bf-viernes', cuando: '2026-11-27T09:00:00+01:00' },
   { id: 'bf-ultimos', cuando: '2026-11-29T10:00:00+01:00' },
+  { id: 'bf-horas', cuando: '2026-11-30T18:00:00+01:00', hasta: '2026-12-01T00:00:00+01:00' },
 ];
 
 /* ---------- Sorteo Black Friday ----------
@@ -2710,7 +2711,8 @@ async function tareasSemanales(env) {
 async function revisarProgramados(env, ahora = Date.now()) {
   for (const p of ENVIOS_PROGRAMADOS) {
     const t = Date.parse(p.cuando);
-    if (ahora < t || ahora > t + 36 * 3600 * 1000) continue;
+    const fin = p.hasta ? Date.parse(p.hasta) : t + 36 * 3600 * 1000;
+    if (ahora < t || ahora > fin) continue;
     if (await env.SAVIA_KV.get('programado:' + p.id)) continue;
     await env.SAVIA_KV.put('programado:' + p.id, String(ahora), { expirationTtl: 120 * 86400 });
     await _encolar(env, p.id, await nlDestinatarios(env));
@@ -2725,6 +2727,12 @@ async function procesarCola(env) {
   const id = jobs[0];
   let job; try { job = JSON.parse(await env.SAVIA_KV.get('colajob:' + id)); } catch { job = null; }
   if (!job) { await env.SAVIA_KV.put('colajobs', JSON.stringify(jobs.slice(1))); return { ok: true, descartado: id }; }
+  /* Correos con fecha de caducidad (p. ej. "acaba hoy"): lo que no haya salido a tiempo ya no se manda. */
+  const prog = ENVIOS_PROGRAMADOS.find(x => x.id === job.tpl);
+  if (prog && prog.hasta && Date.now() >= Date.parse(prog.hasta)) {
+    await env.SAVIA_KV.put('colajobs', JSON.stringify(jobs.slice(1)));
+    return { ok: true, caducado: id, enviados: job.pos, total: job.emails.length };
+  }
   const dia = new Date(Date.now()).toISOString().slice(0, 10);
   let cupo = {}; try { cupo = JSON.parse(await env.SAVIA_KV.get('cupo:' + dia)) || {}; } catch { cupo = {}; }
   cupo.resend = cupo.resend || 0; cupo.brevo = cupo.brevo || 0;
@@ -2823,7 +2831,8 @@ async function recuperarPagosAMedias(env) {
 /* Bloque del sorteo de 3 tarjetas regalo (pedidos del 20 al 30 de noviembre). */
 function _bloqueSorteoTarjetas(utm, tipo) {
   const grande = tipo === 'bf-viernes';
-  const cierre = tipo === 'bf-ultimos' ? '<p style="margin:6px 0 0"><strong>Último día para participar: lunes 30 a las 23:59.</strong></p>' : '';
+  const cierre = tipo === 'bf-ultimos' ? '<p style="margin:6px 0 0"><strong>Último día para participar: lunes 30 a las 23:59.</strong></p>'
+    : tipo === 'bf-horas' ? '<p style="margin:6px 0 0"><strong>⏳ Solo hasta hoy a las 23:59.</strong></p>' : '';
   return `<div style="border:${grande ? 2 : 1}px solid #E0B83A;border-radius:12px;padding:${grande ? '18px' : '14px 16px'};margin:18px 0;background:#fffaf0;text-align:center">` +
     `<div style="font-size:12px;letter-spacing:2px;color:#9a7a14;font-weight:800">🎁 COMPRA Y PARTICIPA</div>` +
     `<p style="margin:6px 0 0;font-size:${grande ? 20 : 16}px"><strong>Sorteamos 3 tarjetas regalo</strong> entre todos los pedidos del 20 al 30 de noviembre.</p>` +
@@ -2924,6 +2933,14 @@ function construirCorreoBF(tipo, unsub, enlaceAcceso, ganador, ctx) {
       cierre: 'Si estabas pensando en los regalos de Navidad, este es el momento. El envío es gratis desde 20&nbsp;€.',
       boton: 'Ver la tienda', ruta: '/tienda.html',
     },
+    'bf-horas': {
+      subject: '⏳ Últimas horas: el Black Friday y el sorteo acaban hoy a las 23:59',
+      antetitulo: 'Últimas horas · hoy hasta las 23:59',
+      titulo: 'Esta noche se acaba',
+      intro: 'Hoy a las 23:59 termina el Black Friday de Savia de Alma: <strong>−20 % en toda la tienda + 4×3</strong>, hasta un <strong>40 % menos</strong>. Mañana vuelven los precios de siempre.',
+      cierre: 'Si tenías algo en mente (para ti o para regalar en Navidad), es ahora. Envío gratis desde 20&nbsp;€.',
+      boton: 'Aprovechar antes de las 23:59', ruta: '/tienda.html',
+    },
   }[tipo] || null;
   const t = T || {};
   // Ejemplo real: 4 champús de 10,99 € → 4×3 (paga 3) y −20 %.
@@ -2944,7 +2961,7 @@ function construirCorreoBF(tipo, unsub, enlaceAcceso, ganador, ctx) {
     `<span style="text-decoration:line-through;color:#999">43,96&nbsp;€</span> → <strong style="font-size:20px;color:#1D6B50">${ej}&nbsp;€</strong><br><span style="color:#777;font-size:12px">4×3 + −20 % · un 40 % menos</span></td></tr></table>` +
     (tipo === 'bf-domingo' ? _bloquePreciosBF(ctx, utm) : '') +
     (tipo === 'bf-viernes' ? _bloquePreciosBF(ctx, utm, ['champu-romero-quina', 'jabon-rosa-mosqueta', 'exfoliante-cafe-coco', 'limpiador-facial-rosa-mosqueta'], 'Ideas para ti (o para regalar), ya rebajadas:') : '') +
-    (tipo === 'bf-domingo' || tipo === 'bf-ultimos' ? _bloqueSorteoTarjetas(utm, tipo) : '') +
+    (tipo === 'bf-domingo' || tipo === 'bf-ultimos' || tipo === 'bf-horas' ? _bloqueSorteoTarjetas(utm, tipo) : '') +
     `<p>${t.cierre}</p>` +
     (tipo === 'bf-acceso'
       ? `<div style="border:1px solid #E0B83A;border-radius:10px;padding:14px 16px;margin:16px 0;background:#fffaf0;text-align:center">` +
@@ -3002,7 +3019,7 @@ async function manejarNewsletter(request, env, cors) {
   }
   if (accion === 'prueba_bf') {
     const to = body.to || env.ORDER_EMAIL_TO;
-    const tipo = ['bf-acceso', 'bf-recordatorio', 'bf-lanzamiento', 'bf-domingo', 'bf-viernes', 'bf-ultimos'].includes(body.tipo) ? body.tipo : 'bf-acceso';
+    const tipo = ['bf-acceso', 'bf-recordatorio', 'bf-lanzamiento', 'bf-domingo', 'bf-viernes', 'bf-ultimos', 'bf-horas'].includes(body.tipo) ? body.tipo : 'bf-acceso';
     const ctxBF = (tipo === 'bf-domingo' || tipo === 'bf-viernes') ? { prods: await cargarCatalogoCompleto(env.PRODUCTS_URL), cfg: await getConfig(env) } : null;
     const token = await nlToken(to, env);
     const { subject, html } = construirCorreoBF(tipo, nlWorker(env) + '/unsubscribe?e=' + encodeURIComponent(to) + '&amp;t=' + token, accesoUrl(to, await accesoToken(to, env), tipo), await env.SAVIA_KV.get('sorteo:ganador'), ctxBF);
