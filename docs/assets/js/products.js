@@ -87,7 +87,7 @@ window.SAVIA_DATA = {
         "natural",
         "vegano"
       ],
-      "price": 10.99,
+      "price": 10.25,
       "sku": "SDA-CH-CAFEINA",
       "type": "Champú",
       "collection": "champus",
@@ -140,7 +140,7 @@ window.SAVIA_DATA = {
         "lavanda",
         "vegano"
       ],
-      "price": 10.99,
+      "price": 10.25,
       "sku": "SDA-CH-INDIGO",
       "type": "Champú",
       "collection": "champus",
@@ -193,7 +193,7 @@ window.SAVIA_DATA = {
         "brillo",
         "vegano"
       ],
-      "price": 10.99,
+      "price": 10.25,
       "sku": "SDA-CH-CACAO",
       "type": "Champú",
       "collection": "champus",
@@ -245,7 +245,7 @@ window.SAVIA_DATA = {
         "sal marina",
         "vegano"
       ],
-      "price": 10.99,
+      "price": 10.25,
       "sku": "SDA-CH-BETAINA",
       "type": "Champú",
       "collection": "champus",
@@ -298,7 +298,7 @@ window.SAVIA_DATA = {
         "purificante",
         "vegano"
       ],
-      "price": 10.99,
+      "price": 10.25,
       "sku": "SDA-CH-MATCHA",
       "type": "Champú",
       "collection": "champus",
@@ -351,7 +351,7 @@ window.SAVIA_DATA = {
         "anticaida",
         "vegano"
       ],
-      "price": 10.99,
+      "price": 10.25,
       "sku": "SDA-CH-CEBOLLA",
       "type": "Champú",
       "collection": "champus",
@@ -404,7 +404,7 @@ window.SAVIA_DATA = {
         "piel sensible",
         "vegano"
       ],
-      "price": 10.99,
+      "price": 10.25,
       "sku": "SDA-CH-AVENA",
       "type": "Champú",
       "collection": "champus",
@@ -457,7 +457,7 @@ window.SAVIA_DATA = {
         "anticaida",
         "vegano"
       ],
-      "price": 10.99,
+      "price": 10.25,
       "sku": "SDA-CH-ROMERO",
       "type": "Champú",
       "collection": "champus",
@@ -511,7 +511,7 @@ window.SAVIA_DATA = {
         "dermatitis",
         "vegano"
       ],
-      "price": 10.99,
+      "price": 10.25,
       "sku": "SDA-CH-CADE",
       "type": "Champú",
       "collection": "champus",
@@ -565,7 +565,7 @@ window.SAVIA_DATA = {
         "exclusivo web",
         "vegano"
       ],
-      "price": 10.99,
+      "price": 10.25,
       "sku": "SDA-CH-BARBA",
       "type": "Champú",
       "collection": "afeitado",
@@ -617,7 +617,7 @@ window.SAVIA_DATA = {
         "piel sensible",
         "vegano"
       ],
-      "price": 9.99,
+      "price": 8.99,
       "sku": "SDA-JAB-CBD",
       "type": "Jabones",
       "collection": "jabones",
@@ -669,7 +669,7 @@ window.SAVIA_DATA = {
         "antiseptico",
         "vegano"
       ],
-      "price": 9.99,
+      "price": 8.99,
       "sku": "SDA-JAB-NARANJA",
       "type": "Jabones",
       "collection": "jabones",
@@ -720,7 +720,7 @@ window.SAVIA_DATA = {
         "eczema",
         "vegano"
       ],
-      "price": 9.99,
+      "price": 8.99,
       "sku": "SDA-JAB-BORRAJA",
       "type": "Jabones",
       "collection": "jabones",
@@ -768,7 +768,7 @@ window.SAVIA_DATA = {
         "piel sensible",
         "vegano"
       ],
-      "price": 9.99,
+      "price": 8.99,
       "sku": "SDA-JAB-KARITE",
       "type": "Jabones",
       "collection": "jabones",
@@ -820,7 +820,7 @@ window.SAVIA_DATA = {
         "antiacne",
         "vegano"
       ],
-      "price": 9.99,
+      "price": 8.99,
       "sku": "SDA-JAB-ARBOLTE",
       "type": "Jabones",
       "collection": "jabones",
@@ -871,7 +871,7 @@ window.SAVIA_DATA = {
         "antimanchas",
         "vegano"
       ],
-      "price": 9.99,
+      "price": 8.99,
       "sku": "SDA-JAB-ROSAMOSQ",
       "type": "Jabones",
       "collection": "jabones",
@@ -923,7 +923,7 @@ window.SAVIA_DATA = {
         "elasticidad",
         "vegano"
       ],
-      "price": 9.99,
+      "price": 8.99,
       "sku": "SDA-JAB-ARGAN",
       "type": "Jabones",
       "collection": "jabones",
@@ -975,7 +975,7 @@ window.SAVIA_DATA = {
         "floral",
         "vegano"
       ],
-      "price": 9.99,
+      "price": 8.99,
       "sku": "SDA-JAB-MONOI",
       "type": "Jabones",
       "collection": "jabones",
@@ -1026,7 +1026,7 @@ window.SAVIA_DATA = {
         "piel grasa",
         "vegano"
       ],
-      "price": 9.99,
+      "price": 8.99,
       "sku": "SDA-JAB-PEPITAUVA",
       "type": "Jabones",
       "collection": "jabones",
@@ -1078,7 +1078,7 @@ window.SAVIA_DATA = {
         "piel grasa",
         "vegano"
       ],
-      "price": 9.99,
+      "price": 8.99,
       "sku": "SDA-JAB-CARBON",
       "type": "Jabones",
       "collection": "jabones",
@@ -1130,7 +1130,7 @@ window.SAVIA_DATA = {
         "seborregulador",
         "vegano"
       ],
-      "price": 9.99,
+      "price": 8.99,
       "sku": "SDA-JAB-AZUFRE",
       "type": "Jabones",
       "collection": "jabones",
@@ -1182,7 +1182,7 @@ window.SAVIA_DATA = {
         "antiseptico",
         "vegano"
       ],
-      "price": 9.99,
+      "price": 8.99,
       "sku": "SDA-JAB-LAVANDA",
       "type": "Jabones",
       "collection": "jabones",
@@ -1234,7 +1234,7 @@ window.SAVIA_DATA = {
         "piel seca",
         "vegano"
       ],
-      "price": 9.99,
+      "price": 8.99,
       "sku": "SDA-JAB-AGUACATE",
       "type": "Jabones",
       "collection": "jabones",
@@ -2124,7 +2124,7 @@ window.SAVIA_DATA = {
         "sensible",
         "natural"
       ],
-      "price": 9.99,
+      "price": 8.99,
       "sku": "SDA-JAB-LECHECABRA",
       "type": "Jabón artesanal",
       "collection": "jabones",
@@ -2176,7 +2176,7 @@ window.SAVIA_DATA = {
         "sensible",
         "natural"
       ],
-      "price": 10.99,
+      "price": 8.99,
       "sku": "SDA-JAB-LECHEBURRA",
       "type": "Jabón artesanal",
       "collection": "jabones",
@@ -2232,7 +2232,7 @@ window.SAVIA_DATA = {
         "vegano",
         "natural"
       ],
-      "price": 9.99,
+      "price": 8.99,
       "sku": "SDA-JAB-ARROZ",
       "type": "Jabón artesanal",
       "collection": "jabones",
