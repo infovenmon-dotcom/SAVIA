@@ -754,10 +754,7 @@ function iniciarBannerRotativo() {
   if (Date.now() >= Date.parse('2026-11-10T00:00:00+01:00') && Date.now() < Date.parse('2026-11-20T00:00:00+01:00')) return;
   const slides = [
     b.innerHTML.trim(),
-    (Date.now() < Date.parse('2026-11-09T23:59:59+01:00')
-      ? '🖤 <strong>BLACK FRIDAY</strong> · 🎁 <span class="bp-extra">Sorteamos una caja con 4 productos · </span><a class="banner-envio" style="text-decoration:none" href="/sorteo/?utm_source=web_banner">Participa en el sorteo</a>'
-      : '🖤 <strong>BLACK FRIDAY</strong> <span class="bp-extra">· ¿Quieres saber lo que hemos preparado? </span><span class="banner-envio" style="cursor:pointer" onclick="window.abrirRegalo&&abrirRegalo()">Apúntate y entérate antes</span>'),
-    '👋 <span class="bp-extra">¿Aún no nos conoces? Te lo ponemos fácil: </span><strong>10&nbsp;% en tu 1.ª compra</strong> <span class="banner-envio">+ jabonera y bolsa de sisal de regalo 🎁</span>',
+    '👋 <span class="bp-extra">¿Es tu primera compra? </span><strong>10&nbsp;% de descuento</strong> <span class="banner-envio" style="cursor:pointer" onclick="window.abrirRegalo&&abrirRegalo()">apuntándote a la newsletter →</span>',
   ];
   if (slides.length < 2) return;
   let i = 0;

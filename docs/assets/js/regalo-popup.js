@@ -88,7 +88,7 @@
     c.className = 'rg-cinta';
     c.innerHTML = (enSorteo()
         ? '<button class="rg-cinta-b" type="button" aria-label="Participa en el sorteo de una caja regalo con 4 productos">🎁 <b>SORTEO</b> · PARTICIPA</button>'
-        : (enAcceso() ? '<button class="rg-cinta-b" type="button" aria-label="El Black Friday ya ha empezado para suscriptores: apúntate y recibe tu acceso">🖤 <b>BLACK FRIDAY YA</b> · HASTA −40 %</button>' : '<button class="rg-cinta-b" type="button" aria-label="Apúntate: acceso anticipado al Black Friday, 10 % y regalo en tu primer pedido">🖤 <b>BLACK FRIDAY</b> · ENTÉRATE</button>')) +
+        : (enAcceso() ? '<button class="rg-cinta-b" type="button" aria-label="El Black Friday ya ha empezado para suscriptores: apúntate y recibe tu acceso">🖤 <b>BLACK FRIDAY YA</b> · HASTA −40 %</button>' : '<button class="rg-cinta-b" type="button" aria-label="¿Es tu primera compra? Apúntate a la newsletter y llévate un 10 % de descuento">🎁 <b>¿PRIMERA COMPRA?</b> · −10 %</button>')) +
       '<button class="rg-cinta-x" type="button" aria-label="Ocultar la oferta">×</button>';
     document.body.appendChild(c);
     document.body.classList.add('con-cinta');
@@ -112,7 +112,7 @@
     var d = document.createElement('div');
     d.className = 'rg-fondo'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', enSorteo() ? 'Sorteo de una caja regalo' : 'Regalo de bienvenida');
     d.innerHTML =
-      '<div class="rg-caja rg-negro">' +
+      '<div class="rg-caja' + (enSorteo() || enAcceso() ? ' rg-negro' : '') + '">' +
         '<button class="rg-x" type="button" aria-label="Cerrar">×</button>' +
         (enSorteo() ?
         '<div class="rg-pedir">' +
@@ -135,27 +135,38 @@
           (tienda ? '<button class="rg-btn rg-seguir" type="button" style="background:#222;color:#E0B83A;width:100%">Seguir comprando</button>' : '<a class="rg-btn" href="tienda.html" style="background:#222;color:#E0B83A">Ir a la tienda</a>') +
         '</div>'
         :
+        (enAcceso() ?
         '<div class="rg-pedir">' +
-          (enAcceso() ? '<p class="rg-bf-s">🖤 YA HA EMPEZADO · SOLO SUSCRIPTORES</p>' : '<p class="rg-bf-s">🖤 SE ACERCA</p>') +
+          '<p class="rg-bf-s">🖤 YA HA EMPEZADO · SOLO SUSCRIPTORES</p>' +
           '<div class="rg-bf">Black<br>Friday</div>' +
-          (enAcceso() ? '<h2 class="rg-tit">Hasta −40 %, 10 días antes que nadie</h2>' : '<h2 class="rg-tit">¿Quieres saber lo que hemos preparado?</h2>') +
-          (enAcceso() ? '<p class="rg-sub">Nuestros suscriptores ya tienen abierto el Black Friday: <strong>−20 % en todo + 4×3</strong>. Apúntate y <strong>te enviamos tu acceso al momento</strong> a tu correo.</p>' : '<p class="rg-sub">Apúntate y <strong>entérate antes que nadie</strong>: los suscriptores entran con <strong>acceso anticipado</strong>.</p>') +
-          (enAcceso() ? '' : (
-            '<hr class="rg-sep">' +
-          '<p class="rg-sub" style="margin-top:4px">Y si quieres probarnos ya, en tu <strong>primer pedido</strong> te regalamos:</p>' +
-          '<div class="rg-imgs"><img src="assets/img/products/jabonera-bambu.jpg" alt="Jabonera de bambú"><span class="rg-plus">+</span><img src="assets/img/products/esponja-exfoliante.jpg" alt="Bolsa de sisal"></div>' +
-          '<p class="rg-diez"><b>4×3</b> siempre en todos los productos<br>y <b>−10 %</b> en tu primer pedido</p>'
-          )) +
-          '<form class="rg-form"><input type="email" name="email" required placeholder="Tu email" autocomplete="email" inputmode="email"><button type="submit">' + (enAcceso() ? 'Quiero mi acceso' : 'Apuntarme') + '</button></form>' +
+          '<h2 class="rg-tit">Hasta −40 %, 10 días antes que nadie</h2>' +
+          '<p class="rg-sub">Nuestros suscriptores ya tienen abierto el Black Friday: <strong>−20 % en todo + 4×3</strong>. Apúntate y <strong>te enviamos tu acceso al momento</strong> a tu correo.</p>' +
+          '<form class="rg-form"><input type="email" name="email" required placeholder="Tu email" autocomplete="email" inputmode="email"><button type="submit">Quiero mi acceso</button></form>' +
           '<p class="rg-legal">Un correo a la semana, sin spam. Te das de baja cuando quieras. <a href="privacidad.html">Privacidad</a></p>' +
         '</div>' +
         '<div class="rg-ok">' +
           '<span class="rg-tag">✓ ¡HECHO!</span>' +
           '<div class="rg-bf" style="font-size:40px;margin-top:10px">Black Friday</div>' +
           '<h2 class="rg-tit">¡Ya estás dentro!</h2>' +
-          (enAcceso() ? '<p class="rg-sub"><strong>Mira tu correo:</strong> te acabamos de enviar tu enlace de acceso al Black Friday (si no lo ves, revisa Promociones o Spam).</p>' : '<p class="rg-sub">Te avisaremos del <strong>Black Friday antes que a nadie</strong>. Y si quieres probarnos ya, tu <strong>10 % está aplicado</strong> en el carrito y la jabonera + bolsa de sisal irán en tu primer pedido.</p>') +
+          '<p class="rg-sub"><strong>Mira tu correo:</strong> te acabamos de enviar tu enlace de acceso al Black Friday (si no lo ves, revisa Promociones o Spam).</p>' +
           (tienda ? '<button class="rg-btn rg-seguir" type="button">Seguir comprando</button>' : '<a class="rg-btn" href="tienda.html">Ir a la tienda</a>') +
-        '</div>') +
+        '</div>'
+        :
+        /* Bienvenida: primera compra → newsletter + 10 % (REGALATE10). */
+        '<div class="rg-pedir">' +
+          '<span class="rg-tag">🎁 BIENVENIDA</span>' +
+          '<h2 class="rg-tit">¿Es tu primera compra?</h2>' +
+          '<p class="rg-sub">Déjanos tu correo, te apuntas a nuestra newsletter y te llevas un <strong>10 % de descuento</strong> en tu primer pedido.</p>' +
+          '<p class="rg-diez"><b>−10 %</b> en tu primer pedido<br><span style="font-size:13px;color:#666">y además, el <b style="font-size:14px">4×3</b> de siempre en todos los productos</span></p>' +
+          '<form class="rg-form"><input type="email" name="email" required placeholder="Tu email" autocomplete="email" inputmode="email"><button type="submit">Quiero mi 10 %</button></form>' +
+          '<p class="rg-legal">Un correo a la semana, sin spam. Te das de baja cuando quieras. <a href="privacidad.html">Privacidad</a></p>' +
+        '</div>' +
+        '<div class="rg-ok">' +
+          '<span class="rg-tag">✓ ¡HECHO!</span>' +
+          '<h2 class="rg-tit">¡Bienvenida a Savia de Alma!</h2>' +
+          '<p class="rg-sub">Tu <strong>10 % ya está aplicado</strong> en el carrito. También te lo hemos enviado a tu correo (si no lo ves, revisa Promociones o Spam).</p>' +
+          (tienda ? '<button class="rg-btn rg-seguir" type="button">Seguir comprando</button>' : '<a class="rg-btn" href="tienda.html">Ir a la tienda</a>') +
+        '</div>')) +
       '</div>';
     document.body.appendChild(d);
     requestAnimationFrame(function () { d.classList.add('rg-on'); });

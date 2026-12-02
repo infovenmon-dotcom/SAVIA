@@ -646,9 +646,9 @@ const itemFeed = (p) => {
 ${imgs.slice(1, 10).map(i => `      <g:additional_image_link>${xml(i)}</g:additional_image_link>`).join('\n')}
       <g:availability>in_stock</g:availability>
       <g:price>${precio.toFixed(2)} EUR</g:price>
-      <g:sale_price>${rebajado.toFixed(2)} EUR</g:sale_price>
+${Date.now() < Date.parse(CAMPANA_FEED.hasta) ? `      <g:sale_price>${rebajado.toFixed(2)} EUR</g:sale_price>
       <g:sale_price_effective_date>${CAMPANA_FEED.desde}/${CAMPANA_FEED.hasta}</g:sale_price_effective_date>
-      <g:brand>Savia de Alma</g:brand>
+` : ''}      <g:brand>Savia de Alma</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
       <g:mpn>${xml(p.sku || p.handle)}</g:mpn>
