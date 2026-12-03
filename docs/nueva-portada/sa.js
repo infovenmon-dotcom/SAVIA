@@ -21,9 +21,9 @@ $('#revLead').textContent=`${fmtAvg} de media en ${allRv.length} opiniones de co
 
 /* ---------- tarjetas ---------- */
 function card(p,noTag){const a=avg(p);return `<article class="card">
- <div class="ph" data-open="${p.h}">${p.img[0]?`<img src="${p.img[0]}" alt="${esc(p.t)}" loading="lazy">`:''}${p.img[1]?`<img class="b" src="${p.img[1]}" alt="" loading="lazy">`:''}
- ${p.bs&&!noTag?'<span class="tag">Más vendido</span>':p.ex?'<span class="tag gold">Solo web</span>':''}${dto(p)?`<span class="tag dto">−${dto(p)} %</span>`:''}</div>
- <div class="bd"><h3 data-open="${p.h}">${esc(p.t.replace(/^(Champú Sólido|Jabón Artesanal|Desodorante Sólido|Acondicionador Sólido|Limpiador Facial Sólido)\s*/,'$1 ').trim())}</h3>
+ <a class="ph" href="/producto/${p.h}/" data-open="${p.h}">${p.img[0]?`<img src="${p.img[0]}" alt="${esc(p.t)}" loading="lazy">`:''}${p.img[1]?`<img class="b" src="${p.img[1]}" alt="" loading="lazy">`:''}
+ ${p.bs&&!noTag?'<span class="tag">Más vendido</span>':p.ex?'<span class="tag gold">Solo web</span>':''}${dto(p)?`<span class="tag dto">−${dto(p)} %</span>`:''}</a>
+ <div class="bd"><h3><a href="/producto/${p.h}/" data-open="${p.h}">${esc(p.t.replace(/^(Champú Sólido|Jabón Artesanal|Desodorante Sólido|Acondicionador Sólido|Limpiador Facial Sólido)\s*/,'$1 ').trim())}</a></h3>
  <div class="rt">${p.rv.length?`<i>★</i> ${a.toFixed(1).replace('.',',')} · ${p.rv.length} ${p.rv.length>1?'opiniones':'opinión'}`:esc(p.peso||p.cn)}</div>
  <div class="ft2">${pp(p)}<button class="add" data-add="${p.h}" aria-label="Añadir ${esc(p.t)}"${p.ok?'':' disabled title="Agotado"'}>+</button></div></div></article>`}
 
@@ -94,7 +94,7 @@ $('#kitsGrid').addEventListener('click',e=>{const b=e.target.closest('[data-kit]
 
 /* ---------- opiniones ---------- */
 const pick=allRv.filter(r=>r.t.length>50&&r.t.length<230&&/[áéíóúñ]/i.test(r.t)).sort((a,b)=>b.t.length-a.t.length).slice(0,9);
-$('#revs').innerHTML=pick.map(r=>`<div class="rev reveal"><span class="s">${'★'.repeat(r.r)}</span><p>«${esc(r.t)}»</p><small>${esc(r.n)} · <a data-open="${r.h}">${esc(r.t2)}</a></small></div>`).join('');
+$('#revs').innerHTML=pick.map(r=>`<div class="rev reveal"><span class="s">${'★'.repeat(r.r)}</span><p>«${esc(r.t)}»</p><small>${esc(r.n)} · <a href="/producto/${r.h}/" data-open="${r.h}">${esc(r.t2)}</a></small></div>`).join('');
 
 /* ---------- carrito: el de la web (cart.js), con su 4×3, envío, códigos y pago ---------- */
 function addCart(h,q=1,silent=false){if(!window.Carrito||!Carrito.vendible(h)){toast('Ahora mismo no está disponible');return}Carrito.añadir(h,q);const b=$('#cartbtn');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');if(!silent)toast(`Añadido: ${BY[h].t}`)}
