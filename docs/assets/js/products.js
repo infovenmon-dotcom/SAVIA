@@ -1800,7 +1800,7 @@ window.SAVIA_DATA = {
         "zero waste",
         "vegano"
       ],
-      "price": 11.99,
+      "price": 10.99,
       "sku": "SDA-AFEITAR-SOLID",
       "type": "Afeitado",
       "collection": "afeitado",
@@ -2072,7 +2072,7 @@ window.SAVIA_DATA = {
         "natural",
         "vegano"
       ],
-      "price": 11.99,
+      "price": 10.99,
       "sku": "SDA-CERA-PEINADO",
       "type": "Cera de peinado",
       "collection": "ceras",
