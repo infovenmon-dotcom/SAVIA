@@ -1,6 +1,7 @@
 /* Savia de Alma · portada nueva. Diseño en data.js/sa.css; precios, carrito y pago
    son los de la web (products.js + panel, cart.js, checkout.js). */
 (async()=>{
+try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)scrollTo(0,0)}catch(e){}
 /* Precios en vivo del panel (ofertas/tachados) antes de pintar; si tarda, seguimos con los locales. */
 if(typeof cargarConfigRemota==='function')await Promise.race([cargarConfigRemota(),new Promise(r=>setTimeout(r,2500))]);
 const WEB=(window.SAVIA_DATA&&SAVIA_DATA.products)||[];
@@ -156,7 +157,7 @@ const bloom=()=>{const lg=$('#lg');if(!lg)return;const R=lg.getBoundingClientRec
  $$('#lg .lg-dot').forEach((d,k)=>d.animate([{opacity:0,transform:'scale(0)'},{opacity:1,transform:'scale(1.4)',offset:.6},{opacity:1,transform:'none'}],{duration:450,delay:1250+k*45,easing:'ease-out',fill:'forwards'}));
  $('.lg-txt').animate([{opacity:1,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}],{duration:800,delay:1700,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'})};
 const intro=()=>{const ld=$('#loader'),fl=$('#falling'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
- if(reduce){ld.classList.add('out','gone');startHero();return}
+ if(reduce){ld.classList.add('out','gone');window.saviaIntroFin=Date.now();startHero();return}
  const leaves=$$('#lg .lg-leaf').sort(()=>Math.random()-.5);
  leaves.forEach((lf,k)=>setTimeout(()=>{const r=lf.getBoundingClientRect();const im=document.createElement('img');im.src=lf.src;im.alt='';
   Object.assign(im.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px'});fl.appendChild(im);lf.style.visibility='hidden';
@@ -166,7 +167,7 @@ const intro=()=>{const ld=$('#loader'),fl=$('#falling'),reduce=matchMedia('(pref
    {transform:`translate(${-dir*sw*.4}px,${fall}px) rotate(${rot}deg)`}],{duration:dur,easing:'cubic-bezier(.45,.05,.55,.95)',fill:'forwards'});
   a.onfinish=()=>im.remove()},k*190));
  setTimeout(()=>{ld.classList.add('out');startHero()},leaves.length*190+500);
- setTimeout(()=>ld.classList.add('gone'),leaves.length*190+2900)};
+ setTimeout(()=>{ld.classList.add('gone');window.saviaIntroFin=Date.now()},leaves.length*190+2900)};
 let introDone=false;const runIntro=()=>{if(introDone)return;introDone=true;intro()};
 Promise.race([Promise.all($$('#lg img').map(i=>i.decode().catch(()=>0))),new Promise(r=>setTimeout(r,2500))]).then(()=>{bloom();setTimeout(runIntro,3200)});setTimeout(runIntro,7000);
 /* champús por color */

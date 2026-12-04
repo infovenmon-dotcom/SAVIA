@@ -234,7 +234,9 @@
      carrito (131) y de la ficha (4000). Justo encima del boton de pagar.
      Ahora espera a que no haya nada abierto; cuando cierra, sale. */
   function hayAlgoAbierto() {
-    return !!document.querySelector('#panel-carrito.abierto, #panel-ficha.abierto, .rg-fondo');
+    // Portada: no tapar la intro del logo; esperar a que termine y dejar ver el inicio unos segundos.
+    if (document.getElementById('loader') && !(window.saviaIntroFin && Date.now() - window.saviaIntroFin > 6000)) return true;
+    return !!document.querySelector('#panel-carrito.abierto, #panel-ficha.abierto, #pm.on, .rg-fondo');
   }
   function intentar() {
     if (noMostrar || /admin\.html/.test(location.pathname)) return;
