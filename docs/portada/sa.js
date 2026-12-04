@@ -155,11 +155,12 @@ const bloom=()=>{const lg=$('#lg');if(!lg)return;const R=lg.getBoundingClientRec
  $$('#lg .lg-leaf').forEach((lf,k)=>{const r=lf.getBoundingClientRect(),dx=cxp-(r.left+r.width/2),dy=cyp-(r.top+r.height/2);
   lf.animate([{opacity:0,transform:`translate(${dx}px,${dy}px) scale(.05) rotate(-70deg)`},{opacity:1,transform:'translate(0,0) scale(1.12) rotate(6deg)',offset:.75},{opacity:1,transform:'none'}],{duration:800,delay:620+k*95,easing:'cubic-bezier(.25,.9,.3,1)',fill:'forwards'})});
  $$('#lg .lg-dot').forEach((d,k)=>d.animate([{opacity:0,transform:'scale(0)'},{opacity:1,transform:'scale(1.4)',offset:.6},{opacity:1,transform:'none'}],{duration:450,delay:1250+k*45,easing:'ease-out',fill:'forwards'}));
- $('.lg-txt').animate([{opacity:1,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}],{duration:800,delay:1700,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'})};
+ $('.lg-txt').animate([{opacity:1,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}],{duration:800,delay:1700,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'});{const rg=lg.querySelector('.lg-ring');if(rg)rg.animate([{opacity:0,transform:'rotate(-35deg) scale(.94)'},{opacity:1,transform:'none'}],{duration:900,delay:2000,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'})}};
 const unlock=()=>{document.documentElement.classList.remove('intro-lock');if(!location.hash)scrollTo(0,0)};
 const intro=()=>{const ld=$('#loader'),fl=$('#falling'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
  if(reduce){ld.classList.add('out','gone');window.saviaIntroFin=Date.now();unlock();startHero();return}
  const leaves=$$('#lg .lg-leaf').sort(()=>Math.random()-.5);
+ {const rg=$('#lg .lg-ring');if(rg){rg.getAnimations().forEach(a=>a.cancel());rg.animate([{opacity:1},{opacity:0}],{duration:900,delay:300,easing:'ease-out',fill:'forwards'})}}
  leaves.forEach((lf,k)=>setTimeout(()=>{const r=lf.getBoundingClientRect();const im=document.createElement('img');im.src=lf.src;im.alt='';
   Object.assign(im.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px'});fl.appendChild(im);lf.style.visibility='hidden';
   const dir=Math.random()<.5?-1:1,dur=3600+Math.random()*2200,fall=innerHeight-r.top+140,sw=60+Math.random()*120,rot=(240+Math.random()*420)*dir;
@@ -170,7 +171,7 @@ const intro=()=>{const ld=$('#loader'),fl=$('#falling'),reduce=matchMedia('(pref
  setTimeout(()=>{ld.classList.add('out');unlock();startHero()},leaves.length*190+500);
  setTimeout(()=>{ld.classList.add('gone');window.saviaIntroFin=Date.now()},leaves.length*190+2900)};
 let introDone=false;const runIntro=()=>{if(introDone)return;introDone=true;intro()};
-Promise.race([Promise.all($$('#lg img').map(i=>i.decode().catch(()=>0))),new Promise(r=>setTimeout(r,2500))]).then(()=>{bloom();setTimeout(runIntro,3200)});setTimeout(runIntro,7000);
+Promise.race([Promise.all($$('#lg img').map(i=>i.decode().catch(()=>0))),new Promise(r=>setTimeout(r,2500))]).then(()=>{bloom();setTimeout(runIntro,4300)});setTimeout(runIntro,8000);
 /* champús por color */
 const CH=Object.keys(COLS).map(h=>BY[h]).filter(Boolean);
 const pin=$('#colrPin'),colr=$('#colores');
