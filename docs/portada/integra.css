@@ -332,3 +332,10 @@ a.ph{display:block;color:inherit}
 .ft-in{grid-template-columns:1.6fr 1fr 1fr 1fr}
 @media(max-width:860px){.ft-in{grid-template-columns:1fr 1fr}}
 .ft p.ft-legal{max-width:1200px;width:100%;text-align:left}
+/* Logo más visible en la cabecera (sobre el vídeo) */
+.hd .logo{flex-shrink:0}
+.hd .logo img{width:58px;height:58px;min-width:58px}
+.hd:not(.sc) .logo img{filter:brightness(0) invert(1) drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+.hd:not(.sc) .logo span{text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.hd .logo span{display:block;font-size:1.25rem}
+@media(max-width:600px){.hd .logo img{width:56px;height:56px;min-width:56px}.hd .logo span{display:none}}
