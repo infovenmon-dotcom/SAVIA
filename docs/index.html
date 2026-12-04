@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Savia de Alma · Cosmética sólida natural</title>
-  <!-- deploy-check: SAVIA-2026-08-30 -->
-  <meta name="deploy-check" content="SAVIA-2026-08-30">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Savia de Alma · Cosmética sólida natural</title>
+    <meta name="deploy-check" content="SAVIA-2026-08-30">
 
   <meta name="description" content="Cosmética sólida natural, hecha a mano en España. Cruelty free, sin plástico, zero waste (con muchas opciones veganas). 4×3: llévate 4 y paga 3 (el de menor precio, gratis). Envío gratis desde 20 EUR.">
   <link rel="canonical" href="https://saviadealma.com/">
@@ -62,476 +61,223 @@
     ]
   }
   </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261029-2">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
-  <link rel="icon" type="image/png" sizes="96x96" href="assets/img/favicon-96.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <!-- Entrada del hero sin parpadeo: se oculta antes de pintar y Motion lo
-       revela; failsafe a 2s deja el hero visible aunque Motion no cargue. -->
-  <style>.js-anim .hero-inner > * { opacity: 0; transform: translateY(18px); }</style>
-  <script>(function(){var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){document.documentElement.classList.add('js-anim');setTimeout(function(){document.documentElement.classList.remove('js-anim');},2000);}})();</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#16291f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portada/sa.css?v=5">
+<link rel="stylesheet" href="/portada/integra.css?v=2">
+<link rel="preload" as="image" href="/portada/vid/bosque.jpg">
 </head>
 <body>
-  <main class="landing">
+<div class="loader" id="loader"><svg class="leafdraw" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 92 C50 70 50 40 50 10"/><path d="M50 60 C30 58 18 44 16 26 C34 28 46 40 50 60Z"/><path d="M50 44 C68 42 80 30 84 12 C66 14 54 26 50 44Z"/></svg><span>Savia de Alma</span></div>
 
-    <!-- Banner promo (siempre visible) -->
-    <div class="barra-fija">
-      <div class="banner-promo">
-        <strong>🎁 4×3 · LLÉVATE 4, PAGA 3</strong> <span class="bp-extra">(el de menor precio, gratis)</span> <span class="banner-envio">🚚 ENVÍO GRATIS desde 20&nbsp;€</span><span class="bp-extra"> · Solo en esta web</span>
-      </div>
-      <header class="cabecera">
-        <div class="cabecera-inner">
-          <a class="logo" href="index.html"><img class="logo-img" src="assets/img/logo-negro.png" alt="Savia de Alma"></a>
-          <nav class="nav-tienda menu-nec" aria-label="Menú principal">
-            <button class="mn-abrir" type="button" aria-expanded="false" aria-controls="mn-panel"><span class="mn-hamb" aria-hidden="true"></span>Menú</button>
-            <ul class="mn-lista" id="mn-panel">
-            <li><a class="mn-top" href="/tienda.html">Tienda</a></li>
-            <li class="mn-g">
-              <button class="mn-top" type="button" aria-expanded="false" aria-controls="mn-g0">Cabello</button>
-              <div class="mn-sub" id="mn-g0">
-                <div class="mn-col">
-                  <span class="mn-tit">Productos</span>
-                  <a href="/champu-solido/">Champús sólidos</a>
-                  <a href="/acondicionador-solido/">Acondicionadores</a>
-                  <a href="/producto/cera-peinado/">Cera de peinado</a>
-                </div>
-                <div class="mn-col">
-                  <span class="mn-tit">Según tu cabello</span>
-                  <a href="/encuentra-tu-ritual/?zona=cabello&amp;busca=graso">Graso</a>
-                  <a href="/encuentra-tu-ritual/?zona=cabello&amp;busca=seco">Seco o castigado</a>
-                  <a href="/encuentra-tu-ritual/?zona=cabello&amp;busca=fino">Fino o sin cuerpo</a>
-                  <a href="/encuentra-tu-ritual/?zona=cabello&amp;busca=caida">Anticaída</a>
-                  <a href="/encuentra-tu-ritual/?zona=cabello&amp;busca=canas">Canas o rubio</a>
-                  <a href="/encuentra-tu-ritual/?zona=cabello&amp;busca=sensible">Cuero cabelludo sensible</a>
-                  <a href="/encuentra-tu-ritual/?zona=cabello&amp;busca=rizado">Rizado</a>
-                </div>
-              </div>
-            </li>
-            <li class="mn-g">
-              <button class="mn-top" type="button" aria-expanded="false" aria-controls="mn-g1">Rostro</button>
-              <div class="mn-sub" id="mn-g1">
-                <div class="mn-col">
-                  <span class="mn-tit">Productos</span>
-                  <a href="/limpiador-facial-solido/">Limpiadores faciales</a>
-                  <a href="/producto/esponja-konjac/">Esponja de konjac</a>
-                </div>
-                <div class="mn-col">
-                  <span class="mn-tit">Según tu piel</span>
-                  <a href="/encuentra-tu-ritual/?zona=rostro&amp;busca=sensible">Sensible</a>
-                  <a href="/encuentra-tu-ritual/?zona=rostro&amp;busca=grasa">Mixta o grasa</a>
-                  <a href="/encuentra-tu-ritual/?zona=rostro&amp;busca=madura">Madura o apagada</a>
-                </div>
-              </div>
-            </li>
-            <li class="mn-g">
-              <button class="mn-top" type="button" aria-expanded="false" aria-controls="mn-g2">Cuerpo</button>
-              <div class="mn-sub" id="mn-g2">
-                <div class="mn-col">
-                  <span class="mn-tit">Productos</span>
-                  <a href="/jabon-artesanal/">Jabones artesanales</a>
-                  <a href="/exfoliante-corporal-solido/">Exfoliantes</a>
-                  <a href="/desodorante-solido/">Desodorantes</a>
-                  <a href="/espuma-depilacion-solida/">Depilación</a>
-                  <a href="/producto/sales-epsom-500/">Sales de Epsom</a>
-                </div>
-                <div class="mn-col">
-                  <span class="mn-tit">Según tu piel</span>
-                  <a href="/encuentra-tu-ritual/?zona=cuerpo&amp;busca=seca">Seca</a>
-                  <a href="/encuentra-tu-ritual/?zona=cuerpo&amp;busca=sensible">Sensible</a>
-                  <a href="/encuentra-tu-ritual/?zona=cuerpo&amp;busca=grasa">Grasa o con imperfecciones</a>
-                  <a href="/encuentra-tu-ritual/?zona=cuerpo&amp;busca=madura">Madura</a>
-                  <a href="/encuentra-tu-ritual/?zona=cuerpo&amp;busca=relax">Para relajarte</a>
-                </div>
-              </div>
-            </li>
-            <li class="mn-g">
-              <button class="mn-top" type="button" aria-expanded="false" aria-controls="mn-g3">Afeitado</button>
-              <div class="mn-sub" id="mn-g3">
-                <div class="mn-col">
-                  <span class="mn-tit">Productos</span>
-                  <a href="/afeitado-y-barba/">Afeitado y barba</a>
-                  <a href="/producto/champu-barba-carbon/">Champú para barba</a>
-                  <a href="/producto/kit-afeitado-completo/">Ritual de afeitado completo</a>
-                </div>
-              </div>
-            </li>
-            <li class="mn-g">
-              <button class="mn-top" type="button" aria-expanded="false" aria-controls="mn-g4">Rituales y regalos</button>
-              <div class="mn-sub" id="mn-g4">
-                <div class="mn-col">
-                  <span class="mn-tit">Rituales</span>
-                  <a href="/rituales/">Rituales de 4 productos</a>
-                  <a href="/encuentra-tu-ritual/">Encuentra tu ritual</a>
-                  <a href="/ritual-de-calma">Guía Ritual de Calma</a>
-                </div>
-                <div class="mn-col">
-                  <span class="mn-tit">Para regalar</span>
-                  <a href="/accesorios-zero-waste/">Accesorios</a>
-                  <a href="/producto/neceser-rosa/">Neceseres</a>
-                </div>
-              </div>
-            </li>
-            </ul>
-          </nav>
-          <a class="btn-regalo" href="#newsletter" onclick="irAlRegalo();return false;" aria-label="Eres nuevo: solicita tu regalo de bienvenida apuntandote a la newsletter">
-            🎁 <span class="br-largo">¿Eres nuevo? Solicita tu regalo</span><span class="br-corto">Tu regalo</span>
-          </a>
-          <button class="boton-carrito" onclick="abrirCarrito()">
-            🛒 <span class="carrito-contador oculto" data-carrito-contador>0</span>
-          </button>
-        </div>
-      </header>
-    </div>
+<div class="bar" id="bar"><span><b>4×3 en todo</b> · llévate 4, paga 3</span><span class="dot">•</span><span><b>Envío gratis</b> desde 20 €</span></div>
 
-    <!-- 1. HERO -->
-    <header class="hero hero-con-video">
-      <video class="hero-video" autoplay muted loop playsinline preload="auto"
-             poster="https://res.cloudinary.com/dvxfbfa7y/video/upload/so_0,q_auto,w_1280/hf_20260618_122931_8e567548-7836-4199-b8e9-5dafd75256c5_oyflta.jpg">
-        <source src="https://res.cloudinary.com/dvxfbfa7y/video/upload/q_auto,w_1280/hf_20260618_122931_8e567548-7836-4199-b8e9-5dafd75256c5_oyflta.webm" type="video/webm">
-        <source src="https://res.cloudinary.com/dvxfbfa7y/video/upload/q_auto,w_1280/hf_20260618_122931_8e567548-7836-4199-b8e9-5dafd75256c5_oyflta.mp4" type="video/mp4">
-      </video>
-      <div class="hero-overlay" aria-hidden="true"></div>
-      <button class="hero-sound" id="hero-sound" type="button" aria-label="Activar sonido" onclick="toggleHeroSound()">🔇</button>
-      <div class="hero-inner">
-        <h1 class="sr-only">Savia de Alma</h1>
-        <img class="hero-logo" src="assets/img/logo-blanco.png" alt="Savia de Alma">
-        <p class="hero-tagline">Naturaleza en estado puro</p>
-        <p class="hero-sub">Cosmética sólida natural, hecha a mano en España. Cruelty free, sin plásticos y con muchas opciones veganas.</p>
-        <a class="btn btn-primario" href="tienda.html">Descubre la tienda</a>
-        <div class="hero-badges">
-          <span>🌱 100% natural</span>
-          <span>🤲 Hecho a mano</span>
-          <span>♻️ Zero waste</span>
-          <span>🐰 Cruelty free</span>
-        </div>
-      </div>
-    </header>
+<header class="hd" id="hd">
+  <a href="#inicio" class="logo"><img src="/portada/img/logo-negro.webp" alt="Savia de Alma" width="44" height="44"><span>Savia de Alma</span></a>
+  <nav class="nav" id="nav">
+    <a href="#tienda">Tienda</a><a href="#test">Encuentra tu champú</a><a href="#kits">Kits</a><a href="#historia">Quiénes somos</a><a href="#opiniones">Opiniones</a>
+  </nav>
+  <button class="cartbtn" id="cartbtn" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg><span id="cartn" data-carrito-contador>0</span></button>
+  <button class="burger" id="burger" aria-label="Menú"><i></i><i></i></button>
+</header>
 
-    <!-- Banda de conversión (bajo el hero) -->
-    <section class="hero-promo">
-      <p class="eyebrow">🌿 Estrena tu rutina natural</p>
-      <h2>4×3: llévate 4, paga 3</h2>
-      <p class="hero-promo-sub">Combina tus champús, jabones, desodorantes y exfoliantes como prefieras.</p>
-      <div class="benefits">
-        <div class="benefit"><span class="ck">✓</span><span><b>Envío gratis</b> desde <span class="env-pill">20&nbsp;€</span> (Península y Baleares).</span></div>
-        <div class="benefit"><span class="ck">✓</span><span>Suscríbete a la <b>newsletter</b> y en tu <b>primer pedido</b>: <b>jabonera de bambú</b> + <b>bolsa de sisal</b> + <span class="env-pill">10 % de descuento</span>. <a class="apuntarme" href="#newsletter">Apuntarme gratis</a></span></div>
-      </div>
-      <a class="btn btn-primario" href="tienda.html">Comprar ahora</a>
-    </section>
-
-    <!-- 2. NUESTRA HISTORIA (storytelling de marca) -->
-    <section class="landing-seccion historia">
-      <span class="historia-hoja">🌿</span>
-      <h2>Nuestra historia</h2>
-      <p class="historia-intro">Savia de Alma nació del deseo profundo de volver a lo esencial: el cuidado auténtico de la piel y del planeta.</p>
-
-      <div class="historia-editorial">
-        <div class="he-row">
-          <div class="he-img"><img src="https://res.cloudinary.com/dvxfbfa7y/video/upload/so_0,q_auto,w_900/hf_20260618_122931_8e567548-7836-4199-b8e9-5dafd75256c5_oyflta.jpg" alt="Naturaleza viva" loading="lazy"></div>
-          <div class="he-text"><p>En un mundo acelerado, lleno de artificios y químicos agresivos, decidimos detenernos, escuchar a la naturaleza y rescatar la sabiduría de lo artesanal.</p></div>
-        </div>
-        <div class="he-row reverse">
-          <div class="he-img"><img src="assets/img/historia-taller.jpg" alt="Elaboración artesanal del jabón en el taller" loading="lazy"></div>
-          <div class="he-text"><p>En nuestro pequeño taller en España elaboramos cada jabón y champú sólido como se hacía antes: con calma, con manos que amasan, con fórmulas limpias que respiran verdad.</p></div>
-        </div>
-        <div class="he-row">
-          <div class="he-img"><img src="assets/img/historia-ritual.jpg" alt="Ritual sensorial de cuidado de la piel" loading="lazy"></div>
-          <div class="he-text"><p>Cada pieza es más que un producto: es un ritual sensorial que transforma la rutina diaria en un instante de belleza consciente.</p></div>
-        </div>
-      </div>
-
-      <p class="historia-valores">Creemos que el lujo no está en lo superficial, sino en lo esencial: en un cuidado respetuoso, responsable y honesto. Por eso todos nuestros productos son sostenibles, sin plásticos y cruelty free, hechos a mano con ingredientes nobles. La mayoría son, además, veganos (lo indicamos en cada ficha).</p>
-
-      <div class="historia-proceso">
-        <h3>Así lo hacemos</h3>
-        <div class="proceso-pasos">
-          <div class="paso"><span class="paso-ico">🌿</span><h4>Ingredientes nobles</h4><p>Aceites vegetales y activos naturales. Nada superfluo.</p></div>
-          <div class="paso"><span class="paso-ico">🤲</span><h4>Amasado a mano</h4><p>Cada pieza, elaborada con calma en nuestro taller.</p></div>
-          <div class="paso"><span class="paso-ico">⏳</span><h4>Curado lento</h4><p>Semanas de reposo para una textura noble y duradera.</p></div>
-          <div class="paso"><span class="paso-ico">🎁</span><h4>Envuelto a mano</h4><p>En papel kraft, sin plásticos. Listo para regalar(te).</p></div>
-        </div>
-      </div>
-
-      <p class="historia-cierre">Porque cuando el lujo es responsable, la belleza es infinita.</p>
-    </section>
-
-    <!-- Cita cinematografica sobre naturaleza -->
-    <section class="cita-cine">
-      <div class="cita-cine-overlay" aria-hidden="true"></div>
-      <blockquote>“Creamos tu momento de conexión.”</blockquote>
-    </section>
-
-    <!-- SOSTENIBILIDAD / IMPACTO -->
-    <section class="impacto">
-      <h2>Pequeños gestos, gran impacto</h2>
-      <p class="impacto-sub">Cosmética sólida que cuida tu piel y el planeta a partes iguales.</p>
-      <div class="impacto-grid">
-        <div class="impacto-item"><span class="impacto-num">0</span><span class="impacto-lbl">plásticos · zero waste</span></div>
-        <div class="impacto-item"><span class="impacto-num">+60</span><span class="impacto-lbl">lavados por pastilla</span></div>
-        <div class="impacto-item"><span class="impacto-num">×3</span><span class="impacto-lbl">botes de plástico evitados por unidad</span></div>
-        <div class="impacto-item"><span class="impacto-num">100%</span><span class="impacto-lbl">natural · cruelty free · hecho a mano</span></div>
-      </div>
-    </section>
-
-    <!-- 3. LOS MAS VENDIDOS -->
-    <section class="landing-seccion">
-      <h2>Los más vendidos</h2>
-      <div class="grid-productos" id="best-sellers"></div>
-    </section>
-
-    <!-- 4. POR QUE SAVIA DE ALMA -->
-    <section class="landing-seccion">
-      <h2>Por qué Savia de Alma</h2>
-      <div class="grid-beneficios">
-        <div class="beneficio"><div class="icono">🌱</div><h4>Ingredientes 100% naturales</h4></div>
-        <div class="beneficio"><div class="icono">🤲</div><h4>Hecho a mano en España</h4></div>
-        <div class="beneficio"><div class="icono">♻️</div><h4>Sin plástico · zero waste</h4></div>
-        <div class="beneficio"><div class="icono">🐰</div><h4>Cruelty free · Opciones veganas</h4></div>
-      </div>
-    </section>
-
-    <!-- 5. CATEGORIAS -->
-    <section class="landing-seccion">
-      <h2>Categorías</h2>
-      <div class="landing-categorias" id="landing-categorias"></div>
-    </section>
-
-    <!-- PARA REGALAR (o regalarte) -->
-    <section class="landing-seccion historia" id="regalar">
-      <span class="historia-hoja">🎁</span>
-      <h2>Ideal para regalar (o regalarte)</h2>
-      <p class="historia-intro">Todos los pedidos llegan en nuestra caja de regalo con lazo, sin coste añadido. Un detalle natural y cuidado, listo para sorprender.</p>
-      <div class="historia-editorial">
-        <div class="he-row">
-          <div class="he-img"><img src="assets/img/regalo-momento.jpg?v=1" alt="Una mujer emocionada recibe de regalo una caja de Savia de Alma" loading="lazy"></div>
-          <div class="he-text">
-            <p>Cada envío se presenta en nuestra <strong>caja de regalo con lazo de raso</strong>, pensada para que llegue como lo que es: <strong>un detalle especial</strong>.</p>
-            <p>Perfecto para <strong>sorprender a quien quieres</strong>… o para <strong>darte un capricho consciente</strong>. Tú eliges los productos y nosotros los preparamos con mimo.</p>
-            <a class="btn btn-primario btn-sm" href="tienda.html">Elegir mi regalo</a>
-          </div>
-        </div>
-        <div class="he-row reverse">
-          <div class="he-img"><img src="assets/img/caja-regalo.jpg?v=2" alt="Cajas de regalo de Savia de Alma en dos tamaños, con logo dorado y lazo" loading="lazy"></div>
-          <div class="he-text">
-            <p>Disponible en <strong>dos tamaños</strong> según tu pedido, siempre <strong>sin coste añadido</strong>. Caja blanca, logo dorado y lazo: presentación cuidada de principio a fin.</p>
-            <p class="nota">🌿 Natural por dentro y por fuera: sin plásticos, lista para regalar.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- RESEÑAS / TESTIMONIOS -->
-    <section class="landing-seccion resenas">
-      <h2>Lo que dicen nuestros clientes</h2>
-      <p class="resenas-media">★★★★★ <span>Reseñas reales de clientes verificados en Amazon</span></p>
-      <div class="resenas-grid">
-        <blockquote class="resena">
-          <div class="resena-estrellas">★★★★★</div>
-          <p>"Lo compro para mis hijos porque tienen psoriasis. Llevábamos años cambiando de champú… esto ha sido todo un milagro. No han vuelto a tener brotes desde que lo usamos."</p>
-          <cite>— Juan Antonio · Champú Cade de Enebro</cite>
-        </blockquote>
-        <blockquote class="resena">
-          <div class="resena-estrellas">★★★★★</div>
-          <p>"Hace rápidamente espuma, huele genial, te deja el pelo suave y EVITA EL AMARILLO en el pelo canoso. Fantástico descubrimiento."</p>
-          <cite>— Silvia · Champú Índigo y Lavanda</cite>
-        </blockquote>
-        <blockquote class="resena">
-          <div class="resena-estrellas">★★★★★</div>
-          <p>"Tengo marcas y este jabón las está suavizando poco a poco. La piel se siente más luminosa y uniforme. El aroma me encanta."</p>
-          <cite>— Cristina Leiva · Jabón Rosa Mosqueta</cite>
-        </blockquote>
-        <blockquote class="resena">
-          <div class="resena-estrellas">★★★★★</div>
-          <p>"Perfecto para piel seca y sensible. Desde la primera ducha notas la diferencia: mi piel está mucho más hidratada y el efecto dura horas."</p>
-          <cite>— YGA · Jabón Karité</cite>
-        </blockquote>
-        <blockquote class="resena">
-          <div class="resena-estrellas">★★★★★</div>
-          <p>"No deja manchas en la ropa, huele muy bien y no da picores. Cuida la piel. Me ha gustado mucho."</p>
-          <cite>— Esti · Desodorante Algodón</cite>
-        </blockquote>
-        <blockquote class="resena">
-          <div class="resena-estrellas">★★★★★</div>
-          <p>"Piel más luminosa desde la primera semana. Nunca había probado un jabón sólido que dejara la piel tan tonificada y con tanta vida. ¡Repetiré seguro!"</p>
-          <cite>— Carlos · Jabón Pepita de Uva</cite>
-        </blockquote>
-      </div>
-      <p class="resenas-cta"><a href="tienda.html">Ver todos los productos →</a></p>
-    </section>
-
-    <!-- PREGUNTAS FRECUENTES -->
-    <section class="landing-seccion faq">
-      <h2>Preguntas frecuentes</h2>
-      <div class="faq-lista">
-        <details>
-          <summary>¿Cuánto dura un champú o jabón sólido?</summary>
-          <p>Cada pastilla rinde <strong>más de 60 lavados</strong>: equivale a 2-3 botes de producto líquido. Dura mucho más de lo que imaginas.</p>
-        </details>
-        <details>
-          <summary>¿Cómo se usa y se conserva?</summary>
-          <p>Frótalo directamente sobre la piel o el cabello húmedos, o haz espuma entre las manos. Después, déjalo secar en una <strong>jabonera con drenaje</strong>, lejos del chorro directo de agua. Así te durará al máximo.</p>
-        </details>
-        <details>
-          <summary>¿Hacéis envíos? ¿Son gratis?</summary>
-          <p>Enviamos a toda España. <strong>Envío gratis a partir de 20 €</strong> de compra.</p>
-        </details>
-        <details>
-          <summary>¿Son veganos y cruelty free?</summary>
-          <p><strong>Todos son cruelty free</strong> (no testados en animales) y <strong>la gran mayoría son veganos</strong>. Solo algunos, como los jabones de leche de cabra o de burra, llevan ingredientes de origen animal; lo indicamos claramente en cada ficha. Registrados (CPNP), sin plásticos y hechos a mano en España, declarando el 100% de los ingredientes.</p>
-        </details>
-        <details>
-          <summary>¿Tenéis alguna promoción o regalo?</summary>
-          <p>Sí: siempre tienes nuestro <strong>4×3</strong> — llévate 4 y paga 3: por cada 4 productos, el de menor precio es <strong>gratis</strong>. Y en tu primer pedido te regalamos una <strong>jabonera de bambú + bolsa de sisal</strong> por hacerte cliente.</p>
-        </details>
-      </div>
-    </section>
-
-    <!-- NEWSLETTER -->
-    <section class="newsletter" id="newsletter">
-      <h2>Tu regalo de bienvenida + 10 %</h2>
-      <p>Apúntate a nuestra newsletter y llévate una <strong>jabonera de bambú</strong>, una <strong>bolsa de sisal</strong> y un <strong>10 % de descuento</strong> <strong>en tu primer pedido</strong>.</p>
-      <p style="margin-top:6px">Y cada domingo te escribimos con <strong>algo útil</strong> —nunca solo por vender:</p>
-      <ul style="list-style:none;padding:0;margin:12px auto 4px;max-width:540px;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:.95rem">
-        <li>💡 Consejos de cuidado</li>
-        <li>🌿 El ingrediente de la semana</li>
-        <li>❓ Mitos y verdades</li>
-        <li>♻️ Trucos sostenibles</li>
-        <li>💚 Historias del taller</li>
-      </ul>
-      <form class="newsletter-form" onsubmit="return suscribirNewsletter(event)">
-        <input type="email" name="email" required placeholder="Tu correo electrónico" aria-label="Tu correo electrónico">
-        <button class="btn btn-primario" type="submit">Solicitar mi regalo</button>
-      </form>
-      <p class="newsletter-ok" id="newsletter-ok" hidden>🌿 ¡Gracias! Revisa tu correo: te hemos enviado tu <strong>código de 10 %</strong> de bienvenida.</p>
-      <small>Un correo a la semana. Sin spam. Te das de baja cuando quieras.</small>
-    </section>
-
-    <!-- 5b. VUELVE A LO NATURAL -->
-    <section class="savia-final">
-      <div class="savia-bg" aria-hidden="true"></div>
-      <div class="savia-overlay" aria-hidden="true"></div>
-      <div class="savia-mist" aria-hidden="true"></div>
-      <h2>¿Y si la naturaleza tuviera todo lo que tu piel necesita?</h2>
-      <p class="savia-texto">La savia es la fuerza viva que nutre cada árbol. Esa misma esencia natural —sin plásticos, sin química de más— es la que late en cada pieza de Savia de Alma. Menos artificio, más naturaleza.</p>
-      <p class="savia-claim">Vuelve a lo natural.</p>
-      <a class="btn btn-primario" href="tienda.html">Descubre la gama</a>
-    </section>
-
-    <!-- 6. CTA FINAL -->
-    <section class="cta-final">
-      <h2>Vuelve a lo esencial</h2>
-      <p>Rituales de belleza consciente para tu piel y para el planeta.</p>
-      <a class="btn btn-primario btn-bloque" href="tienda.html">Ver toda la tienda</a>
-      <div class="redes" style="margin-top:22px">
-        <a href="https://www.instagram.com/savia_dealma" target="_blank" rel="noopener" aria-label="Instagram @savia_dealma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16Zm0 3.68A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84Zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4Zm6.41-10.4a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44Z"/></svg></a>
-        <a href="https://www.tiktok.com/@saviadealma" target="_blank" rel="noopener" aria-label="TikTok @saviadealma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07Z"/></svg></a>
-      </div>
-    </section>
-
-    <!-- CONTACTO -->
-    <section class="landing-seccion contacto" id="contacto">
-      <h2>¿Hablamos?</h2>
-      <p class="contacto-sub">¿Tienes dudas o quieres más información? Escríbenos y te respondemos pronto.</p>
-      <form class="contacto-form" onsubmit="return enviarContacto(event)">
-        <div class="cf-row">
-          <input type="text" name="nombre" required placeholder="Tu nombre" aria-label="Tu nombre">
-          <input type="email" name="email" required placeholder="Tu correo electrónico" aria-label="Tu correo electrónico">
-        </div>
-        <textarea name="mensaje" rows="5" required placeholder="¿En qué podemos ayudarte?" aria-label="Tu mensaje"></textarea>
-        <input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <button class="btn btn-primario" type="submit">Enviar consulta</button>
-      </form>
-      <p class="contacto-ok" id="contacto-ok" hidden>🌿 ¡Gracias! Hemos recibido tu mensaje. Te responderemos pronto.</p>
-      <p class="contacto-error" id="contacto-error" role="alert" hidden></p>
-      <p class="contacto-alt">O escríbenos directamente a <a href="mailto:info@saviadealma.com">info@saviadealma.com</a></p>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="pie">
-    <div class="contenedor pie-inner">
-      <div class="pie-marca">
-        <img class="pie-logo" src="assets/img/logo-blanco.png" alt="Savia de Alma">
-        <p>Cosmética sólida natural · Hecha a mano en España</p>
-        <div class="redes">
-          <a href="https://www.instagram.com/savia_dealma" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16Zm0 3.68A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84Zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4Zm6.41-10.4a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44Z"/></svg></a>
-          <a href="https://www.tiktok.com/@saviadealma" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07Z"/></svg></a>
-        </div>
-      </div>
-      <nav class="pie-col">
-        <h4>Mapa del sitio</h4>
-        <a href="index.html">Inicio</a>
-        <a href="tienda.html">Tienda</a>
-        <a href="index.html#contacto">Contacto</a>
-        <a href="ritual-de-calma">Guía Ritual de Calma</a>
-      </nav>
-      <nav class="pie-col">
-        <h4>Productos</h4>
-        <a href="/champu-solido/">Champús sólidos naturales</a>
-        <a href="/jabon-artesanal/">Jabones artesanales naturales</a>
-        <a href="/desodorante-solido/">Desodorantes sólidos naturales</a>
-        <a href="/limpiador-facial-solido/">Limpiadores faciales sólidos</a>
-        <a href="/afeitado-y-barba/">Afeitado y cuidado de la barba</a>
-        <a href="/espuma-depilacion-solida/">Espumas sólidas para depilación</a>
-        <a href="/acondicionador-solido/">Acondicionadores sólidos</a>
-        <a href="/exfoliante-corporal-solido/">Exfoliantes corporales sólidos</a>
-        <a href="/accesorios-zero-waste/">Accesorios zero waste</a>
-      </nav>
-      <nav class="pie-col">
-        <h4>Legales</h4>
-        <a href="aviso-legal.html">Aviso legal</a>
-        <a href="condiciones-venta.html">Condiciones de venta</a>
-        <a href="privacidad.html">Política de privacidad y cookies</a>
-        <a href="envios.html">Política de envíos</a>
-        <a href="devoluciones.html">Devoluciones y desistimiento</a>
-        <a href="accesibilidad.html">Declaración de accesibilidad</a>
-      </nav>
-    </div>
-    <small>Precios con IVA (21%) incluido · 4×3: llévate 4, paga 3 (el de menor precio, gratis) · © Savia de Alma</small>
-  </footer>
-  <div class="kit-digital">
-    <img src="assets/img/kit-digital.png" alt="Programa Kit Digital, financiado por los fondos Next Generation EU - Plan de Recuperación, Transformación y Resiliencia, Gobierno de España, red.es">
+<main>
+<section class="nat" id="inicio">
+  <video class="nat-vid" id="natVid" src="/portada/vid/bosque.mp4" poster="/portada/vid/bosque.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <canvas class="nat-cv" id="leaves" aria-hidden="true"></canvas>
+  <div class="nat-in">
+    <svg class="sprig draw" viewBox="0 0 120 60" aria-hidden="true"><path d="M5 55 C35 40 65 30 115 8"/><path d="M30 44 C28 30 36 22 46 18 C46 30 40 40 30 44Z"/><path d="M52 34 C54 20 64 14 74 12 C72 24 64 32 52 34Z"/><path d="M76 24 C80 12 90 8 100 8 C96 18 88 24 76 24Z"/><path d="M42 40 C52 46 62 46 70 42 C62 36 52 36 42 40Z"/></svg>
+    <p class="kick">Cosmética sólida que nace de la tierra</p>
+    <h1 class="split"><span class="l1">Champú y jabón</span><span class="l2"><em>sin bote.</em></span></h1>
+    <p class="sub">Hechos a mano en España con aceites vegetales y plantas. Más de <b>60 lavados</b> por pastilla y <b>cero plástico</b>.</p>
+    <div class="ctas"><a href="#test" class="btn gold">Encuentra tu champú en 30 s</a><a href="#savia" class="btn btn-glass">Descubre por qué</a></div>
+    <div class="proof"><div><b class="stars">★★★★★</b> <span id="proofRating"></span></div><div><b>+120.000</b> clientes</div></div>
   </div>
+  <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,64 C180,110 360,10 560,48 C760,86 900,120 1100,76 C1260,42 1360,52 1440,70 L1440,120 L0,120 Z"/></svg>
+</section>
 
-  <div class="overlay" id="overlay" onclick="cerrarCarrito()"></div>
-  <aside class="panel-carrito" id="panel-carrito" aria-label="Carrito">
-    <div class="panel-cab">
-      <h3>Tu carrito</h3>
-      <button class="cerrar" onclick="cerrarCarrito()" aria-label="Cerrar">×</button>
-    </div>
-    <div class="panel-items" id="carrito-items"></div>
-    <div class="panel-resumen" id="carrito-resumen"></div>
-  </aside>
-
-  <!-- Ficha de producto -->
-  <div class="ficha-overlay" id="ficha-overlay" onclick="cerrarFicha()"></div>
-  <div class="panel-ficha" id="panel-ficha" role="dialog" aria-label="Detalle del producto">
-    <button class="ficha-cerrar" onclick="cerrarFicha()" aria-label="Cerrar">×</button>
-    <div id="ficha-contenido"></div>
+<section class="savia" id="savia">
+  <div class="savia-art">
+    <div class="blob"><img src="/portada/img/savia-arbol.webp" alt="Savia brotando de un árbol" loading="lazy"></div>
+    <span class="drop" id="drop"></span>
   </div>
+  <div class="savia-txt">
+    <p class="kick">Por qué Savia de Alma</p>
+    <p class="manifest" id="manifest">Cada pastilla empieza en la tierra: aceites vegetales, arcillas y plantas, amasados a mano y curados sin prisa. Sin agua de relleno, sin bote, sin plástico. Y cuando se acaba, no deja nada atrás.</p>
+    <div class="pills"><span>🌿 Ingredientes de origen natural</span><span>🤲 Hecho a mano en España</span><span>🐰 Cruelty free</span></div>
+  </div>
+</section>
 
-  <script src="assets/js/products.js?v=20261204-2"></script>
-  <script src="assets/js/reviews.js"></script>
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/precios.js?v=20261029-2"></script>
-  <script src="assets/js/cart.js?v=20261029-2"></script>
-  <script src="assets/js/regalo-popup.js?v=20261202-1"></script>
-  <script src="assets/js/checkout.js?v=20261029-2"></script>
-  <script src="assets/js/app.js?v=20261202-1"></script>
-  <!-- Analítica web (Cloudflare Web Analytics: sin cookies, sin banner de consentimiento).
-       Pega tu token: Cloudflare → Analytics & Logs → Web Analytics → Add a site → copia el "token". -->
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "55b5e0bbafb34a94bc832c5a8500b78d"}'></script>
-  <script src="assets/js/motion-enhance.js"></script>
-  <script src="assets/js/accesibilidad.js"></script>
-  <script src="assets/js/asistente.js"></script>
-  <script src="/assets/js/menu.js?v=20261029-2"></script>
-  <script src="/assets/js/pixeles.js?v=20261129-1" defer></script>
+<section class="zw" id="zerowaste"><div class="zw-pin" id="zwPin"><div class="zw-sticky">
+  <div class="zw-head"><p class="kick light">Zero waste de verdad</p><h2 id="zwTitle">Un bote de champú…</h2><p id="zwSub">…es casi todo agua dentro de un envase de plástico que tiras cada pocas semanas.</p></div>
+  <div class="zw-stage">
+    <svg class="bottle" id="bottle" viewBox="0 0 120 260" aria-hidden="true"><rect x="44" y="6" width="32" height="26" rx="6"/><path d="M38 32 h44 v18 c18 10 24 26 24 44 v140 c0 12-8 20-20 20 H34 c-12 0-20-8-20-20 V94 c0-18 6-34 24-44Z"/><g class="water"><rect x="20" y="120" width="80" height="128" rx="8"/></g><text x="60" y="190" text-anchor="middle">90%</text><text x="60" y="210" text-anchor="middle" class="t2">agua</text></svg>
+    <div class="zw-bar" id="zwBar"><img src="/portada/img/champu-te-matcha-0.webp" alt="Pastilla de champú sólido" loading="lazy"></div>
+    <canvas class="burst" id="burst" aria-hidden="true"></canvas>
+  </div>
+  <div class="zw-stats" id="zwStats">
+    <div><b>0</b><span>plástico en el envase</span></div><div><b>+60</b><span>lavados por pastilla</span></div><div><b>×3</b><span>botes que no tiras</span></div><div><b>Kraft</b><span>papel y caja de regalo</span></div>
+  </div>
+</div></div></section>
+
+<div class="marq" aria-hidden="true"><div class="marq-in">
+  <span>Sin plástico</span><span>✦</span><span>Hecho a mano en España</span><span>✦</span><span>+60 lavados por pastilla</span><span>✦</span><span>Cruelty free</span><span>✦</span><span>Registrados en el CPNP</span><span>✦</span><span>Caja de regalo sin coste</span><span>✦</span>
+  <span>Sin plástico</span><span>✦</span><span>Hecho a mano en España</span><span>✦</span><span>+60 lavados por pastilla</span><span>✦</span><span>Cruelty free</span><span>✦</span><span>Registrados en el CPNP</span><span>✦</span><span>Caja de regalo sin coste</span><span>✦</span>
+</div></div>
+
+<section class="colr" id="colores"><div class="colr-pin" id="colrPin"><div class="colr-sticky" id="colrSticky">
+  <div class="colr-txt">
+    <p class="kick">Diez champús, diez colores</p>
+    <h2 id="colrName"></h2>
+    <p class="colr-ind" id="colrInd"></p>
+    <div class="colr-buy"><span class="price" id="colrPrice"></span><button class="btn" id="colrAdd">Añadir</button><button class="btn btn-o" id="colrMore">Ver ficha</button></div>
+    <div class="colr-dots" id="colrDots"></div>
+  </div>
+  <div class="colr-art">
+    <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text textLength="510" lengthAdjust="spacing"><textPath href="#circ" textLength="510" lengthAdjust="spacing">SIN BOTE · HECHO A MANO · +60 LAVADOS · SIN PLÁSTICO ·</textPath></text></svg>
+    <div class="colr-img" id="colrImg"></div>
+    <span class="colr-n" id="colrN"></span>
+  </div>
+</div></div></section>
+
+<div class="giant" aria-hidden="true"><div class="giant-in" id="giant">SIN BOTE · SIN PLÁSTICO · HECHO A MANO · SIN BOTE · SIN PLÁSTICO · HECHO A MANO · </div></div>
+
+<section class="sec" id="necesidad">
+  <div class="sec-hd reveal"><p class="kick">Elige por lo que necesitas</p><h2>¿Qué le pide tu pelo o tu piel?</h2></div>
+  <div class="needs" id="needs"></div>
+</section>
+
+<section class="sec alt" id="mas-vendidos">
+  <div class="sec-hd reveal"><p class="kick">Los favoritos</p><h2>Los más vendidos</h2><p class="lead">Los que más se repiten en los pedidos.</p></div>
+  <div class="grid" id="bestGrid"></div>
+</section>
+
+<section class="calc" id="impacto">
+  <div class="calc-in reveal">
+    <div class="calc-txt">
+      <p class="kick light">Haz la cuenta</p>
+      <h2>¿Cuántos botes tiras al año?</h2>
+      <p>Cada pastilla de champú equivale a unos <b>3 botes</b> y da para más de <b>60 lavados</b>. Mueve la barra y mira lo que te ahorras.</p>
+    </div>
+    <div class="calc-box">
+      <label for="botes">Botes de champú al año: <b id="botesV">6</b></label>
+      <input type="range" id="botes" min="1" max="24" value="6">
+      <div class="calc-res">
+        <div><span class="big" id="pastV">2</span><span>pastillas al año</span></div>
+        <div><span class="big" id="lavV">120</span><span>lavados o más</span></div>
+        <div><span class="big" id="plasV">6</span><span>botes que no tiras</span></div>
+      </div>
+      <div class="bottles" id="bottles" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="test">
+  <div class="sec-hd reveal"><p class="kick">30 segundos</p><h2>Encuentra tu champú</h2><p class="lead">Tres preguntas y te decimos qué pastilla va contigo.</p></div>
+  <div class="quiz reveal" id="quiz"></div>
+</section>
+
+<section class="sec alt" id="kits">
+  <div class="sec-hd reveal"><p class="kick">Para empezar</p><h2>Kits listos para cambiarte a lo sólido</h2><p class="lead">Con el 4×3, el producto más barato de cada 4 te sale gratis.</p></div>
+  <div class="kits" id="kitsGrid"></div>
+</section>
+
+<section class="story" id="historia">
+  <figure class="story-img reveal">
+    <img src="/portada/img/ana-taller.webp" alt="Ana cortando una barra de jabón artesanal de lavanda en el taller" loading="lazy" width="1280" height="720">
+    <img class="ana2" src="/portada/img/ana-caja.webp" alt="Ana preparando un pedido en la caja de regalo de Savia de Alma" loading="lazy" width="1280" height="720">
+    <figcaption>Ana, la imagen de Savia de Alma</figcaption>
+  </figure>
+  <div class="story-txt reveal">
+    <p class="kick">Quiénes somos</p>
+    <h2>Pastilla a pastilla, hecho a mano en España</h2>
+    <p>Savia de Alma nació del deseo de volver a lo esencial: el cuidado auténtico de la piel y del planeta.</p>
+    <p>En nuestro pequeño taller en España elaboramos cada jabón y champú sólido como se hacía antes: con calma, con manos que amasan y con fórmulas limpias. Lo curamos sin prisa, lo envolvemos en papel kraft y te llega en nuestra caja de regalo, sin plástico.</p>
+    <div class="facts">
+      <div><b>+120.000</b><span>clientes</span></div>
+      <div><b>52</b><span>productos</span></div>
+      <div><b>0</b><span>plástico</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="opiniones">
+  <div class="sec-hd reveal"><p class="kick">Lo que dicen</p><h2>Opiniones de clientes</h2><p class="lead" id="revLead"></p></div>
+  <div class="revs" id="revs"></div>
+</section>
+
+<section class="gift" id="regalo">
+  <div class="gift-txt reveal">
+    <p class="kick light">Para regalar (o regalarte)</p>
+    <h2>Todos los pedidos llegan en caja de regalo</h2>
+    <p>Caja blanca, logo dorado y lazo de raso, sin coste añadido. Tú eliges los productos; nosotros los preparamos con mimo.</p>
+    <a href="#kits" class="btn gold">Ver kits para regalar</a>
+  </div>
+  <div class="gift-img reveal"><img src="/portada/img/regalo-momento.webp" alt="Caja de regalo Savia de Alma" loading="lazy"></div>
+</section>
+
+<section class="sec" id="tienda">
+  <div class="sec-hd reveal"><p class="kick">Tienda</p><h2>Todos los productos</h2></div>
+  <div class="shopbar">
+    <div class="chips" id="chips"></div>
+    <input type="search" id="q" placeholder="Busca: lavanda, pelo graso, karité…" aria-label="Buscar productos">
+  </div>
+  <p class="shopinfo" id="shopinfo"></p>
+  <div class="grid" id="shopGrid"></div>
+</section>
+
+<section class="sec faq" id="faq">
+  <div class="sec-hd reveal"><p class="kick">Dudas</p><h2>Preguntas frecuentes</h2></div>
+  <div class="faqs">
+    <details><summary>¿Cuánto dura una pastilla de champú?</summary><p>Cada pastilla de 65 g da para más de 60 lavados. Guárdala seca entre usos (en una jabonera con drenaje) y durará más.</p></details>
+    <details><summary>¿Cómo funciona el 4×3?</summary><p>Por cada 4 productos que añadas, el de menor precio te sale gratis. Se aplica solo en el carrito y puedes combinar champús, jabones, desodorantes y lo que quieras.</p></details>
+    <details><summary>¿Cuánto cuesta el envío?</summary><p>Enviamos a Península y Baleares. Gratis desde 20 €; por debajo, 3,95 € en Península y 6 € en Baleares.</p></details>
+    <details><summary>¿Son veganos y cruelty free?</summary><p>Todos son cruelty free (no testados en animales) y la gran mayoría son veganos. Solo algunos, como los jabones de leche de cabra o de burra, llevan ingredientes de origen animal; lo indicamos en cada ficha.</p></details>
+    <details><summary>¿Qué ingredientes llevan?</summary><p>En cada ficha tienes la lista completa de ingredientes (INCI) y el número de registro CPNP de cada producto.</p></details>
+    <details><summary>¿Puedo devolver un pedido?</summary><p>Sí, tienes 14 días desde que lo recibes. Lo explicamos en <a href="/devoluciones.html">Devoluciones y desistimiento</a>.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="ft-in">
+    <div><img src="/portada/img/logo-blanco.webp" alt="" width="56" height="56"><p>Cosmética sólida natural, hecha a mano en España.</p><p><a href="mailto:info@saviadealma.com" style="color:#cfdcd6">info@saviadealma.com</a></p><p class="ft-social"><a href="https://www.instagram.com/savia_dealma" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@saviadealma" target="_blank" rel="noopener">TikTok</a></p></div>
+    <div><b>Productos</b><a href="/champu-solido/">Champús sólidos naturales</a><a href="/jabon-artesanal/">Jabones artesanales naturales</a><a href="/desodorante-solido/">Desodorantes sólidos naturales</a><a href="/limpiador-facial-solido/">Limpiadores faciales sólidos</a><a href="/afeitado-y-barba/">Afeitado y cuidado de la barba</a></div>
+    <div><b>&nbsp;</b><a href="/espuma-depilacion-solida/">Espumas sólidas para depilación</a><a href="/acondicionador-solido/">Acondicionadores sólidos</a><a href="/exfoliante-corporal-solido/">Exfoliantes corporales sólidos</a><a href="/accesorios-zero-waste/">Accesorios zero waste</a><a href="/tienda.html">Todos los productos</a></div>
+    <div><b>Ayuda e ideas</b><a href="#faq">Preguntas frecuentes</a><a href="/encuentra-tu-ritual/">Encuentra tu ritual</a><a href="/rituales/">Rituales</a><a href="/ritual-de-calma">Guía Ritual de Calma</a><a href="/envios.html">Envíos</a><a href="/devoluciones.html">Devoluciones</a></div>
+  </div>
+  <nav class="ft-links" aria-label="Legal"><a href="/aviso-legal.html">Aviso legal</a><a href="/condiciones-venta.html">Condiciones de venta</a><a href="/privacidad.html">Privacidad y cookies</a><a href="/envios.html">Política de envíos</a><a href="/devoluciones.html">Devoluciones y desistimiento</a><a href="/accesibilidad.html">Accesibilidad</a></nav>
+  <p class="ft-legal">Precios con IVA (21 %) incluido · 4×3: llévate 4, paga 3 (el de menor precio, gratis) · © Savia de Alma</p>
+</footer>
+<div class="kit-digital"><img src="/assets/img/kit-digital.png" alt="Programa Kit Digital, financiado por los fondos Next Generation EU - Plan de Recuperación, Transformación y Resiliencia, Gobierno de España, red.es" loading="lazy"></div>
+
+<div class="ov" id="ov"></div>
+<div class="modal" id="pm" role="dialog" aria-modal="true"></div>
+<div class="overlay" id="overlay" onclick="cerrarCarrito()"></div>
+<aside class="panel-carrito" id="panel-carrito" aria-label="Carrito">
+  <div class="panel-cab"><h3>Tu carrito</h3><button class="cerrar" onclick="cerrarCarrito()" aria-label="Cerrar">×</button></div>
+  <div class="panel-items" id="carrito-items"></div>
+  <div class="panel-resumen" id="carrito-resumen"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="/assets/js/products.js?v=20261204-2"></script>
+<script src="/assets/js/reviews.js"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/precios.js?v=20261029-2"></script>
+<script src="/assets/js/cart.js?v=20261029-2"></script>
+<script src="/assets/js/regalo-popup.js?v=20261202-1"></script>
+<script src="/assets/js/checkout.js?v=20261029-2"></script>
+<script src="/portada/data.js?v=2"></script>
+<script src="/portada/sa.js?v=7"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "55b5e0bbafb34a94bc832c5a8500b78d"}'></script>
+<script src="/assets/js/accesibilidad.js"></script>
+<script src="/assets/js/pixeles.js?v=20261129-1" defer></script>
 </body>
 </html>
