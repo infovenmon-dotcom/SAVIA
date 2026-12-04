@@ -2072,7 +2072,7 @@ window.SAVIA_DATA = {
         "natural",
         "vegano"
       ],
-      "price": 10.99,
+      "price": 11.99,
       "sku": "SDA-CERA-PEINADO",
       "type": "Cera de peinado",
       "collection": "ceras",
