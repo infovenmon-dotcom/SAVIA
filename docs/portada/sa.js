@@ -7,7 +7,7 @@ if(typeof cargarConfigRemota==='function')await Promise.race([cargarConfigRemota
 const WEB=(window.SAVIA_DATA&&SAVIA_DATA.products)||[];
 WEB.forEach(w=>{if(w.image&&!/^(\/|https?:)/.test(w.image))w.image='/'+w.image});
 SA.p=SA.p.filter(p=>WEB.some(w=>w.handle===p.h));
-SA.p.forEach(p=>{const w=WEB.find(x=>x.handle===p.h);if(!p.img||!p.img.length){const im=(w.images&&w.images.length?w.images:[w.image]).filter(Boolean).map(x=>/^(\/|https?:)/.test(x)?x:'/'+x);p.img=im}p.pr=precioDe(w);const a=precioAntesDe(w);p.antes=a&&a>p.pr?a:null;p.ok=window.Carrito?Carrito.vendible(p.h):true});
+SA.p.forEach(p=>{const w=WEB.find(x=>x.handle===p.h);if(!p.img||!p.img.length){const im=(w.images&&w.images.length?w.images:[w.image]).filter(Boolean).map(x=>/^(\/|https?:)/.test(x)?x:'/'+x);p.img=im}p.pr=precioDe(w);const a=precioAntesDe(w);p.antes=a&&a>p.pr?a:null;p.prox=!!w.proximamente;p.ok=!p.prox&&(window.Carrito?Carrito.vendible(p.h):true)});
 if(window.Carrito)Carrito.render();
 const P=SA.p, BY=Object.fromEntries(P.map(p=>[p.h,p])), $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const eur=n=>n.toFixed(2).replace('.',',')+' €', pp=p=>`<span class="price-wrap">${p.antes?`<s class="antes">${eur(p.antes)}</s>`:''}<span class="price">${eur(p.pr)}</span></span>`, dto=p=>p.antes?Math.max(1,Math.round((1-p.pr/p.antes)*100)):0, esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -23,10 +23,10 @@ $('#revLead').textContent=`${fmtAvg} de media en ${allRv.length} opiniones de co
 /* ---------- tarjetas ---------- */
 function card(p,noTag){const a=avg(p);return `<article class="card">
  <a class="ph" href="/producto/${p.h}/" data-open="${p.h}">${p.img[0]?`<img src="${p.img[0]}" alt="${esc(p.t)}" loading="lazy">`:''}${p.img[1]?`<img class="b" src="${p.img[1]}" alt="" loading="lazy">`:''}
- ${p.bs&&!noTag?'<span class="tag">Más vendido</span>':p.ex?'<span class="tag gold">Solo web</span>':''}${dto(p)?`<span class="tag dto">−${dto(p)} %</span>`:''}</a>
+ ${p.prox?'<span class="tag gold">Próximamente</span>':p.bs&&!noTag?'<span class="tag">Más vendido</span>':p.ex?'<span class="tag gold">Solo web</span>':''}${dto(p)?`<span class="tag dto">−${dto(p)} %</span>`:''}</a>
  <div class="bd"><h3><a href="/producto/${p.h}/" data-open="${p.h}">${esc(p.t.replace(/^(Champú Sólido|Jabón Artesanal|Desodorante Sólido|Acondicionador Sólido|Limpiador Facial Sólido)\s*/,'$1 ').trim())}</a></h3>
  <div class="rt">${p.rv.length?`<i>★</i> ${a.toFixed(1).replace('.',',')} · ${p.rv.length} ${p.rv.length>1?'opiniones':'opinión'}`:esc(p.peso||p.cn)}</div>
- <div class="ft2">${pp(p)}<button class="add" data-add="${p.h}" aria-label="Añadir ${esc(p.t)}"${p.ok?'':' disabled title="Agotado"'}>+</button></div></div></article>`}
+ <div class="ft2">${pp(p)}${p.prox?`<a class="add" href="/producto/${p.h}/#avisar" data-open="${p.h}" aria-label="Avísame cuando salga ${esc(p.t)}" title="Avísame cuando salga" style="font-size:.95rem;text-decoration:none">🔔</a>`:`<button class="add" data-add="${p.h}" aria-label="Añadir ${esc(p.t)}"${p.ok?'':' disabled title="Agotado"'}>+</button>`}</div></div></article>`}
 
 /* ---------- necesidades ---------- */
 const NEEDS=[
@@ -109,7 +109,7 @@ function openP(h){const p=BY[h];if(!p)return;const isCh=/lavados/.test(p.peso);
  <div class="pinfo"><p class="kick">${esc(p.cn)}${p.ex?' · Solo en la web':''}</p><h2>${esc(p.t)}</h2>${p.lema?`<p class="lema">${esc(p.lema)}</p>`:''}
  ${p.rv.length?`<p class="rt" style="color:#777;font-size:.9rem"><span class="stars">★★★★★</span> ${avg(p).toFixed(1).replace('.',',')} · ${p.rv.length} opiniones de Amazon</p>`:''}
  <p class="pr">${p.antes?`<s class="antes">${eur(p.antes)}</s>`:''}${eur(p.pr)}${dto(p)?` <small style="font-size:.9rem;color:#b3261e">−${dto(p)} %</small>`:''}</p>${isCh?`<p class="ppw">${esc(p.peso)} · menos de ${eur(Math.ceil(p.pr/60*100)/100)} por lavado</p>`:p.peso?`<p class="ppw">${esc(p.peso)}</p>`:''}
- <div class="buy">${p.ok?`<button class="btn" id="pmAdd">Añadir al carrito · ${eur(p.pr)}</button><p style="font-size:.82rem;color:#777;margin-top:.4rem">Entra en el 4×3: de cada 4, el de menor precio gratis.</p>`:'<button class="btn" disabled>Agotado</button>'}</div>
+ <div class="buy">${p.ok?`<button class="btn" id="pmAdd">Añadir al carrito · ${eur(p.pr)}</button><p style="font-size:.82rem;color:#777;margin-top:.4rem">Entra en el 4×3: de cada 4, el de menor precio gratis.</p>`:p.prox?'<button class="btn" disabled>Próximamente</button>'+(window.SaviaAvisame?SaviaAvisame.html(p.h):''):'<button class="btn" disabled>Agotado</button>'}</div>
  ${p.f.length?`<div class="feat">${p.f.map(f=>`<span>${esc(f)}</span>`).join('')}</div>`:''}
  <div class="acc">${p.d?`<details open><summary>Qué es</summary><p>${esc(p.d)}</p>${p.ind?`<p>${esc(p.ind)}</p>`:''}</details>`:''}
  ${p.uso?`<details><summary>Cómo se usa</summary><p>${esc(p.uso)}</p></details>`:''}

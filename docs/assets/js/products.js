@@ -11,7 +11,7 @@ window.SAVIA_DATA = {
     {
       "slug": "jabones",
       "name": "Jabones Artesanales",
-      "count": 16,
+      "count": 22,
       "exclusiveWeb": false
     },
     {
@@ -597,6 +597,334 @@ window.SAVIA_DATA = {
         "peso": "65 g",
         "inci": "Sodium Coco-Sulfate, Cocos nucifera Oil, Aqua, Cocamidopropyl Betaine, Parfum, Charcoal Powder, Benzyl Salicylate, Citronellol, Coumarine, Limonene.",
         "fabricacion": "Champú sólido en frío, hecho a mano en España · Vegano · Sin plástico."
+      }
+    },
+    {
+      "handle": "jabon-avena-karite",
+      "title": "Jabón Artesanal Avena, Canela y Karité",
+      "short": "Avena, karité y canela · piel seca o sensible · 155 g con cordón",
+      "features": [
+        "Avena - calma y suaviza la piel",
+        "Manteca de karité - nutre y protege",
+        "Canela - aroma cálido y especiado",
+        "Pastilla grande de 155 g con cordón de algodón",
+        "Oliva y coco, hecho a mano en España"
+      ],
+      "tags": [
+        "jabon",
+        "avena",
+        "karite",
+        "canela",
+        "piel sensible",
+        "cordon"
+      ],
+      "price": 10.99,
+      "sku": "SDA-JAB-AVENA",
+      "type": "Jabones",
+      "collection": "jabones",
+      "collectionName": "Jabones Artesanales",
+      "gama": "Colección Raíces",
+      "emoji": "🧼",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_231504_c070091e-f5cd-4cc7-bc9e-14ff07914729.png",
+      "images": [
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_231504_c070091e-f5cd-4cc7-bc9e-14ff07914729.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_231503_d3f1ef26-fb3a-4e3e-b2e9-a160d3175f05.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_231506_0d66c875-0c0c-4005-8ef1-517f90b7f0a2.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_231503_1951eef5-628e-4fb2-bf1e-b10cbcbd2321.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_231505_ed5cc65b-5e7b-43fd-b541-f7b38b67e42c.png"
+      ],
+      "bullets": [
+        "AVENA Y KARITÉ: hidratación y confort para la piel seca o sensible.",
+        "AROMA CÁLIDO de canela, suave y acogedor.",
+        "CORDÓN DE ALGODÓN para colgarlo y que se seque entre usos.",
+        "155 G: una pastilla generosa que dura más.",
+        "HECHO a mano en España, sin plástico."
+      ],
+      "exclusiveWeb": true,
+      "bestSeller": false,
+      "proximamente": true,
+      "descripcion": "Un jabón pensado para las pieles que piden mimo. La avena calma y suaviza, la manteca de karité nutre y ayuda a mantener la barrera natural de la piel, y la canela le da un aroma cálido y envolvente. Hecho con aceite de oliva y de coco, deja la piel limpia, suave y sin sensación de tirantez.",
+      "indicado": "Pieles secas, sensibles o que se resecan con facilidad. Para cara y cuerpo, en la rutina diaria.",
+      "modoUso": "Moja la pastilla y la piel, haz espuma entre las manos y masajea con suavidad. Aclara con agua templada. Después cuélgala por su cordón para que se seque bien y dure más.",
+      "lema": "La calma de lo sencillo, como un abrazo de avena.",
+      "specs": {
+        "cpnp": "",
+        "peso": "155 g",
+        "fabricacion": "Jabón artesano saponificado con aceite de oliva y de coco, hecho a mano en España. Con cordón de algodón trenzado para colgar. Sin plástico.",
+        "inci": "Sodium Olivate, Sodium Cocoate, Aqua, Glycerin, Parfum, Cinnamomum Zeylanicum Bark Powder, Butyrospermum Parkii Butter, Citronellol*, Linalool*, Hexyl Cinnamal*, Terpineol*, Benzyl Salicylate*, Avena Sativa Kernel Extract, Alpha-Isomethyl Ionone*, Eugenol*, Geraniol*, Hexamethylindanopyran*, Linalyl Acetate*, CI 50420, CI 19140, CI 14720, Potassium Sorbate, CI 42045, Sodium Benzoate."
+      }
+    },
+    {
+      "handle": "jabon-hibisco-amapola",
+      "title": "Jabón Artesanal Hibisco y Amapola",
+      "short": "Flor de hibisco, semillas de amapola y limón · exfoliación suave · 155 g con cordón",
+      "features": [
+        "Flor de hibisco - antioxidante, piel más luminosa",
+        "Semillas de amapola - exfoliación suave",
+        "Limón y caléndula - frescura y cuidado",
+        "Pastilla grande de 155 g con cordón de algodón",
+        "Oliva y coco, hecho a mano en España"
+      ],
+      "tags": [
+        "jabon",
+        "hibisco",
+        "amapola",
+        "limon",
+        "exfoliante",
+        "cordon"
+      ],
+      "price": 10.99,
+      "sku": "SDA-JAB-HIBISCO",
+      "type": "Jabones",
+      "collection": "jabones",
+      "collectionName": "Jabones Artesanales",
+      "gama": "Colección Raíces",
+      "emoji": "🧼",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_233008_a8de73b4-04bb-4108-ac6a-9d86cf5325a5.png",
+      "images": [
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_233008_a8de73b4-04bb-4108-ac6a-9d86cf5325a5.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_232847_109d8154-8d89-4b5a-8e76-669ba272a7b4.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_232847_37ace7fa-5f67-4a84-b478-1746a36c1155.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_232848_ec44a02f-877a-4fd6-98c2-04cb5e9e3fb5.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_232847_c14c9778-4c75-49f6-8c75-f0cbe6b9e532.png"
+      ],
+      "bullets": [
+        "HIBISCO: antioxidante, ayuda a lucir una piel más uniforme y luminosa.",
+        "SEMILLAS DE AMAPOLA para una exfoliación suave en cada lavado.",
+        "AROMA FRESCO de limón con karité y caléndula.",
+        "CORDÓN DE ALGODÓN para colgarlo y que se seque entre usos.",
+        "155 G, hecho a mano en España, sin plástico."
+      ],
+      "exclusiveWeb": true,
+      "bestSeller": false,
+      "proximamente": true,
+      "descripcion": "La flor de hibisco aporta antioxidantes y ácidos de fruta naturales que ayudan a renovar la piel con suavidad. Las semillas de amapola hacen una exfoliación ligera, el limón le da un aroma fresco y la manteca de karité y la caléndula dejan la piel cuidada y suave. Un jabón para empezar el día con energía.",
+      "indicado": "Pieles normales o apagadas que buscan una exfoliación suave y un tono más uniforme. Para el cuerpo, en la ducha diaria.",
+      "modoUso": "Moja la pastilla y la piel, haz espuma entre las manos y masajea con suavidad. Aclara con agua templada. Después cuélgala por su cordón para que se seque bien y dure más.",
+      "lema": "Una flor que despierta la piel cada mañana.",
+      "specs": {
+        "cpnp": "",
+        "peso": "155 g",
+        "fabricacion": "Jabón artesano saponificado con aceite de oliva y de coco, hecho a mano en España. Con cordón de algodón trenzado para colgar. Sin plástico.",
+        "inci": "Sodium Olivate, Sodium Cocoate, Aqua, Glycerin, Parfum, Hexamethylindanopyran*, Citrus Limon Peel Oil*, Limonene*, Papaver Somniferum Seed, Butyrospermum Parkii Butter, Helianthus Annuus Seed Oil, Linalool*, Calendula Officinalis Flower Extract, CI 19140, CI 59040."
+      }
+    },
+    {
+      "handle": "jabon-tomate-matcha",
+      "title": "Jabón Artesanal Planta de Tomate y Matcha",
+      "short": "Aroma de planta de tomate, té matcha y arcilla verde · purificante · 155 g con cordón",
+      "features": [
+        "Aroma de planta de tomate - verde y fresco",
+        "Té matcha - antioxidante",
+        "Arcilla verde - limpieza purificante",
+        "Pastilla grande de 155 g con cordón de algodón",
+        "Oliva y coco, hecho a mano en España"
+      ],
+      "tags": [
+        "jabon",
+        "tomate",
+        "matcha",
+        "arcilla verde",
+        "purificante",
+        "cordon"
+      ],
+      "price": 10.99,
+      "sku": "SDA-JAB-TOMATE",
+      "type": "Jabones",
+      "collection": "jabones",
+      "collectionName": "Jabones Artesanales",
+      "gama": "Colección Raíces",
+      "emoji": "🧼",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_233009_8a75e8d5-2f31-4b31-b1f2-bc1828ac3082.png",
+      "images": [
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_233009_8a75e8d5-2f31-4b31-b1f2-bc1828ac3082.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_232846_2c91113b-b460-44e4-aab4-61b1b4008ed0.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_232847_bc8b1804-8456-4004-acff-38364d7ba01e.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_232848_95570a57-9ac0-46a9-9f34-e0272fb42b02.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_232847_bb9cb63b-98c4-47b9-a9e9-064d8b06d6a7.png"
+      ],
+      "bullets": [
+        "AROMA DE PLANTA DE TOMATE: verde, fresco y diferente.",
+        "TÉ MATCHA Y ARCILLA VERDE: limpieza purificante y equilibrante.",
+        "KARITÉ Y LIMÓN para una piel limpia y cuidada.",
+        "CORDÓN DE ALGODÓN para colgarlo y que se seque entre usos.",
+        "155 G, hecho a mano en España, sin plástico."
+      ],
+      "exclusiveWeb": true,
+      "bestSeller": false,
+      "proximamente": true,
+      "descripcion": "Huele a huerto, a hoja de tomatera recién tocada. El té matcha aporta antioxidantes, la arcilla verde limpia en profundidad y ayuda a equilibrar la piel, y la manteca de karité evita que se reseque. Un jabón fresco y purificante para el día a día.",
+      "indicado": "Pieles normales, mixtas o con tendencia grasa que buscan una limpieza purificante. Para cara y cuerpo.",
+      "modoUso": "Moja la pastilla y la piel, haz espuma entre las manos y masajea con suavidad. Aclara con agua templada. Después cuélgala por su cordón para que se seque bien y dure más.",
+      "lema": "El olor del huerto recién regado.",
+      "specs": {
+        "cpnp": "",
+        "peso": "155 g",
+        "fabricacion": "Jabón artesano saponificado con aceite de oliva y de coco, hecho a mano en España. Con cordón de algodón trenzado para colgar. Sin plástico.",
+        "inci": "Sodium Olivate, Sodium Cocoate, Aqua, Glycerin, Parfum, Camellia Sinensis Leaf Powder, Illite, Butyrospermum Parkii Butter, Geraniol*, Eugenol*, Tetramethyl Acetyloctahydronaphthalenes*, Citronellol*, Citrus Limon Peel Oil*, Limonene*, CI 14720, Coumarin*, Linalool*, Pinene*, Citral*, CI 17200."
+      }
+    },
+    {
+      "handle": "jabon-calabaza-especias",
+      "title": "Jabón Artesanal Calabaza y Especias",
+      "short": "Aceite de calabaza, macadamia y especias · piel seca · 155 g con cordón",
+      "features": [
+        "Aceite de semilla de calabaza - nutre la piel",
+        "Aceite de macadamia - suavidad y confort",
+        "Aroma pumpkin spice - calabaza, canela y especias",
+        "Pastilla grande de 155 g con cordón de algodón",
+        "Oliva y coco, hecho a mano en España"
+      ],
+      "tags": [
+        "jabon",
+        "calabaza",
+        "macadamia",
+        "especias",
+        "piel seca",
+        "cordon"
+      ],
+      "price": 10.99,
+      "sku": "SDA-JAB-CALABAZA",
+      "type": "Jabones",
+      "collection": "jabones",
+      "collectionName": "Jabones Artesanales",
+      "gama": "Colección Caprichos",
+      "emoji": "🧼",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_233008_927c06f3-057c-4c8d-b5d9-5623a674da2a.png",
+      "images": [
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_233008_927c06f3-057c-4c8d-b5d9-5623a674da2a.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_233008_ae597715-e2c2-4a76-8766-8e6a4e386903.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_233008_dd73479e-f088-4ebb-894c-a8bca83ab6b8.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_233008_03722d35-332f-406d-aa08-c05df84026d6.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_233009_72fc3f6d-3d78-4619-a5c0-33427a117624.png"
+      ],
+      "bullets": [
+        "ACEITE DE CALABAZA Y MACADAMIA: nutrición para la piel seca o madura.",
+        "AROMA PUMPKIN SPICE: calabaza, canela y especias.",
+        "AYUDA A CUIDAR la barrera natural de la piel.",
+        "CORDÓN DE ALGODÓN para colgarlo y que se seque entre usos.",
+        "155 G, hecho a mano en España, sin plástico."
+      ],
+      "exclusiveWeb": true,
+      "bestSeller": false,
+      "proximamente": true,
+      "descripcion": "Un capricho de otoño. El aceite de semilla de calabaza y el de macadamia nutren y suavizan la piel, ayudando a cuidar su barrera natural, y el aroma de calabaza con canela y especias convierte la ducha en un momento cálido y goloso.",
+      "indicado": "Pieles secas, ásperas o maduras que necesitan nutrición extra. Para el cuerpo, en la ducha diaria.",
+      "modoUso": "Moja la pastilla y la piel, haz espuma entre las manos y masajea con suavidad. Aclara con agua templada. Después cuélgala por su cordón para que se seque bien y dure más.",
+      "lema": "El otoño hecho jabón, cálido y goloso.",
+      "specs": {
+        "cpnp": "",
+        "peso": "155 g",
+        "fabricacion": "Jabón artesano saponificado con aceite de oliva y de coco, hecho a mano en España. Con cordón de algodón trenzado para colgar. Sin plástico.",
+        "inci": ""
+      }
+    },
+    {
+      "handle": "jabon-melocoton-vino",
+      "title": "Jabón Artesanal Melocotón y Vino",
+      "short": "Aceite de melocotón y vino tinto · piel madura · 155 g con cordón",
+      "features": [
+        "Aceite de hueso de melocotón - vitaminas A, B y E",
+        "Vino tinto - taninos y polifenoles",
+        "Aroma afrutado y envolvente",
+        "Pastilla grande de 155 g con cordón de algodón",
+        "Oliva y coco, hecho a mano en España"
+      ],
+      "tags": [
+        "jabon",
+        "melocoton",
+        "vino",
+        "piel madura",
+        "cordon"
+      ],
+      "price": 10.99,
+      "sku": "SDA-JAB-MELOCOTON",
+      "type": "Jabones",
+      "collection": "jabones",
+      "collectionName": "Jabones Artesanales",
+      "gama": "Colección Caprichos",
+      "emoji": "🧼",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_233008_833299d5-ed0d-4320-817e-a5350d65cb46.png",
+      "images": [
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_233008_833299d5-ed0d-4320-817e-a5350d65cb46.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_233130_22019453-e1e0-4c7c-be46-c32ddef77d02.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_233130_2eae2f53-40e6-4242-926a-294dad03bf21.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_233130_c8e7c918-361a-4a44-a73a-25e1b6e93d64.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_233129_49be09ae-684c-4ae7-ae48-6d85078358db.png"
+      ],
+      "bullets": [
+        "ACEITE DE MELOCOTÓN rico en vitaminas A, B y E.",
+        "VINO TINTO: taninos y polifenoles que tonifican la piel.",
+        "AROMA AFRUTADO, dulce y envolvente.",
+        "CORDÓN DE ALGODÓN para colgarlo y que se seque entre usos.",
+        "155 G, hecho a mano en España, sin plástico."
+      ],
+      "exclusiveWeb": true,
+      "bestSeller": false,
+      "proximamente": true,
+      "descripcion": "El aceite de melocotón aporta vitaminas A, B y E que suavizan e hidratan, y el vino tinto, con sus taninos y polifenoles, ayuda a tonificar la piel. Su aroma afrutado hace de cada ducha un pequeño capricho.",
+      "indicado": "Pieles maduras o apagadas que buscan suavidad y un efecto tonificante. Para el cuerpo, en la ducha diaria.",
+      "modoUso": "Moja la pastilla y la piel, haz espuma entre las manos y masajea con suavidad. Aclara con agua templada. Después cuélgala por su cordón para que se seque bien y dure más.",
+      "lema": "Fruta madura y vino: un brindis por tu piel.",
+      "specs": {
+        "cpnp": "",
+        "peso": "155 g",
+        "fabricacion": "Jabón artesano saponificado con aceite de oliva y de coco, hecho a mano en España. Con cordón de algodón trenzado para colgar. Sin plástico.",
+        "inci": ""
+      }
+    },
+    {
+      "handle": "jabon-caramelo-violeta",
+      "title": "Jabón Artesanal Caramelo de Violeta",
+      "short": "Malva azul y aroma de caramelo de violeta · piel sensible · 155 g con cordón",
+      "features": [
+        "Malva azul - calma y suaviza",
+        "Aroma de caramelo de violeta",
+        "Ideal para piel sensible y tras la depilación",
+        "Pastilla grande de 155 g con cordón de algodón",
+        "Oliva y coco, hecho a mano en España"
+      ],
+      "tags": [
+        "jabon",
+        "violeta",
+        "malva",
+        "piel sensible",
+        "cordon"
+      ],
+      "price": 10.99,
+      "sku": "SDA-JAB-VIOLETA",
+      "type": "Jabones",
+      "collection": "jabones",
+      "collectionName": "Jabones Artesanales",
+      "gama": "Colección Caprichos",
+      "emoji": "🧼",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_233129_46e65c42-04bf-4ec2-a007-9ce1e05a56f7.png",
+      "images": [
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_233129_46e65c42-04bf-4ec2-a007-9ce1e05a56f7.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_233130_21c89152-cb48-4371-8291-c08eb1d3a996.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_233130_0380e52a-7d11-4e52-9502-b3c2877df4e6.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_233131_6f88be6f-5b87-4a3f-915a-a89dd02dd46f.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261204_233223_aeb34bc4-54d4-4e11-9dc5-4dcfe2ccdf68.png"
+      ],
+      "bullets": [
+        "MALVA AZUL: calma y suaviza la piel sensible.",
+        "AROMA DE CARAMELO DE VIOLETA, dulce y nostálgico.",
+        "IDEAL DESPUÉS DE LA DEPILACIÓN o el afeitado.",
+        "CORDÓN DE ALGODÓN para colgarlo y que se seque entre usos.",
+        "155 G, hecho a mano en España, sin plástico."
+      ],
+      "exclusiveWeb": true,
+      "bestSeller": false,
+      "proximamente": true,
+      "descripcion": "Huele a los caramelos de violeta de siempre. La malva azul calma y suaviza, por eso va muy bien para la piel sensible y después de la depilación, y deja la piel hidratada y con un aroma dulce que dura.",
+      "indicado": "Pieles sensibles, que se irritan con facilidad o recién depiladas. Para cara y cuerpo.",
+      "modoUso": "Moja la pastilla y la piel, haz espuma entre las manos y masajea con suavidad. Aclara con agua templada. Después cuélgala por su cordón para que se seque bien y dure más.",
+      "lema": "El dulce de la infancia, ahora en tu piel.",
+      "specs": {
+        "cpnp": "",
+        "peso": "155 g",
+        "fabricacion": "Jabón artesano saponificado con aceite de oliva y de coco, hecho a mano en España. Con cordón de algodón trenzado para colgar. Sin plástico.",
+        "inci": ""
       }
     },
     {

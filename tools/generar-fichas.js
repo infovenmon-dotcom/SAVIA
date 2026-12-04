@@ -13,7 +13,7 @@ const SITIO = 'https://saviadealma.com';
 
 /* Sello de version de los assets: al cambiar un .js o .css hay que
    subirlo, o los navegadores siguen sirviendo la copia en cache. */
-const V = '20261029-2';
+const V = '20261205-1';
 
 /* --- cargar el catalogo sin navegador --- */
 const src = fs.readFileSync(path.join(RAIZ, 'assets/js/products.js'), 'utf8');
@@ -46,6 +46,7 @@ function resenasPublicables(handle) {
 const esc = s => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const rel = u => /^https?:/.test(String(u || '')) ? u : '/' + String(u || '').replace(/^\//, '');
 const abs = u => u && u.startsWith('http') ? u : SITIO + '/' + String(u || '').replace(/^\//, '');
 
 const CABECERA = `  <div class="barra-fija">
@@ -103,7 +104,7 @@ const PIE = `  <footer class="pie">
     <div class="panel-items" id="carrito-items"></div>
     <div class="panel-resumen" id="carrito-resumen"></div>
   </aside>
-  <script src="/assets/js/products.js?v=${V}"></script>
+  <script src="/assets/js/products.js?v=20261205-1"></script>
   <script>
     /* products.js guarda las imagenes con ruta relativa ("assets/img/..").
        Desde /producto/<handle>/ eso apunta dentro de esta carpeta y el
@@ -134,10 +135,12 @@ const PIE = `  <footer class="pie">
       if (typeof abrirCarrito === 'function') abrirCarrito();
     }
   </script>
-  <script src="/assets/js/ficha.js?v=${V}"></script>
+  <script src="/assets/js/ficha.js?v=20261120-2"></script>
+  <script src="/assets/js/avisame.js?v=20261205-1"></script>
   <script src="/assets/js/menu.js?v=${V}"></script>
   <script src="/assets/js/accesibilidad.js"></script>
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "55b5e0bbafb34a94bc832c5a8500b78d"}'></script>`;
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "55b5e0bbafb34a94bc832c5a8500b78d"}'></script>
+  <script src="/assets/js/pixeles.js?v=20261129-1" defer></script>`;
 
 /* Envio y devoluciones para Google (Fichas de comerciantes). Reflejan
    envios.html, devoluciones.html y las tarifas del Worker (stripe/worker.js:
@@ -259,12 +262,12 @@ ${CABECERA}
 
     <div class="ficha-grid">
       <div class="ficha-galeria">
-        <img class="ficha-img-grande" src="/${esc(imgs[0])}" alt="${esc(p.title)}" width="800" height="800">
-        ${imgs.slice(1).map(i => `<img class="ficha-img-mini" src="/${esc(i)}" alt="${esc(p.title)}" loading="lazy" width="200" height="200">`).join('\n        ')}
+        <img class="ficha-img-grande" src="${esc(rel(imgs[0]))}" alt="${esc(p.title)}" width="800" height="800">
+        ${imgs.slice(1).map(i => `<img class="ficha-img-mini" src="${esc(rel(i))}" alt="${esc(p.title)}" loading="lazy" width="200" height="200">`).join('\n        ')}
       </div>
 
       <div class="ficha-info">
-        <p class="ficha-coleccion">${esc(p.collectionName || p.type || '')}</p>
+        <p class="ficha-coleccion">${esc(p.collectionName || p.type || '')}${p.gama ? ' · ' + esc(p.gama) : ''}</p>
         <h1>${esc(p.title)}</h1>
         ${p.lema ? `<p class="ficha-lema">${esc(p.lema)}</p>` : ''}
         ${p.destacado ? `<p class="ficha-destacado">${esc(p.destacado)}</p>` : ''}
@@ -278,7 +281,7 @@ ${CABECERA}
           <div class="fc-opciones">
             ${p.colores.map(c => {
               const otro = PRODUCTOS.find(x => x.handle === c.handle);
-              const img = otro ? '/' + otro.image : '';
+              const img = otro ? rel(otro.image) : '';
               return c.handle === p.handle
                 ? `<span class="fc-op fc-activa" aria-current="true">
                      <img src="${esc(img)}" alt="${esc(c.nombre)}" width="56" height="56">
@@ -291,7 +294,7 @@ ${CABECERA}
         </div>` : ''}
         ${p.proximamente
           ? `<button class="btn btn-secundario btn-bloque" disabled>Próximamente</button>
-        <p class="ficha-nota">Estamos preparando este producto. Apúntate a la newsletter y te avisamos.</p>`
+        <div id="avisar" data-avisame="${p.handle}"></div>`
           : `<button class="btn btn-primario btn-bloque" id="ficha-comprar" onclick="anadirDesdeFicha('${p.handle}')">Añadir al carrito</button>
         <a class="btn btn-secundario btn-bloque" href="/tienda.html?producto=${encodeURIComponent(p.handle)}">Ver en la tienda</a>`}
         ${p.exclusiveWeb ? '<p class="ficha-nota">🌿 Exclusivo de la web</p>' : ''}
@@ -346,11 +349,19 @@ ${PIE}
 }
 
 /* --- paginas por familia --- */
+const GAMAS = {
+  'Colección Raíces': 'Ingredientes de la tierra para el cuidado de cada día: avena, flor de hibisco y planta de tomate. Pastillas grandes de 155 g con cordón de algodón para colgar.',
+  'Colección Caprichos': 'Aromas golosos para darte un capricho en la ducha: calabaza y especias, melocotón y vino, caramelo de violeta. 155 g, con cordón de algodón.',
+};
 function paginaFamilia(f) {
   const url = `${SITIO}/${f.ruta}/`;
   const prods = PRODUCTOS.filter(p => p.collection === f.coleccion);
-  const vendibles = prods.filter(p => !p.proximamente);
-  const orden = [...vendibles, ...prods.filter(p => p.proximamente)];
+  /* Gamas (p. ej. "Colección Raíces"): van primero, cada una con su titulo. */
+  const gamas = [...new Set(prods.map(p => p.gama).filter(Boolean))];
+  const sinGama = prods.filter(p => !p.gama);
+  const vendibles = sinGama.filter(p => !p.proximamente);
+  const resto = [...vendibles, ...sinGama.filter(p => p.proximamente)];
+  const orden = [...gamas.flatMap(g => prods.filter(p => p.gama === g)), ...resto];
   const conPrecio = p => typeof p.price === 'number' && isFinite(p.price) && p.price > 0;
   const lista = {
     '@context': 'https://schema.org',
@@ -374,14 +385,17 @@ function paginaFamilia(f) {
   };
   const tarjeta = p => `
         <article class="familia-card">
-          <a class="familia-img" href="/producto/${p.handle}/"><img src="/${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" width="400" height="400"></a>
+          <a class="familia-img" href="/producto/${p.handle}/"><img src="${esc(rel(p.image))}" alt="${esc(p.title)}" loading="lazy" width="400" height="400"></a>
           <h3><a href="/producto/${p.handle}/">${esc(p.title)}</a></h3>
           ${(p.lema && !CLAIM_MEDICO.test(p.lema)) ? `<p class="familia-lema">${esc(p.lema)}</p>` : ''}
           ${conPrecio(p)
             ? `<p class="familia-precio" data-precio-handle="${p.handle}">${Number(p.price).toFixed(2).replace('.', ',')} €</p>`
             : '<p class="familia-precio">Precio por confirmar</p>'}
           ${p.proximamente
-            ? '<button class="btn btn-secundario btn-sm btn-bloque" disabled>Próximamente</button>'
+            ? (p.gama
+              ? `<span class="familia-prox">Próximamente</span>
+          <a class="btn btn-secundario btn-sm btn-bloque" href="/producto/${p.handle}/#avisar">🔔 Avísame cuando salga</a>`
+              : '<button class="btn btn-secundario btn-sm btn-bloque" disabled>Próximamente</button>')
             : `<button class="btn btn-primario btn-sm btn-bloque" data-comprar-handle="${p.handle}" onclick="anadirDesdeFicha('${p.handle}')">Añadir al carrito</button>`}
         </article>`;
   const otras = FAMILIAS.filter(x => x !== f);
@@ -411,7 +425,7 @@ function paginaFamilia(f) {
   <meta property="og:title" content="${esc(f.titulo)} · Savia de Alma">
   <meta property="og:description" content="${esc(f.meta)}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${esc(abs(orden[0].image))}">
+  <meta property="og:image" content="${esc(abs((vendibles[0] || orden[0]).image))}">
   <link rel="stylesheet" href="/assets/css/styles.css?v=${V}">
   <link rel="stylesheet" href="/assets/css/ficha.css?v=${V}">
   <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
@@ -433,7 +447,14 @@ ${CABECERA}
       ${f.intro.map(t => `<p>${esc(t)}</p>`).join('\n      ')}
     </header>
 
-    <section class="familia-grid" aria-label="${esc(f.h1)}">${orden.map(tarjeta).join('')}
+${gamas.map(g => `    <section class="familia-gama" aria-label="${esc(g)}">
+      <h2>${esc(g)}</h2>
+      ${GAMAS[g] ? `<p>${esc(GAMAS[g])}</p>` : ''}
+      <div class="familia-grid">${prods.filter(p => p.gama === g).map(tarjeta).join('')}
+      </div>
+    </section>
+`).join('')}${gamas.length ? `    <h2 class="familia-gama-resto">Todos nuestros jabones</h2>
+` : ''}    <section class="familia-grid" aria-label="${esc(f.h1)}">${resto.map(tarjeta).join('')}
     </section>
 
     ${(f.elegir && f.elegir.length) ? `<section class="ficha-bloque">
@@ -632,7 +653,7 @@ const CAMPANA_FEED = { pct: 20, desde: '2026-11-20T00:00:00+01:00', hasta: '2026
 const xml = (t) => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const enFeed = PRODUCTOS.filter(p => !p.proximamente && typeof p.price === 'number' && isFinite(p.price) && p.price > 0);
 const itemFeed = (p) => {
-  const imgs = (p.images && p.images.length ? p.images : [p.image]).filter(Boolean).map(i => SITIO + '/' + i.replace(/^\//, ''));
+  const imgs = (p.images && p.images.length ? p.images : [p.image]).filter(Boolean).map(abs);
   const precio = Number(p.price);
   const rebajado = Math.round(precio * (1 - CAMPANA_FEED.pct / 100) * 100) / 100;
   const desc = (p.descripcion || [p.short].concat(p.bullets || []).join('. ') || p.title).replace(/\s+/g, ' ').trim().slice(0, 4900);

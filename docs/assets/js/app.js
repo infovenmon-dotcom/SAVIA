@@ -106,7 +106,10 @@ function cardProducto(p, { compacta = false } = {}) {
   const desc = compacta ? '' : `<p class="card-desc">${acc(p.indicado || p.short)}</p>`;
 
   let acciones;
-  if (agotado) {
+  if (p.proximamente) {
+    acciones = `<a class="btn btn-secundario btn-sm btn-bloque" href="/producto/${p.handle}/#avisar">🔔 Avísame cuando salga</a>`
+      + `<button class="btn btn-secundario btn-sm btn-bloque" onclick="abrirFicha('${p.handle}')">Ver detalles</button>`;
+  } else if (agotado) {
     acciones = ((enVacaciones() && !p.exclusiveWeb)
       ? `<a class="btn btn-amazon btn-sm btn-bloque" href="${DATA.amazonStore}" target="_blank" rel="noopener">Comprar en Amazon</a>`
       : `<button class="btn btn-secundario btn-sm btn-bloque" disabled>${p.proximamente ? 'Próximamente' : (enVacaciones() ? 'Volvemos pronto' : 'Agotado')}</button>`)
@@ -440,7 +443,8 @@ function abrirFicha(handle) {
         ${_agotado
           ? ((enVacaciones() && !p.exclusiveWeb)
               ? `<a class="btn btn-amazon btn-bloque" href="${DATA.amazonStore}" target="_blank" rel="noopener">Comprar en Amazon</a>`
-              : `<button class="btn btn-secundario btn-bloque" disabled>${p.proximamente ? 'Próximamente' : (enVacaciones() ? 'Volvemos pronto' : 'No disponible temporalmente')}</button>`)
+              : `<button class="btn btn-secundario btn-bloque" disabled>${p.proximamente ? 'Próximamente' : (enVacaciones() ? 'Volvemos pronto' : 'No disponible temporalmente')}</button>`
+                + ((p.proximamente && window.SaviaAvisame) ? SaviaAvisame.html(p.handle) : ''))
           : `<button class="btn btn-primario btn-bloque" onclick="addToCart('${p.handle}'); cerrarFicha();">Añadir al carrito</button>
         ${amazon}`}
       </div>`;

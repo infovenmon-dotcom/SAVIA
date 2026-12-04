@@ -3412,6 +3412,50 @@ async function manejarContacto(request, env, cors) {
   return jsonResp({ ok: true }, 200, cors);
 }
 
+/* ---------- "¿Quieres que te avisemos?" (productos Próximamente) ----------
+   Guarda aviso:<handle>:<email> en KV. NO da de alta en la newsletter ni
+   manda correo de bienvenida: solo sirve para avisar cuando salga el
+   producto. El panel lo lista por /admin/avisos. */
+async function manejarAvisame(request, env, cors) {
+  let body;
+  try { body = await request.json(); } catch { return jsonResp({ ok: false, error: 'json' }, 400, cors); }
+  if (String(body.web || '').trim()) return jsonResp({ ok: true }, 200, cors); // bot
+  const email = String(body.email || '').trim().toLowerCase().slice(0, 120);
+  const handle = String(body.handle || '').trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return jsonResp({ ok: false, error: 'email' }, 400, cors);
+  if (!/^[a-z0-9-]{1,80}$/.test(handle)) return jsonResp({ ok: false, error: 'producto' }, 400, cors);
+  if (!env.SAVIA_KV) return jsonResp({ ok: false, error: 'kv' }, 502, cors);
+  const ip = _ipCliente(request);
+  const kIp = 'avisoip:' + ip;
+  const n = parseInt(await env.SAVIA_KV.get(kIp) || '0', 10) || 0;
+  if (n >= 20) return jsonResp({ ok: false, error: 'limite' }, 429, cors);
+  await env.SAVIA_KV.put(kIp, String(n + 1), { expirationTtl: 3600 });
+  const ts = Math.floor(Date.now() / 1000);
+  await env.SAVIA_KV.put('aviso:' + handle + ':' + email, JSON.stringify({ ts, handle, email }),
+    { metadata: { ts }, expirationTtl: 400 * 86400 });
+  return jsonResp({ ok: true }, 200, cors);
+}
+
+/* Lista de avisos pendientes (panel), agrupados por producto. */
+async function manejarAvisosLista(request, env, cors) {
+  if (!_authAdmin(request, env)) return jsonResp({ error: 'no_autorizado' }, 401, cors);
+  if (!env.SAVIA_KV) return jsonResp({ avisos: {} }, 200, cors);
+  const avisos = {};
+  let cursor;
+  do {
+    const l = await env.SAVIA_KV.list({ prefix: 'aviso:', limit: 1000, cursor });
+    for (const k of l.keys) {
+      const resto = k.name.slice(6);
+      const i = resto.indexOf(':');
+      if (i < 0) continue;
+      const h = resto.slice(0, i);
+      (avisos[h] = avisos[h] || []).push({ email: resto.slice(i + 1), ts: (k.metadata && k.metadata.ts) || 0 });
+    }
+    cursor = l.list_complete ? null : l.cursor;
+  } while (cursor);
+  return jsonResp({ avisos }, 200, cors);
+}
+
 /* Lista de mensajes de contacto guardados (panel). */
 async function manejarContactosLista(request, env, cors) {
   if (!_authAdmin(request, env)) return jsonResp({ error: 'no_autorizado' }, 401, cors);
@@ -3963,6 +4007,12 @@ export default {
       // Alta en la newsletter (público). Envía email de bienvenida.
       if (path === '/sorteo' && request.method === 'POST') {
         return await manejarSorteo(request, env, cors);
+      }
+      if (path === '/avisame' && request.method === 'POST') {
+        return await manejarAvisame(request, env, cors);
+      }
+      if (path === '/admin/avisos' && request.method === 'POST') {
+        return await manejarAvisosLista(request, env, cors);
       }
       if (path === '/subscribe' && request.method === 'POST') {
         return await manejarSuscripcion(request, env, cors);
