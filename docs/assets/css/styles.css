@@ -2035,9 +2035,18 @@ a.card-img, a.combina-img { color: inherit; text-decoration: none; }
 }
 
 /* Gamas nuevas dentro de una familia (Colección Raíces, Caprichos) */
-.familia-gama { margin: 0 0 8px; }
-.familia-gama h2, .familia-gama-resto { font-family: 'Playfair Display', Georgia, serif; color: var(--verde-oscuro); font-size: 1.45rem; margin: 6px 0 6px; }
-.familia-gama > p { max-width: 760px; margin: 0 0 14px; line-height: 1.55; color: var(--texto-suave); }
-.familia-gama-resto { margin-top: 10px; margin-bottom: 14px; }
-.familia-gama .familia-card { position: relative; }
+.familia-gama { --g-fondo: #eef1e4; --g-fondo2: #f8f6ee; --g-acento: #4f6136; --g-oro: #b08a3e; position: relative; margin: 0 0 30px; padding: 30px 22px 22px; border-radius: 22px; background: radial-gradient(120% 90% at 50% 0%, var(--g-fondo2) 0%, var(--g-fondo) 70%); border: 1px solid color-mix(in srgb, var(--g-oro) 35%, transparent); box-shadow: inset 0 0 0 6px rgba(255,255,255,.55); }
+.familia-gama.gama-caprichos { --g-fondo: #f6e7e3; --g-fondo2: #fcf5f1; --g-acento: #7d2f45; --g-oro: #b9874a; }
+.gama-cab { text-align: center; max-width: 720px; margin: 0 auto 22px; }
+.gama-kicker { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--g-oro); margin-bottom: 6px; }
+.familia-gama h2 { margin: 0; line-height: 1.05; font-weight: 400; color: var(--g-acento); }
+.gama-pre { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 1rem; letter-spacing: .38em; text-transform: uppercase; color: var(--g-acento); opacity: .8; margin-bottom: 2px; }
+.gama-nombre { display: block; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 700; font-size: clamp(2.4rem, 6vw, 3.6rem); letter-spacing: .01em; background: linear-gradient(180deg, var(--g-acento) 30%, color-mix(in srgb, var(--g-acento) 55%, var(--g-oro)) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .1em .08em; }
+.gama-orla { display: block; width: 220px; max-width: 70%; height: 22px; margin: 6px auto 12px; color: var(--g-oro); }
+.gama-cab p { margin: 0; line-height: 1.6; color: #5d594d; font-size: .95rem; }
+.familia-gama .familia-grid { margin-bottom: 0; }
+.familia-gama .familia-card { border-color: color-mix(in srgb, var(--g-oro) 30%, var(--borde)); }
+.familia-gama-resto { font-family: 'Playfair Display', Georgia, serif; color: var(--verde-oscuro); font-size: 1.45rem; margin: 10px 0 14px; }
 .familia-prox { align-self: flex-start; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #8a6a1f; background: #f6ecd2; border-radius: 999px; padding: 3px 9px; }
+@media (max-width: 520px) { .familia-gama { padding: 24px 12px 14px; border-radius: 18px; } .gama-pre { font-size: .82rem; } }
+@media (min-width: 700px) { .familia-gama .familia-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 900px; margin-left: auto; margin-right: auto; } }

@@ -349,6 +349,8 @@ ${PIE}
 }
 
 /* --- paginas por familia --- */
+const slugGama = g => g.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^coleccion\s+/, '').replace(/[^a-z0-9]+/g, '-');
+const ORLA = '<svg class="gama-orla" viewBox="0 0 240 24" aria-hidden="true"><path d="M4 12H96M144 12H236" stroke="currentColor" stroke-width="1"/><circle cx="100" cy="12" r="1.8" fill="currentColor"/><circle cx="140" cy="12" r="1.8" fill="currentColor"/><path d="M120 3c-6 4-9 7-9 9s3 5 9 9c6-4 9-7 9-9s-3-5-9-9z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M120 6v12" stroke="currentColor" stroke-width="1"/><path d="M108 12c-3-3-6-4-8-4M132 12c3-3 6-4 8-4M108 12c-3 3-6 4-8 4M132 12c3 3 6 4 8 4" fill="none" stroke="currentColor" stroke-width="1"/></svg>';
 const GAMAS = {
   'Colección Raíces': 'Ingredientes de la tierra para el cuidado de cada día: avena, flor de hibisco y planta de tomate. Pastillas grandes de 155 g con cordón de algodón para colgar.',
   'Colección Caprichos': 'Aromas golosos para darte un capricho en la ducha: calabaza y especias, melocotón y vino, caramelo de violeta. 155 g, con cordón de algodón.',
@@ -447,9 +449,13 @@ ${CABECERA}
       ${f.intro.map(t => `<p>${esc(t)}</p>`).join('\n      ')}
     </header>
 
-${gamas.map(g => `    <section class="familia-gama" aria-label="${esc(g)}">
-      <h2>${esc(g)}</h2>
-      ${GAMAS[g] ? `<p>${esc(GAMAS[g])}</p>` : ''}
+${gamas.map(g => `    <section class="familia-gama gama-${esc(slugGama(g))}" aria-label="${esc(g)}">
+      <header class="gama-cab">
+        <span class="gama-kicker">✦ Novedad ✦</span>
+        <h2><span class="gama-pre">Colección</span> <span class="gama-nombre">${esc(g.replace(/^Colección\s+/i, ''))}</span></h2>
+        ${ORLA}
+        ${GAMAS[g] ? `<p>${esc(GAMAS[g])}</p>` : ''}
+      </header>
       <div class="familia-grid">${prods.filter(p => p.gama === g).map(tarjeta).join('')}
       </div>
     </section>

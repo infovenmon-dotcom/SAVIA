@@ -601,7 +601,7 @@ window.SAVIA_DATA = {
     },
     {
       "handle": "jabon-avena-karite",
-      "title": "Jabón Artesanal Avena, Canela y Karité",
+      "title": "Jabón Abrazo de Avena · Avena, canela y karité",
       "short": "Avena, karité y canela · piel seca o sensible · 155 g con cordón",
       "features": [
         "Avena - calma y suaviza la piel",
@@ -656,7 +656,7 @@ window.SAVIA_DATA = {
     },
     {
       "handle": "jabon-hibisco-amapola",
-      "title": "Jabón Artesanal Hibisco y Amapola",
+      "title": "Jabón Amanecer de Hibisco · Hibisco, amapola y limón",
       "short": "Flor de hibisco, semillas de amapola y limón · exfoliación suave · 155 g con cordón",
       "features": [
         "Flor de hibisco - antioxidante, piel más luminosa",
@@ -711,7 +711,7 @@ window.SAVIA_DATA = {
     },
     {
       "handle": "jabon-tomate-matcha",
-      "title": "Jabón Artesanal Planta de Tomate y Matcha",
+      "title": "Jabón Huerta de Verano · Planta de tomate, matcha y arcilla verde",
       "short": "Aroma de planta de tomate, té matcha y arcilla verde · purificante · 155 g con cordón",
       "features": [
         "Aroma de planta de tomate - verde y fresco",
@@ -766,7 +766,7 @@ window.SAVIA_DATA = {
     },
     {
       "handle": "jabon-calabaza-especias",
-      "title": "Jabón Artesanal Calabaza y Especias",
+      "title": "Jabón Hoguera de Otoño · Calabaza, macadamia y especias",
       "short": "Aceite de calabaza, macadamia y especias · piel seca · 155 g con cordón",
       "features": [
         "Aceite de semilla de calabaza - nutre la piel",
@@ -821,7 +821,7 @@ window.SAVIA_DATA = {
     },
     {
       "handle": "jabon-melocoton-vino",
-      "title": "Jabón Artesanal Melocotón y Vino",
+      "title": "Jabón Brindis · Melocotón y vino tinto",
       "short": "Aceite de melocotón y vino tinto · piel madura · 155 g con cordón",
       "features": [
         "Aceite de hueso de melocotón - vitaminas A, B y E",
@@ -875,7 +875,7 @@ window.SAVIA_DATA = {
     },
     {
       "handle": "jabon-caramelo-violeta",
-      "title": "Jabón Artesanal Caramelo de Violeta",
+      "title": "Jabón Violetas de Madrid · Malva azul y caramelo de violeta",
       "short": "Malva azul y aroma de caramelo de violeta · piel sensible · 155 g con cordón",
       "features": [
         "Malva azul - calma y suaviza",
