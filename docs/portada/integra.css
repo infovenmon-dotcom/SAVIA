@@ -352,3 +352,7 @@ a.ph{display:block;color:inherit}
 @media(max-width:860px){.gift-caja{right:16px;bottom:-30px;width:44%}.gift-txt{padding-top:3.4rem}}
 .drop{display:none}
 html.intro-lock,html.intro-lock body{overflow:hidden;touch-action:none;height:100%}
+
+/* Tienda: todas las familias visibles a la vez (sin desplazar a la derecha) */
+#chips{flex-wrap:wrap;overflow:visible;gap:8px}
+@media(max-width:600px){#chips .chip{font-size:.84rem;padding:.5em .9em}}
