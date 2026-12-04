@@ -77,7 +77,7 @@ async function cargarProductos(url) {
   const json = txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1);
   const data = JSON.parse(json);
   const map = {};
-  for (const p of data.products) map[p.handle] = { price: p.price, title: p.title, collection: p.collection };
+  for (const p of data.products) map[p.handle] = { price: p.price, title: p.title, collection: p.collection, proximamente: !!p.proximamente };
   _cacheProductos = map;
   _cacheTs = ahora;
   return map;
@@ -380,6 +380,8 @@ async function crearCheckout(request, env, cors) {
   const zonaEnvio = zona === 'baleares' ? 'baleares' : 'peninsula';
 
   const productos = await cargarProductos(env.PRODUCTS_URL);
+  // "Próximamente": todavía no se vende aunque alguien lo meta a mano en la petición.
+  for (const h of Object.keys(itemsVendibles)) if (productos[h] && productos[h].proximamente) delete itemsVendibles[h];
   const { cobradas, freeByHandle, envio, unidades } = calcular(itemsVendibles, productos, cfg, zonaEnvio);
 
   if (unidades === 0 || Object.keys(cobradas).length === 0) {
