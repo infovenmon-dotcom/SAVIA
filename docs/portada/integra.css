@@ -351,3 +351,4 @@ a.ph{display:block;color:inherit}
 .gift-caja figcaption{font-size:.78rem;color:#2c4a3c;text-align:center;padding-top:5px;font-weight:600}
 @media(max-width:860px){.gift-caja{right:16px;bottom:-30px;width:44%}.gift-txt{padding-top:3.4rem}}
 .drop{display:none}
+html.intro-lock,html.intro-lock body{overflow:hidden;touch-action:none;height:100%}

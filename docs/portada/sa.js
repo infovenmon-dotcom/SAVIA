@@ -1,7 +1,7 @@
 /* Savia de Alma · portada nueva. Diseño en data.js/sa.css; precios, carrito y pago
    son los de la web (products.js + panel, cart.js, checkout.js). */
 (async()=>{
-try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)scrollTo(0,0)}catch(e){}
+try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash){scrollTo(0,0);document.documentElement.classList.add('intro-lock');addEventListener('load',()=>{if(document.documentElement.classList.contains('intro-lock'))scrollTo(0,0)});setTimeout(()=>document.documentElement.classList.remove('intro-lock'),12000)}}catch(e){}
 /* Precios en vivo del panel (ofertas/tachados) antes de pintar; si tarda, seguimos con los locales. */
 if(typeof cargarConfigRemota==='function')await Promise.race([cargarConfigRemota(),new Promise(r=>setTimeout(r,2500))]);
 const WEB=(window.SAVIA_DATA&&SAVIA_DATA.products)||[];
@@ -156,8 +156,9 @@ const bloom=()=>{const lg=$('#lg');if(!lg)return;const R=lg.getBoundingClientRec
   lf.animate([{opacity:0,transform:`translate(${dx}px,${dy}px) scale(.05) rotate(-70deg)`},{opacity:1,transform:'translate(0,0) scale(1.12) rotate(6deg)',offset:.75},{opacity:1,transform:'none'}],{duration:800,delay:620+k*95,easing:'cubic-bezier(.25,.9,.3,1)',fill:'forwards'})});
  $$('#lg .lg-dot').forEach((d,k)=>d.animate([{opacity:0,transform:'scale(0)'},{opacity:1,transform:'scale(1.4)',offset:.6},{opacity:1,transform:'none'}],{duration:450,delay:1250+k*45,easing:'ease-out',fill:'forwards'}));
  $('.lg-txt').animate([{opacity:1,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}],{duration:800,delay:1700,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'})};
+const unlock=()=>{document.documentElement.classList.remove('intro-lock');if(!location.hash)scrollTo(0,0)};
 const intro=()=>{const ld=$('#loader'),fl=$('#falling'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
- if(reduce){ld.classList.add('out','gone');window.saviaIntroFin=Date.now();startHero();return}
+ if(reduce){ld.classList.add('out','gone');window.saviaIntroFin=Date.now();unlock();startHero();return}
  const leaves=$$('#lg .lg-leaf').sort(()=>Math.random()-.5);
  leaves.forEach((lf,k)=>setTimeout(()=>{const r=lf.getBoundingClientRect();const im=document.createElement('img');im.src=lf.src;im.alt='';
   Object.assign(im.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px'});fl.appendChild(im);lf.style.visibility='hidden';
@@ -166,7 +167,7 @@ const intro=()=>{const ld=$('#loader'),fl=$('#falling'),reduce=matchMedia('(pref
    {transform:`translate(${-dir*sw}px,${fall*.35}px) rotate(${rot*.4}deg)`,offset:.4},{transform:`translate(${dir*sw}px,${fall*.7}px) rotate(${rot*.75}deg)`,offset:.7},
    {transform:`translate(${-dir*sw*.4}px,${fall}px) rotate(${rot}deg)`}],{duration:dur,easing:'cubic-bezier(.45,.05,.55,.95)',fill:'forwards'});
   a.onfinish=()=>im.remove()},k*190));
- setTimeout(()=>{ld.classList.add('out');startHero()},leaves.length*190+500);
+ setTimeout(()=>{ld.classList.add('out');unlock();startHero()},leaves.length*190+500);
  setTimeout(()=>{ld.classList.add('gone');window.saviaIntroFin=Date.now()},leaves.length*190+2900)};
 let introDone=false;const runIntro=()=>{if(introDone)return;introDone=true;intro()};
 Promise.race([Promise.all($$('#lg img').map(i=>i.decode().catch(()=>0))),new Promise(r=>setTimeout(r,2500))]).then(()=>{bloom();setTimeout(runIntro,3200)});setTimeout(runIntro,7000);
