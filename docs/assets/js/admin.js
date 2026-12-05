@@ -1276,7 +1276,7 @@ async function cargarAvisos() {
     const av = d.avisos || {};
     const esc = t => String(t || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const prods = (window.SAVIA_DATA && SAVIA_DATA.products) || [];
-    const nombre = h => { const p = prods.find(x => x.handle === h); return p ? p.title : h; };
+    const nombre = h => { const p = prods.find(x => x.handle === h); if (p) return p.title; if (/^coleccion-/.test(h)) return 'Colección ' + h.slice(10).replace(/^./, c => c.toUpperCase()).replace('Raices', 'Raíces') + ' (antes del destape)'; return h; };
     const hs = Object.keys(av).sort((a, b) => av[b].length - av[a].length);
     const total = hs.reduce((n, h) => n + av[h].length, 0);
     _msg(msg, total ? total + ' aviso(s) en ' + hs.length + ' producto(s)' : '', 'ok');

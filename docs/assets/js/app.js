@@ -529,7 +529,7 @@ function renderTienda() {
   if (!cont) return;
 
   cont.innerHTML = DATA.collections.map(col => {
-    const items = DATA.products.filter(p => p.collection === col.slug);
+    const items = DATA.products.filter(p => p.collection === col.slug && !p.tapado);
     const badge = col.exclusiveWeb ? ' <span class="etiqueta dorada" style="position:static;display:inline-block;vertical-align:middle">Exclusivo web</span>' : '';
     return `
       <section class="seccion" id="col-${col.slug}">

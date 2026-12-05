@@ -13,7 +13,7 @@ const SITIO = 'https://saviadealma.com';
 
 /* Sello de version de los assets: al cambiar un .js o .css hay que
    subirlo, o los navegadores siguen sirviendo la copia en cache. */
-const V = '20261205-5';
+const V = '20261205-6';
 
 /* --- cargar el catalogo sin navegador --- */
 const src = fs.readFileSync(path.join(RAIZ, 'assets/js/products.js'), 'utf8');
@@ -104,7 +104,7 @@ const PIE = `  <footer class="pie">
     <div class="panel-items" id="carrito-items"></div>
     <div class="panel-resumen" id="carrito-resumen"></div>
   </aside>
-  <script src="/assets/js/products.js?v=20261205-5"></script>
+  <script src="/assets/js/products.js?v=20261205-6"></script>
   <script>
     /* products.js guarda las imagenes con ruta relativa ("assets/img/..").
        Desde /producto/<handle>/ eso apunta dentro de esta carpeta y el
@@ -351,6 +351,30 @@ ${PIE}
 /* --- paginas por familia --- */
 const slugGama = g => g.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^coleccion\s+/, '').replace(/[^a-z0-9]+/g, '-');
 const ORLA = '<svg class="gama-orla" viewBox="0 0 240 24" aria-hidden="true"><path d="M4 12H96M144 12H236" stroke="currentColor" stroke-width="1"/><circle cx="100" cy="12" r="1.8" fill="currentColor"/><circle cx="140" cy="12" r="1.8" fill="currentColor"/><path d="M120 3c-6 4-9 7-9 9s3 5 9 9c6-4 9-7 9-9s-3-5-9-9z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M120 6v12" stroke="currentColor" stroke-width="1"/><path d="M108 12c-3-3-6-4-8-4M132 12c3-3 6-4 8-4M108 12c-3 3-6 4-8 4M132 12c3 3 6 4 8 4" fill="none" stroke="currentColor" stroke-width="1"/></svg>';
+/* Colecciones "tapadas" (antes del destape): una tarjeta por coleccion, sin
+   nombres ni fotos nitidas de los jabones, con pistas y el "Avisame". */
+const TEASER = {
+  'Colección Raíces': { lema: 'Tres jabones que nacen de la tierra.', pistas: [['🌾', 'Calma'], ['🌺', 'Luz'], ['🌿', 'Frescura']] },
+  'Colección Caprichos': { lema: 'Tres caprichos para los sentidos.', pistas: [['🍂', 'Otoño'], ['🍷', 'Brindis'], ['💜', 'Dulzura']] },
+};
+const DESTAPE = 'Se desvela el lunes 7 de diciembre';
+const teaserGama = (g, ps) => {
+  const t = TEASER[g] || { lema: '', pistas: [] };
+  const sl = slugGama(g);
+  return `    <section class="familia-gama gama-${esc(sl)} gama-tapada" id="coleccion-${esc(sl)}" aria-label="${esc(g)} · Próximamente">
+      <div class="teaser-fondo" aria-hidden="true">${ps.map(p => `<img src="${esc(rel(p.image))}" alt="" loading="lazy" width="300" height="300">`).join('')}</div>
+      <div class="teaser-cuerpo">
+        <span class="gama-kicker">✦ Muy pronto ✦</span>
+        <h2><span class="gama-pre">Colección</span> <span class="gama-nombre">${esc(g.replace(/^Colección\s+/i, ''))}</span></h2>
+        ${ORLA}
+        <p class="teaser-lema">${esc(t.lema)}</p>
+        <ul class="teaser-pistas">${t.pistas.map(([e, x]) => `<li><span class="teaser-sello">${e}<b>?</b></span>${esc(x)}</li>`).join('')}</ul>
+        <p class="teaser-fecha">${esc(DESTAPE)}</p>
+        <div data-avisame="coleccion-${esc(sl)}"></div>
+      </div>
+    </section>
+`;
+};
 const GAMAS = {
   'Colección Raíces': 'Ingredientes de la tierra para el cuidado de cada día: avena, flor de hibisco y planta de tomate. Pastillas grandes de 155 g con cordón de algodón para colgar.',
   'Colección Caprichos': 'Aromas golosos para darte un capricho en la ducha: calabaza y especias, melocotón y vino, caramelo de violeta. 155 g, con cordón de algodón.',
@@ -363,7 +387,7 @@ function paginaFamilia(f) {
   const sinGama = prods.filter(p => !p.gama);
   const vendibles = sinGama.filter(p => !p.proximamente);
   const resto = [...vendibles, ...sinGama.filter(p => p.proximamente)];
-  const orden = [...gamas.flatMap(g => prods.filter(p => p.gama === g)), ...resto];
+  const orden = [...gamas.flatMap(g => prods.filter(p => p.gama === g && !p.tapado)), ...resto];
   const conPrecio = p => typeof p.price === 'number' && isFinite(p.price) && p.price > 0;
   const lista = {
     '@context': 'https://schema.org',
@@ -449,7 +473,7 @@ ${CABECERA}
       ${f.intro.map(t => `<p>${esc(t)}</p>`).join('\n      ')}
     </header>
 
-${gamas.map(g => `    <section class="familia-gama gama-${esc(slugGama(g))}" aria-label="${esc(g)}">
+${gamas.map(g => prods.filter(p => p.gama === g).every(p => p.tapado) ? teaserGama(g, prods.filter(p => p.gama === g)) : `    <section class="familia-gama gama-${esc(slugGama(g))}" aria-label="${esc(g)}">
       <header class="gama-cab">
         <span class="gama-kicker">✦ Novedad ✦</span>
         <h2><span class="gama-pre">Colección</span> <span class="gama-nombre">${esc(g.replace(/^Colección\s+/i, ''))}</span></h2>
@@ -502,11 +526,24 @@ for (const f of FAMILIAS) {
 }
 
 /* --- escribir fichas --- */
+/* Mientras una coleccion esta tapada, su ficha no se indexa y lleva a la
+   tarjeta de la coleccion en la pagina de la familia. */
+const puenteTapado = (p) => {
+  const fam = FAMILIAS.find(f => f.coleccion === p.collection);
+  const dest = `/${fam ? fam.ruta : ''}/#coleccion-${slugGama(p.gama || '')}`;
+  return `<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="robots" content="noindex, follow">
+<title>${esc(p.gama || 'Próximamente')} · Próximamente | Savia de Alma</title>
+<meta http-equiv="refresh" content="0; url=${dest}"><link rel="canonical" href="${SITIO}${dest.split('#')[0]}">
+<script>location.replace(${JSON.stringify(dest)});</script></head>
+<body><p><a href="${dest}">${esc(p.gama || 'Próximamente')}: muy pronto</a></p></body></html>
+`;
+};
 let n = 0;
 for (const p of PRODUCTOS) {
   const dir = path.join(RAIZ, 'producto', p.handle);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), ficha(p));
+  fs.writeFileSync(path.join(dir, 'index.html'), p.tapado ? puenteTapado(p) : ficha(p));
   n++;
 }
 
@@ -522,7 +559,7 @@ for (const p of PRODUCTOS) {
   const a = html.indexOf(INI), b = html.indexOf(FIN);
   if (a < 0 || b < a) throw new Error('tienda.html: faltan los marcadores del indice de productos');
   const cols = (DATA.collections || []).map(col => {
-    const items = PRODUCTOS.filter(p => p.collection === col.slug);
+    const items = PRODUCTOS.filter(p => p.collection === col.slug && !p.tapado);
     if (!items.length) return '';
     const fam = FAMILIA_DE[col.slug];
     const h2 = fam ? `<a href="/${fam.ruta}/">${esc(col.name)}</a>` : esc(col.name);
@@ -645,7 +682,7 @@ const hoy = new Date().toISOString().slice(0, 10);
 const urls = [
   ...FIJAS.map(u => ({ loc: SITIO + u, pri: u === '/' ? '1.0' : '0.6' })),
   ...FAMILIAS.map(f => ({ loc: `${SITIO}/${f.ruta}/`, pri: '0.9' })),
-  ...PRODUCTOS.map(p => ({ loc: `${SITIO}/producto/${p.handle}/`, pri: '0.8' })),
+  ...PRODUCTOS.filter(p => !p.tapado).map(p => ({ loc: `${SITIO}/producto/${p.handle}/`, pri: '0.8' })),
 ];
 fs.writeFileSync(path.join(RAIZ, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`
@@ -710,7 +747,7 @@ Tienda oficial: ${SITIO}/tienda.html
 - Envio a peninsula desde la web. Venta en Amazon.es para el resto de Europa.
 
 ## Productos
-${PRODUCTOS.map(p => {
+${PRODUCTOS.filter(p => !p.tapado).map(p => {
   const precio = (typeof p.price === 'number' && isFinite(p.price) && p.price > 0)
     ? ` ${Number(p.price).toFixed(2)} EUR`
     : ' Proximamente, precio sin confirmar.';
