@@ -1015,12 +1015,13 @@ window.SAVIA_DATA = {
       "collection": "jabones",
       "collectionName": "Jabones Artesanales",
       "emoji": "🧼",
-      "image": "assets/img/products/jabon-naranja-canela.jpg",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_000633_9f664ac9-2580-44c3-b136-50f911879dc7.png",
       "images": [
-        "assets/img/products/jabon-naranja-canela.jpg",
-        "assets/img/products/jabon-naranja-canela-2.jpg",
-        "assets/img/products/jabon-naranja-canela-3.jpg",
-        "assets/img/products/jabon-naranja-canela-4.jpg"
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_000633_9f664ac9-2580-44c3-b136-50f911879dc7.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_000209_c5e42698-fcc3-45b0-9a93-726710878573.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_000209_6330b818-66b3-4cce-a42d-63065e9c5a9a.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_000212_a23736f1-0afa-487e-8b3f-7a86b05a5001.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_000210_c64caf18-cff3-4187-bac9-98b926aa65c0.png"
       ],
       "bullets": [
         "AROMA CÁLIDO NARANJA Y CANELA: energizante y reconfortante.",
