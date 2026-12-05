@@ -139,6 +139,8 @@ function precioAntesDe(p) {
     const antes = Number(o[p.handle]);
     if (isFinite(antes) && antes > ahora) return antes;
   }
+  // 1b) Precio de referencia fijado en el catálogo (p. ej. lanzamiento).
+  if (p.precioAntes && Number(p.precioAntes) > ahora) return Number(p.precioAntes);
   // 2) Descuento por categoría: el "antes" es el precio base sin descuento.
   if (_dtoCategoria(p)) {
     const base = _precioBase(p);
