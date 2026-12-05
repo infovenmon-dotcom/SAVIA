@@ -41,13 +41,14 @@ async function entrar() {
 
 /* Cambiar entre pestañas */
 function mostrarTab(t) {
-  ['prod', 'envios', 'cuentas', 'beneficio', 'facturas', 'embudo', 'mensajes', 'opiniones'].forEach(x => {
+  ['prod', 'envios', 'cuentas', 'beneficio', 'facturas', 'embudo', 'mensajes', 'avisos', 'opiniones'].forEach(x => {
     document.getElementById('tab-' + x).classList.toggle('oculto', x !== t);
     document.getElementById('tb-' + x).classList.toggle('activo', x === t);
   });
   if (t === 'envios') { manInit(); if (!ENVIOS.length) cargarEnvios(); }
   if (t === 'embudo' && !document.getElementById('em-desde').value) rangoEmbudo(7);
   if (t === 'mensajes') cargarMensajes();
+  if (t === 'avisos') cargarAvisos();
   if (t === 'opiniones') cargarOpiniones();
 }
 
@@ -1264,6 +1265,33 @@ async function cargarMensajes() {
   }
 }
 
+
+/* ---------- Avisos "Próximamente" (quién quiere que le avisemos) ---------- */
+async function cargarAvisos() {
+  const msg = document.getElementById('av-msg');
+  const caja = document.getElementById('av-lista');
+  _msg(msg, 'Cargando…', '');
+  try {
+    const d = await _postAdmin('/admin/avisos', {});
+    const av = d.avisos || {};
+    const esc = t => String(t || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const prods = (window.SAVIA_DATA && SAVIA_DATA.products) || [];
+    const nombre = h => { const p = prods.find(x => x.handle === h); return p ? p.title : h; };
+    const hs = Object.keys(av).sort((a, b) => av[b].length - av[a].length);
+    const total = hs.reduce((n, h) => n + av[h].length, 0);
+    _msg(msg, total ? total + ' aviso(s) en ' + hs.length + ' producto(s)' : '', 'ok');
+    caja.innerHTML = hs.length ? hs.map(h => {
+      const lista = av[h].slice().sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      const emails = lista.map(x => x.email).join(', ');
+      return `<details style="border:1px solid #e5e0d5;border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#fff" open>
+        <summary style="cursor:pointer;font-weight:600">${esc(nombre(h))} <span style="color:#a07a2c">· ${lista.length} ${lista.length === 1 ? 'persona' : 'personas'}</span></summary>
+        <div style="margin:10px 0 6px"><button class="btn btn-secundario btn-sm" onclick="navigator.clipboard.writeText(this.dataset.e).then(()=>{this.textContent='✔ Copiados'})" data-e="${esc(emails)}">📋 Copiar emails</button></div>
+        <table style="width:100%;font-size:.86rem;border-collapse:collapse">${lista.map(x => `<tr style="border-top:1px solid #f0ebe0"><td style="padding:5px 0"><a href="mailto:${esc(x.email)}">${esc(x.email)}</a></td><td style="padding:5px 0;text-align:right;color:#888">${x.ts ? new Date(x.ts * 1000).toLocaleString('es-ES') : ''}</td></tr>`).join('')}</table>
+      </details>`;
+    }).join('') : '<p class="nota">Todavía nadie ha pedido aviso.</p>';
+  } catch (e) { _msg(msg, 'No se han podido cargar: ' + e.message, 'err'); }
+}
+window.cargarAvisos = cargarAvisos;
 
 /* ---------- Opiniones de clientes + seguimiento post-compra ---------- */
 function _escA(t) { return String(t || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }

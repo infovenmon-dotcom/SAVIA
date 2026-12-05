@@ -70,6 +70,7 @@
         <button class="tab-btn" id="tb-facturas" onclick="mostrarTab('facturas')">🧾 Facturas</button>
         <button class="tab-btn" id="tb-embudo" onclick="mostrarTab('embudo')">📈 Embudo</button>
         <button class="tab-btn" id="tb-mensajes" onclick="mostrarTab('mensajes')">💬 Mensajes</button>
+        <button class="tab-btn" id="tb-avisos" onclick="mostrarTab('avisos')">🔔 Avisos</button>
         <button class="tab-btn" id="tb-opiniones" onclick="mostrarTab('opiniones')">⭐ Opiniones</button>
       </div>
 
@@ -383,6 +384,14 @@
         <div id="msj-lista" style="margin-top:14px"></div>
       </div>
       </div><!-- /tab-mensajes -->
+      <div id="tab-avisos" class="oculto">
+      <div class="admin-caja" style="margin-top:0">
+        <h2 style="color:var(--verde-oscuro);font-size:1.2rem;margin:0 0 4px">🔔 Avísame cuando salga</h2>
+        <p class="nota" style="margin-bottom:12px">Clientes que han dejado su email en un producto «Próximamente» para que les avisemos cuando salga. No están dados de alta en la newsletter: solo pidieron este aviso.</p>
+        <div class="fila-top"><button class="btn btn-primario" onclick="cargarAvisos()">Actualizar</button><span class="msg" id="av-msg"></span></div>
+        <div id="av-lista" style="margin-top:14px"></div>
+      </div>
+      </div><!-- /tab-avisos -->
       <div id="tab-opiniones" class="oculto">
       <div class="admin-caja" style="margin-top:0">
         <h2 style="color:var(--verde-oscuro);font-size:1.2rem;margin:0 0 4px">⭐ Opiniones de clientes</h2>
@@ -404,6 +413,6 @@
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/products.js?v=20261205-4"></script>
-  <script src="assets/js/admin.js?v=20261029-1"></script>
+  <script src="assets/js/admin.js?v=20261205-1"></script>
 </body>
 </html>
