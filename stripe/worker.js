@@ -2699,7 +2699,9 @@ async function tareasSemanales(env) {
   if (await env.SAVIA_KV.get('semanal:' + semana)) return { ok: true, yaHecho: semana };
   await env.SAVIA_KV.put('semanal:' + semana, String(Date.now()), { expirationTtl: 30 * 86400 });
   const enVentanaBF = Date.now() >= Date.parse(ACCESO_DESDE) && Date.now() < Date.parse(CAMPANA.hasta);
-  if (!campanaActiva(await getConfig(env)) && !enVentanaBF) await encolarNewsletterSemanal(env);
+  const domColecciones = Date.now() >= Date.parse(DOMINGO_COLECCIONES.desde) && Date.now() < Date.parse(DOMINGO_COLECCIONES.hasta);
+  if (domColecciones) await _encolar(env, 'colecciones-teaser', await nlDestinatarios(env));
+  else if (!campanaActiva(await getConfig(env)) && !enVentanaBF) await encolarNewsletterSemanal(env);
   else console.log('newsletter semanal omitida: Black Friday (acceso anticipado o campaña)');
   try { await enviarSeguimientos(env); } catch (e) { console.error('seguimiento:', e); }
   if (hayEmail(env) && env.ORDER_EMAIL_TO) {
@@ -2764,7 +2766,9 @@ async function procesarCola(env, desdeCron = false) {
       if (!(await env.SAVIA_KV.get('unsub:' + to))) {
         const token = await nlToken(to, env);
         const unsub = nlWorker(env) + '/unsubscribe?e=' + encodeURIComponent(to) + '&amp;t=' + token;
-        const { subject, html } = job.tpl === 'semanal'
+        const { subject, html } = job.tpl === 'colecciones-teaser'
+          ? construirCorreoColecciones(unsub)
+          : job.tpl === 'semanal'
           ? construirCorreoSemanal(ctxSemanal.prod, ctxSemanal.prods, ctxSemanal.cfg, unsub, ctxSemanal.resenas, !!(await env.SAVIA_KV.get('sorteo:' + to)))
           : construirCorreoBF(job.tpl, unsub, accesoUrl(to, await accesoToken(to, env), job.tpl), job.tpl === 'bf-acceso' ? await env.SAVIA_KV.get('sorteo:ganador') : null, ctxBF);
         const r = await enviarEmail(env, { to, subject, html, replyTo: env.ORDER_EMAIL_TO || undefined, fromName: 'Savia de Alma', soloBrevo: !quedaResend });
@@ -2983,6 +2987,35 @@ function construirCorreoBF(tipo, unsub, enlaceAcceso, ganador, ctx) {
   return { subject: t.subject || 'Black Friday en Savia de Alma', html };
 }
 
+/* ---------- Correo especial: colecciones Raíces y Caprichos (antes del destape) ----------
+   Sustituye a la newsletter del domingo 6/12. Sin precios ni nombres: solo la
+   expectación, las pistas y el enlace para pedir aviso. */
+const DOMINGO_COLECCIONES = { desde: '2026-12-06T00:00:00+01:00', hasta: '2026-12-07T00:00:00+01:00' };
+function construirCorreoColecciones(unsub) {
+  const utm = 'utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=colecciones-teaser';
+  const bloque = (slug, nombre, color, lema, pistas) =>
+    `<a href="${NL_SITE}/jabon-artesanal/?${utm}&amp;utm_content=${slug}#coleccion-${slug}" style="display:block;text-decoration:none;margin:18px 0 6px">` +
+    `<img src="${NL_SITE}/assets/img/colecciones/email-${slug}.jpg" alt="Colección ${nombre} · Se desvela el lunes 7 de diciembre" width="560" style="width:100%;max-width:560px;height:auto;border-radius:14px;display:block"></a>` +
+    `<p style="margin:10px 0 10px;text-align:center;font-size:14px;color:#666">Pistas: ${pistas}</p>` +
+    `<p style="margin:0 0 22px;text-align:center"><a href="${NL_SITE}/jabon-artesanal/?${utm}&amp;utm_content=avisame-${slug}#coleccion-${slug}" style="display:inline-block;background:${color};color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px">🔔 Avísame cuando salga</a></p>`;
+  const html =
+    `<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:560px;margin:0 auto;color:#333;line-height:1.6">` +
+    `<div style="text-align:center;padding:18px 0 6px"><img src="${NL_SITE}/assets/img/logo-negro.png" alt="Savia de Alma" width="90" style="width:90px;height:auto"></div>` +
+    `<div style="text-align:center;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#B07A2E;font-weight:700">✦ Muy pronto ✦</div>` +
+    `<h1 style="text-align:center;font-family:Georgia,serif;font-weight:400;color:#2f3d22;font-size:28px;line-height:1.25;margin:8px 0 14px">Algo nuevo se está preparando en el taller</h1>` +
+    `<p>Llevamos semanas con las manos en la masa. Son <strong>seis jabones nuevos</strong>: pastillas grandes de <strong>155 g con cordón de algodón</strong>, hechos a mano en España con aceite de oliva y de coco.</p>` +
+    `<p>Los hemos reunido en <strong>dos colecciones</strong> y el <strong>lunes 7 de diciembre</strong> te enseñamos cómo son. Hasta entonces, solo te dejamos asomarte:</p>` +
+    bloque('raices', 'Raíces', '#3d5a2a', 'Tres jabones que nacen de la tierra.', '🌾 Calma · 🌺 Luz · 🌿 Frescura') +
+    bloque('caprichos', 'Caprichos', '#7d2f45', 'Tres caprichos para los sentidos.', '🍂 Otoño · 🍷 Brindis · 💜 Dulzura') +
+    `<div style="border:1px solid #e7ded2;background:#faf6ee;border-radius:12px;padding:16px 18px;margin:8px 0 18px">` +
+    `<p style="margin:0 0 6px;font-weight:700;color:#2f3d22">¿Te atreves a adivinar?</p>` +
+    `<p style="margin:0;font-size:14px;color:#555">Responde a este correo y cuéntanos qué aromas crees que esconden. Leemos todas las respuestas, y el lunes te decimos si has acertado.</p></div>` +
+    `<p>Y si estás pensando en un <strong>regalo de Navidad diferente</strong>, apúntate al aviso: serás de las primeras personas en verlos.</p>` +
+    `<p style="color:#1D6B50;font-weight:600;margin-top:24px">Gracias por estar ahí 💚<br>Savia de Alma</p>` +
+    `<hr style="border:none;border-top:1px solid #eee"><p style="color:#aaa;font-size:12px">Recibes este correo porque estás suscrito a la newsletter de Savia de Alma. <a href="${unsub}" style="color:#aaa">Darme de baja</a>.</p></div>`;
+  return { subject: '🌿 Algo nuevo llega el lunes… ¿te atreves a adivinar?', html };
+}
+
 /* Baja de la newsletter (enlace del correo). Devuelve una página simpática. */
 async function manejarBaja(request, env) {
   const url = new URL(request.url);
@@ -3030,6 +3063,13 @@ async function manejarNewsletter(request, env, cors) {
     const { subject, html } = construirCorreoBF(tipo, nlWorker(env) + '/unsubscribe?e=' + encodeURIComponent(to) + '&amp;t=' + token, accesoUrl(to, await accesoToken(to, env), tipo), await env.SAVIA_KV.get('sorteo:ganador'), ctxBF);
     const r = await enviarEmail(env, { to, subject: '[PRUEBA] ' + subject, html, replyTo: env.ORDER_EMAIL_TO || undefined, fromName: 'Savia de Alma' });
     return jsonResp({ ok: !!(r && r.ok), tipo }, 200, cors);
+  }
+  if (accion === 'prueba_colecciones') {
+    const to = body.to || env.ORDER_EMAIL_TO;
+    const token = await nlToken(to, env);
+    const { subject, html } = construirCorreoColecciones(nlWorker(env) + '/unsubscribe?e=' + encodeURIComponent(to) + '&amp;t=' + token);
+    const r = await enviarEmail(env, { to, subject: '[PRUEBA] ' + subject, html, replyTo: env.ORDER_EMAIL_TO || undefined, fromName: 'Savia de Alma' });
+    return jsonResp({ ok: !!(r && r.ok) }, 200, cors);
   }
   if (accion === 'cola') {
     return jsonResp(await estadoCola(env), 200, cors);
