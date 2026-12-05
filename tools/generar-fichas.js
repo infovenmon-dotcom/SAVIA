@@ -13,7 +13,7 @@ const SITIO = 'https://saviadealma.com';
 
 /* Sello de version de los assets: al cambiar un .js o .css hay que
    subirlo, o los navegadores siguen sirviendo la copia en cache. */
-const V = '20261205-1';
+const V = '20261205-2';
 
 /* --- cargar el catalogo sin navegador --- */
 const src = fs.readFileSync(path.join(RAIZ, 'assets/js/products.js'), 'utf8');
@@ -104,7 +104,7 @@ const PIE = `  <footer class="pie">
     <div class="panel-items" id="carrito-items"></div>
     <div class="panel-resumen" id="carrito-resumen"></div>
   </aside>
-  <script src="/assets/js/products.js?v=20261205-1"></script>
+  <script src="/assets/js/products.js?v=20261205-2"></script>
   <script>
     /* products.js guarda las imagenes con ruta relativa ("assets/img/..").
        Desde /producto/<handle>/ eso apunta dentro de esta carpeta y el
@@ -267,13 +267,13 @@ ${CABECERA}
       </div>
 
       <div class="ficha-info">
-        <p class="ficha-coleccion">${esc(p.collectionName || p.type || '')}${p.gama ? ' · ' + esc(p.gama) : ''}</p>
+        <p class="ficha-coleccion">${esc(p.collectionName || p.type || '')}</p>${p.gama ? `\n        <p class="ficha-gama ficha-gama-${slugGama(p.gama)}"><span>Colección</span> ${esc(p.gama.replace(/^Colección\s+/i, ''))}</p>` : ''}
         <h1>${esc(p.title)}</h1>
         ${p.lema ? `<p class="ficha-lema">${esc(p.lema)}</p>` : ''}
         ${p.destacado ? `<p class="ficha-destacado">${esc(p.destacado)}</p>` : ''}
         ${p.guia ? `<p class="ficha-guia"><a href="${esc(p.guia.url)}">${esc(p.guia.texto)}</a></p>` : ''}
         ${conPrecio
-          ? `<p class="ficha-precio" id="ficha-precio" data-handle="${p.handle}">${Number(p.price).toFixed(2).replace('.', ',')} €</p>`
+          ? `<p class="ficha-precio" id="ficha-precio" data-handle="${p.handle}">${Number(p.price).toFixed(2).replace('.', ',')} €</p>${p.lanzamiento ? '\n        <p class="sello-lanzamiento">✦ Precio especial de lanzamiento</p>' : ''}`
           : `<p class="ficha-precio ficha-sin-precio" id="ficha-precio" data-handle="${p.handle}">Precio por confirmar</p>`}
         <p class="ficha-corta">${esc(p.short || '')}</p>
         ${(p.colores && p.colores.length > 1) ? `<div class="ficha-colores">
@@ -391,7 +391,7 @@ function paginaFamilia(f) {
           <h3><a href="/producto/${p.handle}/">${esc(p.title)}</a></h3>
           ${(p.lema && !CLAIM_MEDICO.test(p.lema)) ? `<p class="familia-lema">${esc(p.lema)}</p>` : ''}
           ${conPrecio(p)
-            ? `<p class="familia-precio" data-precio-handle="${p.handle}">${Number(p.price).toFixed(2).replace('.', ',')} €</p>`
+            ? `<p class="familia-precio" data-precio-handle="${p.handle}">${Number(p.price).toFixed(2).replace('.', ',')} €</p>${p.lanzamiento ? '<p class="sello-lanzamiento">✦ Precio de lanzamiento</p>' : ''}`
             : '<p class="familia-precio">Precio por confirmar</p>'}
           ${p.proximamente
             ? (p.gama

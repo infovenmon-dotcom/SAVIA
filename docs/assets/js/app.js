@@ -128,8 +128,10 @@ function cardProducto(p, { compacta = false } = {}) {
       </a>
       <div class="card-cuerpo">
         <h3><a class="card-titulo" href="${urlFicha(p.handle)}" onclick="return clicFicha(event, '${p.handle}')">${acc(p.title)}</a></h3>
+        ${p.gama ? `<p class="card-gama">${acc(p.gama)}</p>` : ''}
         ${desc}
         ${bloquePrecio(p)}
+        ${p.lanzamiento ? '<p class="sello-lanzamiento">✦ Precio de lanzamiento</p>' : ''}
         <div class="card-acciones">
           ${acciones}
         </div>
