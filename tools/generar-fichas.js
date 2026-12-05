@@ -13,7 +13,7 @@ const SITIO = 'https://saviadealma.com';
 
 /* Sello de version de los assets: al cambiar un .js o .css hay que
    subirlo, o los navegadores siguen sirviendo la copia en cache. */
-const V = '20261205-6';
+const V = '20261205-7';
 
 /* --- cargar el catalogo sin navegador --- */
 const src = fs.readFileSync(path.join(RAIZ, 'assets/js/products.js'), 'utf8');
@@ -104,7 +104,7 @@ const PIE = `  <footer class="pie">
     <div class="panel-items" id="carrito-items"></div>
     <div class="panel-resumen" id="carrito-resumen"></div>
   </aside>
-  <script src="/assets/js/products.js?v=20261205-6"></script>
+  <script src="/assets/js/products.js?v=20261205-7"></script>
   <script>
     /* products.js guarda las imagenes con ruta relativa ("assets/img/..").
        Desde /producto/<handle>/ eso apunta dentro de esta carpeta y el
@@ -358,6 +358,10 @@ const TEASER = {
   'Colección Caprichos': { lema: 'Tres caprichos para los sentidos.', pistas: [['🍂', 'Otoño'], ['🍷', 'Brindis'], ['💜', 'Dulzura']] },
 };
 const DESTAPE = 'Se desvela el lunes 7 de diciembre';
+const FECHA_DESTAPE = '2026-12-07T00:00:00+01:00';
+/* El lunes se destapa solo: el navegador cambia la tarjeta por los jabones. */
+const SCRIPT_DESTAPE = `    <script>(function(){if(Date.now()<Date.parse('${FECHA_DESTAPE}'))return;document.querySelectorAll('.gama-tapada').forEach(function(e){e.remove()});document.querySelectorAll('.gama-real[hidden]').forEach(function(e){e.hidden=false});})();</script>
+`;
 const teaserGama = (g, ps) => {
   const t = TEASER[g] || { lema: '', pistas: [] };
   const sl = slugGama(g);
@@ -389,6 +393,17 @@ function paginaFamilia(f) {
   const resto = [...vendibles, ...sinGama.filter(p => p.proximamente)];
   const orden = [...gamas.flatMap(g => prods.filter(p => p.gama === g && !p.tapado)), ...resto];
   const conPrecio = p => typeof p.price === 'number' && isFinite(p.price) && p.price > 0;
+  const realGama = (g, ps, oculto) => `    <section class="familia-gama gama-${esc(slugGama(g))} gama-real" aria-label="${esc(g)}"${oculto ? ' hidden' : ''}>
+      <header class="gama-cab">
+        <span class="gama-kicker">✦ Novedad ✦</span>
+        <h2><span class="gama-pre">Colección</span> <span class="gama-nombre">${esc(g.replace(/^Colección\s+/i, ''))}</span></h2>
+        ${ORLA}
+        ${GAMAS[g] ? `<p>${esc(GAMAS[g])}</p>` : ''}
+      </header>
+      <div class="familia-grid">${ps.map(tarjeta).join('')}
+      </div>
+    </section>
+`;
   const lista = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -473,17 +488,7 @@ ${CABECERA}
       ${f.intro.map(t => `<p>${esc(t)}</p>`).join('\n      ')}
     </header>
 
-${gamas.map(g => prods.filter(p => p.gama === g).every(p => p.tapado) ? teaserGama(g, prods.filter(p => p.gama === g)) : `    <section class="familia-gama gama-${esc(slugGama(g))}" aria-label="${esc(g)}">
-      <header class="gama-cab">
-        <span class="gama-kicker">✦ Novedad ✦</span>
-        <h2><span class="gama-pre">Colección</span> <span class="gama-nombre">${esc(g.replace(/^Colección\s+/i, ''))}</span></h2>
-        ${ORLA}
-        ${GAMAS[g] ? `<p>${esc(GAMAS[g])}</p>` : ''}
-      </header>
-      <div class="familia-grid">${prods.filter(p => p.gama === g).map(tarjeta).join('')}
-      </div>
-    </section>
-`).join('')}${gamas.length ? `    <h2 class="familia-gama-resto">Todos nuestros jabones</h2>
+${gamas.map(g => { const ps = prods.filter(p => p.gama === g); return ps.every(p => p.tapado) ? teaserGama(g, ps) + realGama(g, ps, true) : realGama(g, ps, false); }).join('')}${gamas.some(g => prods.filter(p => p.gama === g).every(p => p.tapado)) ? SCRIPT_DESTAPE : ''}${gamas.length ? `    <h2 class="familia-gama-resto">Todos nuestros jabones</h2>
 ` : ''}    <section class="familia-grid" aria-label="${esc(f.h1)}">${resto.map(tarjeta).join('')}
     </section>
 
@@ -528,6 +533,11 @@ for (const f of FAMILIAS) {
 /* --- escribir fichas --- */
 /* Mientras una coleccion esta tapada, su ficha no se indexa y lleva a la
    tarjeta de la coleccion en la pagina de la familia. */
+const fichaTapada = (p) => {
+  const fam = FAMILIAS.find(f => f.coleccion === p.collection);
+  const dest = `/${fam ? fam.ruta : ''}/#coleccion-${slugGama(p.gama || '')}`;
+  return ficha(p).replace('<head>', `<head>\n  <script>if(Date.now()<Date.parse('${FECHA_DESTAPE}'))location.replace(${JSON.stringify(dest)});</script>`);
+};
 const puenteTapado = (p) => {
   const fam = FAMILIAS.find(f => f.coleccion === p.collection);
   const dest = `/${fam ? fam.ruta : ''}/#coleccion-${slugGama(p.gama || '')}`;
@@ -543,7 +553,7 @@ let n = 0;
 for (const p of PRODUCTOS) {
   const dir = path.join(RAIZ, 'producto', p.handle);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), p.tapado ? puenteTapado(p) : ficha(p));
+  fs.writeFileSync(path.join(dir, 'index.html'), p.tapado ? fichaTapada(p) : ficha(p));
   n++;
 }
 

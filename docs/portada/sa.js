@@ -7,7 +7,7 @@ if(typeof cargarConfigRemota==='function')await Promise.race([cargarConfigRemota
 const WEB=(window.SAVIA_DATA&&SAVIA_DATA.products)||[];
 WEB.forEach(w=>{if(w.image&&!/^(\/|https?:)/.test(w.image))w.image='/'+w.image});
 SA.p=SA.p.filter(p=>WEB.some(w=>w.handle===p.h));
-SA.p=SA.p.filter(p=>{const w=WEB.find(x=>x.handle===p.h);return !(w&&w.tapado)});SA.p.forEach(p=>{const w=WEB.find(x=>x.handle===p.h);if(!p.img||!p.img.length){const im=(w.images&&w.images.length?w.images:[w.image]).filter(Boolean).map(x=>/^(\/|https?:)/.test(x)?x:'/'+x);p.img=im}p.pr=precioDe(w);const a=precioAntesDe(w);p.antes=a&&a>p.pr?a:null;p.prox=!!w.proximamente;p.lanz=!!w.lanzamiento;p.gama=w.gama||'';p.ok=!p.prox&&(window.Carrito?Carrito.vendible(p.h):true)});
+SA.p=SA.p.filter(p=>{const w=WEB.find(x=>x.handle===p.h);return !(w&&w.tapado&&Date.now()<Date.parse(w.destape||0))});SA.p.forEach(p=>{const w=WEB.find(x=>x.handle===p.h);if(!p.img||!p.img.length){const im=(w.images&&w.images.length?w.images:[w.image]).filter(Boolean).map(x=>/^(\/|https?:)/.test(x)?x:'/'+x);p.img=im}p.pr=precioDe(w);const a=precioAntesDe(w);p.antes=a&&a>p.pr?a:null;p.prox=!!w.proximamente;p.lanz=!!w.lanzamiento;p.gama=w.gama||'';p.ok=!p.prox&&(window.Carrito?Carrito.vendible(p.h):true)});
 if(window.Carrito)Carrito.render();
 const P=SA.p, BY=Object.fromEntries(P.map(p=>[p.h,p])), $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const eur=n=>n.toFixed(2).replace('.',',')+' €', pp=p=>`<span class="price-wrap">${p.antes?`<s class="antes">${eur(p.antes)}</s>`:''}<span class="price">${eur(p.pr)}</span></span>`, dto=p=>p.antes?Math.max(1,Math.round((1-p.pr/p.antes)*100)):0, esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
