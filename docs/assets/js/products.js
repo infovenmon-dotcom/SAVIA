@@ -963,13 +963,13 @@ window.SAVIA_DATA = {
       "collection": "jabones",
       "collectionName": "Jabones Artesanales",
       "emoji": "🧼",
-      "image": "assets/img/products/jabon-cbd.jpg",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001529_ef9af73a-51e0-4502-bc7d-b9b83da520b2.png",
       "images": [
-        "assets/img/products/jabon-cbd.jpg",
-        "assets/img/products/jabon-cbd-2.jpg",
-        "assets/img/products/jabon-cbd-3.jpg",
-        "assets/img/products/jabon-cbd-4.jpg",
-        "assets/img/products/jabon-cbd-5.jpg"
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001529_ef9af73a-51e0-4502-bc7d-b9b83da520b2.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001528_74b2c2fd-4375-4ba2-ab55-ae468fc175ed.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001527_52675c4b-6acb-4bf1-802c-41ff37b43ca5.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001529_c2751fe9-6b07-48fc-8944-10fdeb853220.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001528_031e822f-c411-4dfb-8d69-9d8922fba68d.png"
       ],
       "bullets": [
         "CALMA Y EQUILIBRA: CBD (cannabidiol) que reconforta la piel reactiva.",
@@ -1067,9 +1067,13 @@ window.SAVIA_DATA = {
       "collection": "jabones",
       "collectionName": "Jabones Artesanales",
       "emoji": "🧼",
-      "image": "assets/img/products/jabon-borraja.jpg",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001527_52144fb6-9581-44d6-a6f5-1d8194d7b606.png",
       "images": [
-        "assets/img/products/jabon-borraja.jpg"
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001527_52144fb6-9581-44d6-a6f5-1d8194d7b606.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001528_265af55e-0bad-40b7-9016-0604b37edad7.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001528_d27ccedf-c1f1-4d4d-a50d-5b233f029f6c.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001638_cc0f37d9-fa13-414e-8839-b316f90675af.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001637_3611894d-d0e5-41a4-8112-171d997e4e95.png"
       ],
       "bullets": [
         "ACEITE DE BORRAJA: rico en omega-6 (GLA) que nutre en profundidad.",
@@ -1115,13 +1119,13 @@ window.SAVIA_DATA = {
       "collection": "jabones",
       "collectionName": "Jabones Artesanales",
       "emoji": "🧼",
-      "image": "assets/img/products/jabon-karite.jpg",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001638_d29d241b-237e-4e21-8918-54f8207c6a23.png",
       "images": [
-        "assets/img/products/jabon-karite.jpg",
-        "assets/img/products/jabon-karite-2.jpg",
-        "assets/img/products/jabon-karite-3.jpg",
-        "assets/img/products/jabon-karite-4.jpg",
-        "assets/img/products/jabon-karite-5.jpg"
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001638_d29d241b-237e-4e21-8918-54f8207c6a23.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001637_537156df-eb13-4998-8a4b-5c1802fb8886.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001637_bd611d6e-d2fd-45eb-b9ee-e04bbed5eafb.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001637_c136e8c0-3e47-41c0-9e19-39b699907de0.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001638_cd4e1c8c-06aa-48b9-8fef-8a2a2959c144.png"
       ],
       "bullets": [
         "HIDRATACIÓN intensiva y prolongada para piel seca o sensible.",
@@ -1167,12 +1171,13 @@ window.SAVIA_DATA = {
       "collection": "jabones",
       "collectionName": "Jabones Artesanales",
       "emoji": "🧼",
-      "image": "assets/img/products/jabon-arbol-te.jpg",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001638_810e1ba5-5f5c-48c9-bc91-9cc5149f6e93.png",
       "images": [
-        "assets/img/products/jabon-arbol-te.jpg",
-        "assets/img/products/jabon-arbol-te-2.jpg",
-        "assets/img/products/jabon-arbol-te-3.jpg",
-        "assets/img/products/jabon-arbol-te-4.jpg"
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001638_810e1ba5-5f5c-48c9-bc91-9cc5149f6e93.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001746_0a37ba7b-febc-42ef-9eb7-ca664ca54fc1.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001747_3aa031f0-0da1-401c-863a-f28f206da534.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001747_dc4319b9-5a52-4b1e-89b0-ed4b0c59d7ad.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001747_3d9d74b0-f466-4530-afa8-785ac4e160cd.png"
       ],
       "bullets": [
         "PURIFICA en profundidad y desobstruye los poros sin agredir.",
@@ -1218,13 +1223,13 @@ window.SAVIA_DATA = {
       "collection": "jabones",
       "collectionName": "Jabones Artesanales",
       "emoji": "🧼",
-      "image": "assets/img/products/jabon-rosa-mosqueta.jpg",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001748_383a2b82-6c5b-42ad-8b97-04d6e1e1e254.png",
       "images": [
-        "assets/img/products/jabon-rosa-mosqueta.jpg",
-        "assets/img/products/jabon-rosa-mosqueta-2.jpg",
-        "assets/img/products/jabon-rosa-mosqueta-3.jpg",
-        "assets/img/products/jabon-rosa-mosqueta-4.jpg",
-        "assets/img/products/jabon-rosa-mosqueta-5.jpg"
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001748_383a2b82-6c5b-42ad-8b97-04d6e1e1e254.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001748_235b41c2-1c8c-419c-abcb-ccc4f6e5d16c.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001747_567924c1-a94c-4047-b85c-1a2868dea97e.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001746_095792ab-f82a-4345-b1ec-2248d6ee5b33.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001857_80d0b0b5-68dc-4184-8e13-9817099ae491.png"
       ],
       "bullets": [
         "REGENERA la piel difuminando marcas, cicatrices y líneas.",
@@ -1270,13 +1275,13 @@ window.SAVIA_DATA = {
       "collection": "jabones",
       "collectionName": "Jabones Artesanales",
       "emoji": "🧼",
-      "image": "assets/img/products/jabon-argan.jpg",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001856_9739039e-7b9f-47aa-8d0f-eefb74dd30fb.png",
       "images": [
-        "assets/img/products/jabon-argan.jpg",
-        "assets/img/products/jabon-argan-2.jpg",
-        "assets/img/products/jabon-argan-3.jpg",
-        "assets/img/products/jabon-argan-4.jpg",
-        "assets/img/products/jabon-argan-5.jpg"
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001856_9739039e-7b9f-47aa-8d0f-eefb74dd30fb.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001857_29642e58-6034-4401-8f8e-56b481825881.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001856_6e5fbb9b-43c2-4faf-bd14-97f434f53ef2.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001855_d036ae71-4736-4902-ba3e-efb4813580eb.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001856_0512fb2c-28bb-4f51-b888-9a0740d3c2d4.png"
       ],
       "bullets": [
         "HIDRATACIÓN intensa y duradera con aceite de argán.",
@@ -1322,12 +1327,13 @@ window.SAVIA_DATA = {
       "collection": "jabones",
       "collectionName": "Jabones Artesanales",
       "emoji": "🧼",
-      "image": "assets/img/products/jabon-monoi.jpg",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001855_479b772c-63ba-4120-90ab-1a61704e1e4c.png",
       "images": [
-        "assets/img/products/jabon-monoi.jpg",
-        "assets/img/products/jabon-monoi-2.jpg",
-        "assets/img/products/jabon-monoi-3.jpg",
-        "assets/img/products/jabon-monoi-4.jpg"
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001855_479b772c-63ba-4120-90ab-1a61704e1e4c.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_001856_85f38527-c9f0-4259-9403-d896183164d5.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002008_5a42c13a-6e05-45f7-b011-5f981bc36493.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002007_e5663088-f416-48ef-b75f-7098ce2034b0.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002008_26c347fe-8fbc-4943-8d8b-24f52af938bd.png"
       ],
       "bullets": [
         "AROMA TROPICAL DE MONOI: un auténtico ritual sensorial.",
@@ -1373,13 +1379,13 @@ window.SAVIA_DATA = {
       "collection": "jabones",
       "collectionName": "Jabones Artesanales",
       "emoji": "🧼",
-      "image": "assets/img/products/jabon-pepita-uva.jpg",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002008_11cad34b-226a-47ca-9031-6fabf8e2b762.png",
       "images": [
-        "assets/img/products/jabon-pepita-uva.jpg",
-        "assets/img/products/jabon-pepita-uva-2.jpg",
-        "assets/img/products/jabon-pepita-uva-3.jpg",
-        "assets/img/products/jabon-pepita-uva-4.jpg",
-        "assets/img/products/jabon-pepita-uva-5.jpg"
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002008_11cad34b-226a-47ca-9031-6fabf8e2b762.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002007_e262c9f9-a24e-487c-b381-783743c4fc7b.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002008_36582df5-cde6-4fe7-8a2d-7f89af50ad6b.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002007_febf12b9-cce2-47f9-a55a-fcc4cc2fcbff.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002008_6669134e-b1cb-4fd1-b818-308fd1d20b55.png"
       ],
       "bullets": [
         "ANTIOXIDANTE natural que combate los radicales libres y el envejecimiento.",
@@ -1425,13 +1431,13 @@ window.SAVIA_DATA = {
       "collection": "jabones",
       "collectionName": "Jabones Artesanales",
       "emoji": "🧼",
-      "image": "assets/img/products/jabon-carbon-activo.jpg",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002117_932d526f-015a-4b8e-a2ef-bbf45756f5b5.png",
       "images": [
-        "assets/img/products/jabon-carbon-activo.jpg",
-        "assets/img/products/jabon-carbon-activo-2.jpg",
-        "assets/img/products/jabon-carbon-activo-3.jpg",
-        "assets/img/products/jabon-carbon-activo-4.jpg",
-        "assets/img/products/jabon-carbon-activo-5.jpg"
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002117_932d526f-015a-4b8e-a2ef-bbf45756f5b5.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002116_1f71e350-06b4-4601-be53-16e1e4d1c26a.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002117_9e90f8a7-f0b5-4da5-a6ce-8b0fc249ab36.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002117_a747ca97-8b32-4ed4-8d22-46233f0b7e48.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002118_699ce6da-d72e-428b-8df6-2f8967d7749e.png"
       ],
       "bullets": [
         "CARBÓN ACTIVO DETOX: absorbe impurezas y exceso de grasa.",
@@ -1477,13 +1483,13 @@ window.SAVIA_DATA = {
       "collection": "jabones",
       "collectionName": "Jabones Artesanales",
       "emoji": "🧼",
-      "image": "assets/img/products/jabon-azufre.jpg",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002118_56754681-2e17-4917-908e-9b733e644780.png",
       "images": [
-        "assets/img/products/jabon-azufre.jpg",
-        "assets/img/products/jabon-azufre-2.jpg",
-        "assets/img/products/jabon-azufre-3.jpg",
-        "assets/img/products/jabon-azufre-4.jpg",
-        "assets/img/products/jabon-azufre-5.jpg"
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002118_56754681-2e17-4917-908e-9b733e644780.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002117_783a542b-bec2-44e2-8849-3035fd6bbccd.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002118_94ff67fb-3021-412c-9fd5-30d9b98cbfa8.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002226_9155e6d4-e736-482f-93c5-b77bc1f0c9be.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002226_fae3f12e-28c8-4eeb-b2cc-6a218d9be44f.png"
       ],
       "bullets": [
         "AZUFRE PURIFICANTE: ayuda en piel grasa, con acné o impurezas.",
@@ -1529,13 +1535,13 @@ window.SAVIA_DATA = {
       "collection": "jabones",
       "collectionName": "Jabones Artesanales",
       "emoji": "🧼",
-      "image": "assets/img/products/jabon-lavanda.jpg",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002226_6256df7a-d8ea-4e97-bec4-ecc644c72ca9.png",
       "images": [
-        "assets/img/products/jabon-lavanda.jpg",
-        "assets/img/products/jabon-lavanda-2.jpg",
-        "assets/img/products/jabon-lavanda-3.jpg",
-        "assets/img/products/jabon-lavanda-4.jpg",
-        "assets/img/products/jabon-lavanda-5.jpg"
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002226_6256df7a-d8ea-4e97-bec4-ecc644c72ca9.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002226_e7d7a783-38c0-499c-b731-2519a6f682c9.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002227_ad2fb8a9-7459-4af1-93be-bf2865a22baf.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002226_d6fc6808-cb14-46bf-870c-4473f1b62065.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002227_b4803312-01cb-4518-ba73-eee90938ac59.png"
       ],
       "bullets": [
         "RELAJA cuerpo y mente, ayudando a reducir el estrés.",
@@ -1581,13 +1587,13 @@ window.SAVIA_DATA = {
       "collection": "jabones",
       "collectionName": "Jabones Artesanales",
       "emoji": "🧼",
-      "image": "assets/img/products/jabon-aguacate.jpg",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002227_21e53393-f0f6-4983-af7c-fcbdf5018009.png",
       "images": [
-        "assets/img/products/jabon-aguacate.jpg",
-        "assets/img/products/jabon-aguacate-2.jpg",
-        "assets/img/products/jabon-aguacate-3.jpg",
-        "assets/img/products/jabon-aguacate-4.jpg",
-        "assets/img/products/jabon-aguacate-5.jpg"
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002227_21e53393-f0f6-4983-af7c-fcbdf5018009.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002336_1c9ad627-afd0-41a8-adf9-a47644a47025.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002336_4afeb2d8-4da6-4ecf-ad5a-97dd33eeb2c5.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002337_0ed79639-22e7-41eb-bc06-08584582e372.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002337_e2b73bfc-e2a2-4355-8eaa-333d3873267f.png"
       ],
       "bullets": [
         "ACEITE DE AGUACATE: nutritivo, rico en vitaminas A, D y E.",
@@ -2472,10 +2478,13 @@ window.SAVIA_DATA = {
       "collectionName": "Jabones Artesanales",
       "emoji": "🐐",
       "vegano": false,
-      "image": "assets/img/products/jabon-leche-cabra.jpg?v=5",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002336_a9c88dd0-2f81-49df-a568-757ab9ede582.png",
       "images": [
-        "assets/img/products/jabon-leche-cabra.jpg?v=5",
-        "assets/img/products/jabon-leche-cabra-2.jpg"
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002336_a9c88dd0-2f81-49df-a568-757ab9ede582.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002336_443494d4-7984-42a3-af56-a51af23fe8a4.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002336_b42686f6-c2f2-4084-b1f7-29364f9eae11.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002338_0d81165b-b087-4d7c-ac37-3b85a86628d4.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002448_3d8fa1ae-8b1f-4aed-b6d8-e3cae0a0b8be.png"
       ],
       "bullets": [
         "HIDRATACIÓN QUE SE NOTA: la leche de cabra es rica en ácidos grasos, vitaminas (A, B, E) y minerales que nutren y suavizan la piel.",
@@ -2524,10 +2533,13 @@ window.SAVIA_DATA = {
       "collectionName": "Jabones Artesanales",
       "emoji": "🫏",
       "vegano": false,
-      "image": "assets/img/products/jabon-leche-burra-aloe.jpg?v=5",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002448_477b5044-4acc-4915-b066-a307c8bd02ee.png",
       "images": [
-        "assets/img/products/jabon-leche-burra-aloe.jpg?v=5",
-        "assets/img/products/jabon-leche-burra-aloe-2.jpg"
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002448_477b5044-4acc-4915-b066-a307c8bd02ee.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002447_0ab9bf66-d416-4c02-b9ea-dc6e6a2264db.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002451_b0efa318-e616-44c1-8a20-91caa9e23ef8.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002448_f414003c-d061-40bf-92f0-92b531416386.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002448_130bd3da-fcf8-4e0e-a292-38305b127ccf.png"
       ],
       "bullets": [
         "UN CLÁSICO PREMIUM: la leche de burra, muy valorada en cosmética, es rica en vitaminas y ácidos grasos que nutren y ayudan a mantener la piel joven y elástica.",
@@ -2580,10 +2592,13 @@ window.SAVIA_DATA = {
       "collectionName": "Jabones Artesanales",
       "emoji": "🌾",
       "vegano": true,
-      "image": "assets/img/products/jabon-aceite-arroz.jpg?v=5",
+      "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002447_7b07557e-c76a-47f0-a1e2-bc6383c2a436.png",
       "images": [
-        "assets/img/products/jabon-aceite-arroz.jpg?v=5",
-        "assets/img/products/jabon-aceite-arroz-2.jpg"
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002447_7b07557e-c76a-47f0-a1e2-bc6383c2a436.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002449_4b662bd5-cc16-428d-a399-863eecbb4822.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002546_8d69e6e4-d325-47bc-8a64-6bbb92c34911.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002545_7a265ced-d735-4a82-be20-1023eb0085e8.png",
+        "https://d8j0ntlcm91z4.cloudfront.net/user_3D5hA4mgNuIyIpa8YVKwbM3I1Jb/hf_20261205_002546_704bd2e1-d12b-4038-b8c3-bf9195b152c4.png"
       ],
       "bullets": [
         "EL RITUAL K-BEAUTY DEL ARROZ: el arroz es un ingrediente estrella de la cosmética coreana, asociado desde siempre a una piel luminosa, suave y de aspecto uniforme.",
