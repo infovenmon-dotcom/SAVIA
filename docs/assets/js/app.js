@@ -537,7 +537,7 @@ function renderTienda() {
           <h2 class="seccion-titulo">${acc(col.name)}${badge}</h2>
           <p class="seccion-sub">${col.count} producto(s)${_rutaFamilia(col.slug)}</p>
           <div class="grid-productos">
-            ${items.map(p => cardProducto(p)).join('')}
+            ${(col.slug === 'jabones' && window.SaviaTeaser) ? SaviaTeaser.cards() : ''}${items.map(p => cardProducto(p)).join('')}
           </div>
 ${bloqueCross(col.slug)}
         </div>

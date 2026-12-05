@@ -49,7 +49,7 @@ $('#chips').innerHTML=[{s:'all',n:'Todo'},...SA.c].map(c=>`<button class="chip${
 function shop(){const q=F.q.trim().toLowerCase();let L=P;
  if(F.need!==null)L=NEEDS[F.need][2].map(h=>BY[h]);
  else{if(F.col!=='all')L=L.filter(p=>p.col===F.col);if(q)L=L.filter(p=>(p.t+' '+p.s+' '+p.ind+' '+p.d).toLowerCase().includes(q))}
- $('#shopGrid').innerHTML=L.map(card).join('')||'<p class="empty">No hay productos con esa búsqueda.</p>';
+ $('#shopGrid').innerHTML=((F.need===null&&!q&&(F.col==='all'||F.col==='jabones')&&window.SaviaTeaser)?SaviaTeaser.cards():'')+L.map(card).join('')||'<p class="empty">No hay productos con esa búsqueda.</p>';
  $('#shopinfo').innerHTML=F.need!==null?`Para <b>${NEEDS[F.need][0].toLowerCase()}</b>: ${L.length} productos <button id="clearNeed">Ver todo</button>`:`${L.length} productos`;
  const c=$('#clearNeed');if(c)c.onclick=()=>{F.need=null;shop()}}
 shop();
