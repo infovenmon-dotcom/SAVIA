@@ -13,7 +13,7 @@ const SITIO = 'https://saviadealma.com';
 
 /* Sello de version de los assets: al cambiar un .js o .css hay que
    subirlo, o los navegadores siguen sirviendo la copia en cache. */
-const V = '20261205-4';
+const V = '20261205-5';
 
 /* --- cargar el catalogo sin navegador --- */
 const src = fs.readFileSync(path.join(RAIZ, 'assets/js/products.js'), 'utf8');
@@ -104,7 +104,7 @@ const PIE = `  <footer class="pie">
     <div class="panel-items" id="carrito-items"></div>
     <div class="panel-resumen" id="carrito-resumen"></div>
   </aside>
-  <script src="/assets/js/products.js?v=20261205-4"></script>
+  <script src="/assets/js/products.js?v=20261205-5"></script>
   <script>
     /* products.js guarda las imagenes con ruta relativa ("assets/img/..").
        Desde /producto/<handle>/ eso apunta dentro de esta carpeta y el
