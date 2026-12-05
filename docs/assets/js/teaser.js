@@ -14,8 +14,8 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var INFO = {
-    'Colección Raíces': { slug: 'raices', lema: 'Huele a campo, a huerto y a casa del pueblo', fondo: '#1f2e1a' },
-    'Colección Caprichos': { slug: 'caprichos', lema: 'Huele a tardes de otoño y a dulces de la infancia', fondo: '#3a1220' }
+    'Colección Raíces': { slug: 'raices', lema: 'Tres jabones que nacen de la tierra', fondo: '#1f2e1a' },
+    'Colección Caprichos': { slug: 'caprichos', lema: 'Tres caprichos para los sentidos', fondo: '#3a1220' }
   };
   function gamasTapadas() {
     var ps = (window.SAVIA_DATA && SAVIA_DATA.products) || [];

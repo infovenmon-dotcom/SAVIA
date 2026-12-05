@@ -13,7 +13,7 @@ const SITIO = 'https://saviadealma.com';
 
 /* Sello de version de los assets: al cambiar un .js o .css hay que
    subirlo, o los navegadores siguen sirviendo la copia en cache. */
-const V = '20261205-9';
+const V = '20261205-8';
 
 /* --- cargar el catalogo sin navegador --- */
 const src = fs.readFileSync(path.join(RAIZ, 'assets/js/products.js'), 'utf8');
@@ -354,8 +354,8 @@ const ORLA = '<svg class="gama-orla" viewBox="0 0 240 24" aria-hidden="true"><pa
 /* Colecciones "tapadas" (antes del destape): una tarjeta por coleccion, sin
    nombres ni fotos nitidas de los jabones, con pistas y el "Avisame". */
 const TEASER = {
-  'Colección Raíces': { lema: 'Huele a campo, a huerto y a casa del pueblo.', pistas: [['🌾', 'Un campo de avena en junio'], ['🌺', 'Un amanecer en el jardín'], ['🍅', 'La huerta del abuelo en verano']] },
-  'Colección Caprichos': { lema: 'Huele a tardes de otoño, a sobremesas y a dulces de la infancia.', pistas: [['🍂', 'Las castañas de la plaza en noviembre'], ['🍷', 'Una sobremesa de vendimia'], ['💜', 'Los caramelos del quiosco de Madrid']] },
+  'Colección Raíces': { lema: 'Tres jabones que nacen de la tierra.', pistas: [['🌾', 'Calma'], ['🌺', 'Luz'], ['🌿', 'Frescura']] },
+  'Colección Caprichos': { lema: 'Tres caprichos para los sentidos.', pistas: [['🍂', 'Otoño'], ['🍷', 'Brindis'], ['💜', 'Dulzura']] },
 };
 const DESTAPE = 'Se desvela el lunes 7 de diciembre';
 const FECHA_DESTAPE = '2026-12-07T00:00:00+01:00';
