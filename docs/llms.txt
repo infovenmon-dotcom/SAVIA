@@ -6,10 +6,10 @@
 Tienda oficial: https://saviadealma.com/tienda.html
 
 ## Sobre la marca
-- 58 productos: jabones, champus solidos, acondicionadores,
+- 60 productos: jabones, champus solidos, acondicionadores,
   desodorantes, exfoliantes, limpiadores faciales, depilacion y afeitado.
 - Elaboracion artesanal en Espana, saponificacion en frio.
-- Cruelty free. 45 de 47 cosmeticos son veganos.
+- Cruelty free. 47 de 49 cosmeticos son veganos.
 - NO son veganos: Jabón Artesanal de Leche de Cabra; Jabón Artesanal de Leche de Burra y Aloe.
 - Envio a peninsula desde la web. Venta en Amazon.es para el resto de Europa.
 
@@ -45,6 +45,8 @@ Tienda oficial: https://saviadealma.com/tienda.html
 - [Desodorante Sólido Madera](https://saviadealma.com/producto/desodorante-madera/): Aroma amaderado, unisex, antiséptico, sin aluminio, vegano 11.99 EUR
 - [Acondicionador Sólido Coco](https://saviadealma.com/producto/acondicionador-coco/): Nutrición profunda, suavidad, sin siliconas, vegano, exclusivo web 11.99 EUR
 - [Acondicionador Sólido Aceite de Almendra](https://saviadealma.com/producto/acondicionador-almendra/): Define rizos, antifrizz, sin siliconas, vegano, exclusivo web 11.99 EUR
+- [Acondicionador Sólido Aceite de Ricino](https://saviadealma.com/producto/acondicionador-ricino/): Acondicionador para pelo débil, fortalece el cabello y favorece su crecimiento, aroma a arándanos, vegano, exclusivo web 11.99 EUR
+- [Acondicionador Sólido Aceite de Aguacate](https://saviadealma.com/producto/acondicionador-aguacate/): Acondicionador para pelo seco y dañado, elasticidad e hidratación, aroma a mango, vegano, exclusivo web 11.99 EUR
 - [Limpiador Facial Sólido Rosa Mosqueta](https://saviadealma.com/producto/limpiador-facial-rosa-mosqueta/): Regenerador, luminosidad, piel sensible, sin resecar, vegano 11.99 EUR
 - [Limpiador Facial Sólido Aloe Vera y Pepino](https://saviadealma.com/producto/limpiador-facial-aloe-pepino/): Hidratante, refrescante, calmante, pieles mixtas, vegano 11.99 EUR
 - [Espuma de Afeitar Sólida Aceite de Avellana](https://saviadealma.com/producto/espuma-afeitar-avellana/): Zero waste, espuma cremosa, sin irritación, aceite avellana, vegano 10.99 EUR

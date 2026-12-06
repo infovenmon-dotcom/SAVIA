@@ -159,14 +159,16 @@ module.exports = [
     ruta: 'acondicionador-solido',
     titulo: 'Acondicionador sólido natural',
     h1: 'Acondicionadores sólidos',
-    meta: 'Acondicionadores sólidos de coco y de aceite de almendra: desenredan y suavizan sin plástico. Hechos a mano en España.',
+    meta: 'Acondicionadores sólidos de coco, almendra, ricino y aguacate: desenredan y suavizan sin plástico. Hechos a mano en España.',
     intro: [
       'El acondicionador sólido desenreda y deja el cabello suave, como el de bote, pero en una pastilla sin plástico que dura muchos usos.',
-      'Tenemos dos: de coco y de aceite de almendra. Son el complemento ideal de nuestros champús sólidos.',
+      'Tenemos cuatro: de coco, de aceite de almendra, de aceite de ricino y de aceite de aguacate. Son el complemento ideal de nuestros champús sólidos.',
     ],
     elegir: [
       'Coco si te gusta un aroma suave y dulce.',
       'Aceite de almendra si tienes rizos u ondas y quieres definirlos.',
+      'Aceite de ricino si tu cabello es débil o frágil y quieres fortalecerlo (aroma a arándanos).',
+      'Aceite de aguacate si tienes el cabello seco, dañado o con puntas abiertas (aroma a mango).',
     ],
     uso: 'Después del champú, desliza la pastilla de medios a puntas con el cabello mojado, deja actuar un minuto y aclara.',
     preguntas: [

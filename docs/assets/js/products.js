@@ -2042,6 +2042,114 @@ window.SAVIA_DATA = {
       }
     },
     {
+      "handle": "acondicionador-ricino",
+      "title": "Acondicionador Sólido Aceite de Ricino",
+      "short": "Acondicionador para pelo débil, fortalece el cabello y favorece su crecimiento, aroma a arándanos, vegano, exclusivo web",
+      "features": [
+        "Aceite de ricino - fortalece el cabello y favorece su crecimiento",
+        "Aceite de coco - hidrata las puntas y reduce el encrespamiento",
+        "Aroma fresco a arándanos",
+        "Más de 60 usos, sin plástico, 55g",
+        "Sin siliconas, sin parabenos, exclusivo web"
+      ],
+      "tags": [
+        "acondicionador",
+        "ricino",
+        "cabello débil",
+        "fortalecer",
+        "exclusivo web",
+        "vegano"
+      ],
+      "price": 11.99,
+      "type": "Acondicionadores",
+      "collection": "acondicionadores",
+      "collectionName": "Acondicionadores",
+      "exclusiveWeb": true,
+      "bestSeller": false,
+      "proximamente": true,
+      "sku": "SDA-ACOND-RICINO",
+      "emoji": "🫐",
+      "image": "assets/img/products/acondicionador-ricino.jpg",
+      "images": [
+        "assets/img/products/acondicionador-ricino.jpg",
+        "assets/img/products/acondicionador-ricino-2.jpg",
+        "assets/img/products/acondicionador-ricino-3.jpg",
+        "assets/img/products/acondicionador-ricino-4.jpg",
+        "assets/img/products/acondicionador-ricino-5.jpg"
+      ],
+      "bullets": [
+        "FORTALECE Y FAVORECE EL CRECIMIENTO del cabello débil.",
+        "ACEITE DE RICINO: nutre la fibra capilar.",
+        "DESENREDA: facilita el peinado tras la ducha.",
+        "SIN SILICONAS NI PLÁSTICO: sólido, cero residuos.",
+        "HECHO a mano en España, vegano."
+      ],
+      "descripcion": "Acondicionador sólido con aroma a arándanos, indicado para fortalecer el cabello y favorecer su crecimiento. Ideal como segundo paso tras el champú de ricino, completando así el tratamiento capilar idóneo para el crecimiento del cabello. El aceite de ricino aporta nutrición y reduce la fragilidad del cabello débil; el aceite de coco hidrata las puntas y evita el encrespamiento. Elaborado de forma artesanal con ingredientes cosméticos de origen natural.",
+      "indicado": "Ideal para cabello débil o frágil. Combínalo con el champú sólido de Cafeína y Canela, Cebolla Roja y Arcilla o Romero y Quina.",
+      "modoUso": "Tras el champú, frota la pastilla sobre medios y puntas del cabello húmedo. Deja actuar 1-2 minutos y aclara.",
+      "lema": "Fuerza natural, de raíz a puntas.",
+      "specs": {
+        "cpnp": "3656506",
+        "peso": "55 g",
+        "fabricacion": "Acondicionador sólido, hecho a mano en España · Vegano · Sin plástico.",
+        "inci": "Cetearyl Alcohol, Cocos Nucifera Oil, Sodium Stearoyl Glutamate, Octyldodecanol, Coco-Caprylate, Glycerin, Ricinus Communis Seed Oil, Parfum, Benzyl alcohol, Citral, Citronellol, Geraniol, Limonene, Linalool, CI 42090."
+      }
+    },
+    {
+      "handle": "acondicionador-aguacate",
+      "title": "Acondicionador Sólido Aceite de Aguacate",
+      "short": "Acondicionador para pelo seco y dañado, elasticidad e hidratación, aroma a mango, vegano, exclusivo web",
+      "features": [
+        "Aceite de aguacate - hidrata y aporta elasticidad",
+        "Aceite de coco - hidrata las puntas y reduce el encrespamiento",
+        "Aroma tropical a mango",
+        "Más de 60 usos, sin plástico, 55g",
+        "Sin siliconas, sin parabenos, exclusivo web"
+      ],
+      "tags": [
+        "acondicionador",
+        "aguacate",
+        "cabello dañado",
+        "puntas abiertas",
+        "exclusivo web",
+        "vegano"
+      ],
+      "price": 11.99,
+      "type": "Acondicionadores",
+      "collection": "acondicionadores",
+      "collectionName": "Acondicionadores",
+      "exclusiveWeb": true,
+      "bestSeller": false,
+      "proximamente": true,
+      "sku": "SDA-ACOND-AGUACATE",
+      "emoji": "🥑",
+      "image": "assets/img/products/acondicionador-aguacate.jpg",
+      "images": [
+        "assets/img/products/acondicionador-aguacate.jpg",
+        "assets/img/products/acondicionador-aguacate-2.jpg",
+        "assets/img/products/acondicionador-aguacate-3.jpg",
+        "assets/img/products/acondicionador-aguacate-4.jpg",
+        "assets/img/products/acondicionador-aguacate-5.jpg"
+      ],
+      "bullets": [
+        "ELASTICIDAD E HIDRATACIÓN para el pelo seco y estropeado.",
+        "ACEITE DE AGUACATE: aporta elasticidad y flexibilidad.",
+        "PUNTAS ABIERTAS: ayuda a cuidar las puntas dañadas.",
+        "SIN SILICONAS NI PLÁSTICO: sólido, cero residuos.",
+        "HECHO a mano en España, vegano."
+      ],
+      "descripcion": "Pastilla de acondicionador sólido con aroma de mango, indicada para pelos secos y estropeados. Proporciona elasticidad e hidratación al pelo dañado o con puntas abiertas gracias al aceite de aguacate, que repara el cabello y le aporta nutrición y flexibilidad. El aceite de coco hidrata las puntas y evita el encrespamiento. Elaborado de forma artesanal en España.",
+      "indicado": "Ideal para cabello seco, estropeado o con puntas abiertas. Combínalo con el champú sólido de Cacao o de Avena y Almendra.",
+      "modoUso": "Tras el champú, frota la pastilla sobre medios y puntas del cabello húmedo. Deja actuar 1-2 minutos y aclara.",
+      "lema": "Elasticidad y brillo para el cabello que lo necesita.",
+      "specs": {
+        "cpnp": "3656472",
+        "peso": "55 g",
+        "fabricacion": "Acondicionador sólido, hecho a mano en España · Vegano · Sin plástico.",
+        "inci": "Cetearyl Alcohol, Cocos Nucifera Oil, Sodium Stearoyl Glutamate, Octyldodecanol, Coco Caprylate, Glycerin, Parfum, Persea Gratissima Oil, Guar Hydroxypropyltrimonium Chloride, Benzyl salicylate, Cinnamyl alcohol, Citral, Citronellol, Coumarine, Eugenol, Farnesol, Alpha-Isomethyl Ionone, Geraniol, Hexyl Cinnamal, Hydroxycitronellal, Limonene, Linalool, Curcuma Longa Root Powder, CI 42090."
+      }
+    },
+    {
       "handle": "limpiador-facial-rosa-mosqueta",
       "title": "Limpiador Facial Sólido Rosa Mosqueta",
       "short": "Regenerador, luminosidad, piel sensible, sin resecar, vegano",
