@@ -117,7 +117,7 @@ function _cajaRegalo() {
       🎁 ¿Es para regalar? <span style="font-weight:400;color:var(--texto-suave);font-size:.76rem">Añade una tarjeta con tu mensaje · gratis</span>
     </label>
     ${on ? `<div style="margin-top:9px;display:grid;gap:7px">
-      <input id="reg-para" type="text" maxlength="${REGALO_MAX.para}" value="${_escRegalo(REGALO.para)}" oninput="fijarRegalo('para',this.value)" placeholder="Para… (p. ej. Mamá, Lucía)" style="${inp}">
+      <input id="reg-para" type="text" maxlength="${REGALO_MAX.para}" value="${_escRegalo(REGALO.para)}" oninput="fijarRegalo('para',this.value)" placeholder="Para… (nombre de quien lo recibe)" style="${inp}">
       <div style="position:relative">
         <textarea id="reg-msg" maxlength="${REGALO_MAX.msg}" rows="4" oninput="fijarRegalo('msg',this.value)" placeholder="Escribe tu mensaje. Lo imprimimos en una tarjeta y la pegamos en la caja." style="${inp};resize:vertical;min-height:84px">${_escRegalo(REGALO.msg)}</textarea>
         <span id="reg-cont" style="position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#999">${REGALO.msg.length}/${REGALO_MAX.msg}</span>
