@@ -41,7 +41,7 @@ window.savia_getCP = function () { return CP; };
 const REGALO_KEY = 'savia-regalo';
 let REGALO = { on: false, para: '', msg: '', de: '' };
 try { const g = JSON.parse(localStorage.getItem(REGALO_KEY) || 'null'); if (g && typeof g === 'object') REGALO = Object.assign(REGALO, g); } catch { /* */ }
-const REGALO_MAX = { para: 40, msg: 300, de: 40 };
+const REGALO_MAX = { para: 45, msg: 300, de: 40 };
 function _guardarRegalo() { try { localStorage.setItem(REGALO_KEY, JSON.stringify(REGALO)); } catch { /* */ } }
 function toggleRegalo(on) {
   REGALO.on = !!on; _guardarRegalo();
@@ -72,7 +72,7 @@ function _ajustarVistaRegalo() {
 function _pintarVistaRegalo() {
   const v = document.getElementById('rv'); if (!v) return;
   const para = REGALO.para.trim(), msg = REGALO.msg.trim(), de = REGALO.de.trim();
-  const pe = document.getElementById('rv-para'); pe.textContent = para ? 'Para ' + para + ',' : ''; pe.style.display = para ? '' : 'none';
+  const pe = document.getElementById('rv-para'); pe.textContent = para; pe.style.display = para ? '' : 'none';
   const sp = document.getElementById('rv-msg').firstChild;
   sp.textContent = msg || 'Aquí irá tu mensaje, escrito para esa persona que quieres.';
   sp.style.opacity = msg ? '1' : '.45';
@@ -117,7 +117,7 @@ function _cajaRegalo() {
       🎁 ¿Es para regalar? <span style="font-weight:400;color:var(--texto-suave);font-size:.76rem">Añade una tarjeta con tu mensaje · gratis</span>
     </label>
     ${on ? `<div style="margin-top:9px;display:grid;gap:7px">
-      <input id="reg-para" type="text" maxlength="${REGALO_MAX.para}" value="${_escRegalo(REGALO.para)}" oninput="fijarRegalo('para',this.value)" placeholder="Para… (nombre de quien lo recibe)" style="${inp}">
+      <input id="reg-para" type="text" maxlength="${REGALO_MAX.para}" value="${_escRegalo(REGALO.para)}" oninput="fijarRegalo('para',this.value)" placeholder="Encabezado (p. ej. Para mamá, Feliz cumpleaños…)" style="${inp}">
       <div style="position:relative">
         <textarea id="reg-msg" maxlength="${REGALO_MAX.msg}" rows="4" oninput="fijarRegalo('msg',this.value)" placeholder="Escribe tu mensaje. Lo imprimimos en una tarjeta y la pegamos en la caja." style="${inp};resize:vertical;min-height:84px">${_escRegalo(REGALO.msg)}</textarea>
         <span id="reg-cont" style="position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#999">${REGALO.msg.length}/${REGALO_MAX.msg}</span>

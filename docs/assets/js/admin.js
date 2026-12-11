@@ -861,7 +861,7 @@ function pintarEnvios() {
       ${(p.origen || p.codigo || p.primerPedido != null) ? `<div class="nota" style="margin-top:4px">📍 Llegó por: <strong>${_esc(p.origen || 'sin dato')}</strong>${p.campana ? ' (' + _esc(p.campana) + ')' : ''} · 🏷️ Código: <strong>${_esc(p.codigo || 'ninguno')}</strong>${p.primerPedido === true ? ' · 🆕 primer pedido' : (p.primerPedido === false ? ' · 🔁 repite' : '')}</div>` : ''}
       ${p.nota ? `<div style="background:#fbf6ec;border:1px dashed #b8924a;border-radius:8px;padding:8px 10px;margin-top:8px;font-size:.84rem">
         <strong>🎁 Es para regalar</strong> · lleva tarjeta con mensaje
-        <div style="margin-top:4px">${p.nota.para ? '<em>Para:</em> ' + _esc(p.nota.para) + ' · ' : ''}${p.nota.de ? '<em>De:</em> ' + _esc(p.nota.de) : ''}</div>
+        <div style="margin-top:4px">${p.nota.para ? '<em>Encabezado:</em> ' + _esc(p.nota.para) + ' · ' : ''}${p.nota.de ? '<em>De:</em> ' + _esc(p.nota.de) : ''}</div>
         ${p.nota.msg ? `<div style="white-space:pre-line;font-style:italic;margin-top:4px">“${_esc(p.nota.msg)}”</div>` : ''}
       </div>` : ''}
       <div style="display:flex;gap:24px;flex-wrap:wrap;margin-top:6px;font-size:.86rem">
@@ -1484,7 +1484,7 @@ html,body{width:100mm;height:150mm;background:#fff;color:#111}
 <div class="t"><div class="b1"></div><div class="b2"></div><div class="in">
 <div class="marca">Savia de Alma</div>
 <div class="div"><i></i><b></b><i></i></div>
-${n.para ? `<div class="para">Para ${e(n.para)},</div>` : ''}
+${n.para ? `<div class="para">${e(n.para)}</div>` : ''}
 <div class="msg" id="msg"><span>${e(n.msg)}</span></div>
 <div class="de">${n.de ? 'Con cariño,<br>' + e(n.de) : 'Con cariño'}</div>
 <div class="pie"></div>

@@ -360,7 +360,7 @@ async function buscarCodigoStripe(env, codigo) {
 function _regaloLimpio(r) {
   if (!r || typeof r !== 'object') return null;
   const t = (v, n) => String(v || '').replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, n);
-  const out = { para: t(r.para, 40), msg: t(r.msg, 300), de: t(r.de, 40) };
+  const out = { para: t(r.para, 45), msg: t(r.msg, 300), de: t(r.de, 40) };
   return (out.msg || out.para) ? out : null;
 }
 function _notaDeSesion(meta) {
@@ -373,7 +373,7 @@ function _notaHtml(n) {
   const e = v => String(v || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   return `<div style="background:#fbf6ec;border:1px dashed #b8924a;border-radius:8px;padding:12px 14px;margin:14px 0">` +
     `<strong>🎁 Es para regalar · tarjeta con mensaje</strong><br>` +
-    (n.para ? `<em>Para:</em> ${e(n.para)}<br>` : '') +
+    (n.para ? `<em>Encabezado:</em> ${e(n.para)}<br>` : '') +
     (n.msg ? `<div style="white-space:pre-line;font-style:italic;margin:6px 0">“${e(n.msg)}”</div>` : '') +
     (n.de ? `<em>De:</em> ${e(n.de)}` : '') + `</div>`;
 }
