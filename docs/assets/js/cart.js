@@ -37,6 +37,52 @@ function fijarCP(v) {
 window.fijarCP = fijarCP;
 window.savia_getCP = function () { return CP; };
 
+/* ---------- ¿Es para regalar? Tarjeta con mensaje impresa y pegada en la caja ---------- */
+const REGALO_KEY = 'savia-regalo';
+let REGALO = { on: false, para: '', msg: '', de: '' };
+try { const g = JSON.parse(localStorage.getItem(REGALO_KEY) || 'null'); if (g && typeof g === 'object') REGALO = Object.assign(REGALO, g); } catch { /* */ }
+const REGALO_MAX = { para: 40, msg: 300, de: 40 };
+function _guardarRegalo() { try { localStorage.setItem(REGALO_KEY, JSON.stringify(REGALO)); } catch { /* */ } }
+function toggleRegalo(on) {
+  REGALO.on = !!on; _guardarRegalo();
+  if (typeof saviaEvento === 'function' && on) saviaEvento('regalo_on');
+  if (window.Carrito) Carrito.render();
+  if (on) setTimeout(() => { const el = document.getElementById('reg-para'); if (el) el.focus(); }, 60);
+}
+function fijarRegalo(campo, v) {
+  if (!(campo in REGALO_MAX)) return;
+  REGALO[campo] = String(v || '').slice(0, REGALO_MAX[campo]); _guardarRegalo();
+  if (campo === 'msg') { const c = document.getElementById('reg-cont'); if (c) c.textContent = REGALO.msg.length + '/' + REGALO_MAX.msg; }
+}
+window.toggleRegalo = toggleRegalo;
+window.fijarRegalo = fijarRegalo;
+// Lo que se manda al pago: solo si está marcado y hay mensaje o destinatario.
+window.savia_getRegalo = function () {
+  if (!REGALO.on) return null;
+  const r = { para: REGALO.para.trim(), msg: REGALO.msg.trim(), de: REGALO.de.trim() };
+  return (r.msg || r.para) ? r : null;
+};
+function _escRegalo(t) { return String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function _cajaRegalo() {
+  const on = REGALO.on;
+  const inp = 'width:100%;padding:8px 10px;border:1px solid #cfcfcf;border-radius:8px;font:inherit;font-size:.86rem;background:#fff';
+  return `<div class="caja-regalo" style="border:1px dashed ${on ? '#b8924a' : '#d9cfbf'};background:${on ? '#fbf6ec' : 'transparent'};border-radius:10px;padding:9px 11px;margin:6px 0 10px">
+    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.86rem;font-weight:600">
+      <input type="checkbox" ${on ? 'checked' : ''} onchange="toggleRegalo(this.checked)" style="width:17px;height:17px;accent-color:#1D6B50">
+      🎁 ¿Es para regalar? <span style="font-weight:400;color:var(--texto-suave);font-size:.76rem">Añade una tarjeta con tu mensaje · gratis</span>
+    </label>
+    ${on ? `<div style="margin-top:9px;display:grid;gap:7px">
+      <input id="reg-para" type="text" maxlength="${REGALO_MAX.para}" value="${_escRegalo(REGALO.para)}" oninput="fijarRegalo('para',this.value)" placeholder="Para… (p. ej. Mamá, Lucía)" style="${inp}">
+      <div style="position:relative">
+        <textarea id="reg-msg" maxlength="${REGALO_MAX.msg}" rows="4" oninput="fijarRegalo('msg',this.value)" placeholder="Escribe tu mensaje. Lo imprimimos en una tarjeta y la pegamos en la caja." style="${inp};resize:vertical;min-height:84px">${_escRegalo(REGALO.msg)}</textarea>
+        <span id="reg-cont" style="position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#999">${REGALO.msg.length}/${REGALO_MAX.msg}</span>
+      </div>
+      <input type="text" maxlength="${REGALO_MAX.de}" value="${_escRegalo(REGALO.de)}" oninput="fijarRegalo('de',this.value)" placeholder="De… (tu nombre)" style="${inp}">
+      <p style="font-size:.72rem;color:var(--texto-suave);margin:0">💡 En el pago, pon la dirección de quien lo recibe. La tarjeta va escrita en la caja con tu mensaje.</p>
+    </div>` : ''}
+  </div>`;
+}
+
 /* Precio efectivo de una unidad: usa precioDe() (ofertas/override de app.js)
    si esta disponible; si no, el precio base del producto. */
 function _precioCarrito(p) {
@@ -383,6 +429,7 @@ function renderPanelCarrito(c) {
       </label>
       <span style="font-size:.74rem;color:var(--texto-suave)">${c.zonaNoDisponible ? '<span style="color:#C0392B">No enviamos a tu zona</span>' : (!c.cp ? 'para calcular el envío' : (c.envioZona === 'baleares' ? 'Baleares' : 'Península'))}</span>
     </div>
+    ${_cajaRegalo()}
     ${_campana() ? `<div style="background:#1a1a1a;color:#fff;border-radius:8px;padding:7px 10px;margin:4px 0 8px;font-size:.8rem;text-align:center">🖤 <strong>${_campana().nombre}:</strong> −${_campana().pct} % ya aplicado en cada producto</div>` : ''}
     <div class="fila-resumen"><span>Subtotal (${c.unidades} art.)</span><span>${eur(c.subtotal)}</span></div>
     ${c.ahorroPromo > 0 ? `<div class="fila-resumen"><span class="ahorro">Regalo · ${c.gratisCount} gratis</span><span class="ahorro">−${eur(c.ahorroPromo)}</span></div>` : ''}

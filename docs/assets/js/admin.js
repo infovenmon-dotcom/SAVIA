@@ -859,6 +859,11 @@ function pintarEnvios() {
         <div class="nota">${p.total != null ? _fmtEur(p.total) : ''}</div>
       </div>
       ${(p.origen || p.codigo || p.primerPedido != null) ? `<div class="nota" style="margin-top:4px">📍 Llegó por: <strong>${_esc(p.origen || 'sin dato')}</strong>${p.campana ? ' (' + _esc(p.campana) + ')' : ''} · 🏷️ Código: <strong>${_esc(p.codigo || 'ninguno')}</strong>${p.primerPedido === true ? ' · 🆕 primer pedido' : (p.primerPedido === false ? ' · 🔁 repite' : '')}</div>` : ''}
+      ${p.nota ? `<div style="background:#fbf6ec;border:1px dashed #b8924a;border-radius:8px;padding:8px 10px;margin-top:8px;font-size:.84rem">
+        <strong>🎁 Es para regalar</strong> · lleva tarjeta con mensaje
+        <div style="margin-top:4px">${p.nota.para ? '<em>Para:</em> ' + _esc(p.nota.para) + ' · ' : ''}${p.nota.de ? '<em>De:</em> ' + _esc(p.nota.de) : ''}</div>
+        ${p.nota.msg ? `<div style="white-space:pre-line;font-style:italic;margin-top:4px">“${_esc(p.nota.msg)}”</div>` : ''}
+      </div>` : ''}
       <div style="display:flex;gap:24px;flex-wrap:wrap;margin-top:6px;font-size:.86rem">
         <div style="min-width:240px">
           <div>${dir || '—'}</div>
@@ -869,6 +874,7 @@ function pintarEnvios() {
       </div>
       <div class="fila-top" style="margin-top:10px">
         ${CTT_OK ? `<button class="btn btn-primario btn-sm" onclick="crearEtiquetaCTT(${i})">${p.tracking ? '🖨️ Reimprimir etiqueta' : '🏷️ Crear etiqueta CTT'}</button>` : ''}
+        ${p.nota ? `<button class="btn btn-primario btn-sm" style="background:#b8924a;border-color:#b8924a" onclick="imprimirTarjetaRegalo(${i})">🖨️ Imprimir tarjeta</button>` : ''}
         <button class="btn btn-secundario btn-sm" onclick="copiarEnvio(${i})">📋 Copiar datos</button>
         <input type="text" id="trk-${i}" placeholder="Nº seguimiento CTT" value="${_esc(p.tracking || '')}" style="max-width:200px">
         <label style="font-size:.8rem"><input type="checkbox" id="avi-${i}" checked> Avisar al cliente</label>
@@ -1446,3 +1452,53 @@ async function brevoImportar() {
     }
   } catch (e) { _msg(msg, `Error tras ${total} enviados: ` + e.message, 'err'); }
 }
+
+
+/* ---------- Tarjeta de regalo 10x15 (misma estética que las tarjetas a mano) ---------- */
+function imprimirTarjetaRegalo(i) {
+  const p = ENVIOS[i]; if (!p || !p.nota) return;
+  const n = p.nota;
+  const e = v => String(v || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Tarjeta regalo · ${e(n.para || 'Savia de Alma')}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital@1&display=swap" rel="stylesheet">
+<style>
+@page{size:100mm 150mm;margin:0}
+*{box-sizing:border-box;margin:0}
+html,body{width:100mm;height:150mm;background:#fff;color:#111}
+.t{position:relative;width:100mm;height:150mm;padding:5mm}
+.b1{position:absolute;inset:4mm;border:1.4px solid #111;border-radius:7mm}
+.b2{position:absolute;inset:5.3mm;border:.5px solid #111;border-radius:6mm}
+.in{position:absolute;inset:9mm 8mm 9mm;display:flex;flex-direction:column;align-items:center;text-align:center}
+.marca{font-family:'Great Vibes',cursive;font-size:30pt;line-height:1;margin-top:1mm}
+.div{display:flex;align-items:center;gap:2mm;margin:2.5mm 0 4mm}.div i{display:block;width:17mm;border-top:.6px solid #111}.div b{display:block;width:4.5mm;height:2mm;border:.7px solid #111;border-radius:50%}
+.para{font-family:'Great Vibes',cursive;font-size:27pt;line-height:1.05;margin-bottom:4mm}
+.msg{font-family:'Lora',serif;font-style:italic;font-size:12pt;line-height:1.42;white-space:pre-line;flex:1 1 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;width:100%}
+.msg span{display:block}
+.de{font-family:'Great Vibes',cursive;font-size:22pt;line-height:1.15;margin-top:4mm}
+.pie{width:22mm;border-top:.6px solid #111;margin-top:4mm}
+.ayuda{position:fixed;top:8px;left:8px;font:12px sans-serif;background:#fffbe6;border:1px solid #e6d58a;padding:6px 8px;border-radius:6px}
+@media print{.ayuda{display:none}}
+</style></head><body>
+<div class="ayuda">Imprime en la impresora de etiquetas a 100×150 mm, sin márgenes y al 100 %.</div>
+<div class="t"><div class="b1"></div><div class="b2"></div><div class="in">
+<div class="marca">Savia de Alma</div>
+<div class="div"><i></i><b></b><i></i></div>
+${n.para ? `<div class="para">Para ${e(n.para)},</div>` : ''}
+<div class="msg" id="msg"><span>${e(n.msg)}</span></div>
+<div class="de">${n.de ? 'Con cariño,<br>' + e(n.de) : 'Con cariño'}</div>
+<div class="pie"></div>
+</div></div>
+<script>
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){
+  var box=document.getElementById('msg'), sp=box.firstChild, fs=15;
+  sp.style.fontSize=fs+'pt';
+  while((sp.scrollHeight>box.clientHeight) && fs>8){fs-=.5;sp.style.fontSize=fs+'pt';}
+  setTimeout(function(){window.print();},300);
+});
+<\/script></body></html>`;
+  const w = window.open('', '_blank');
+  if (!w) { alert('El navegador ha bloqueado la ventana. Permite ventanas emergentes para imprimir la tarjeta.'); return; }
+  w.document.open(); w.document.write(html); w.document.close();
+}
+window.imprimirTarjetaRegalo = imprimirTarjetaRegalo;

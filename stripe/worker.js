@@ -355,6 +355,29 @@ async function buscarCodigoStripe(env, codigo) {
   } catch (e) { console.error('buscarCodigoStripe:', e); return null; }
 }
 
+/* Limpia la tarjeta de regalo que llega del carrito (texto plano, longitudes
+   máximas). Devuelve null si no hay nada que imprimir. */
+function _regaloLimpio(r) {
+  if (!r || typeof r !== 'object') return null;
+  const t = (v, n) => String(v || '').replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, n);
+  const out = { para: t(r.para, 40), msg: t(r.msg, 300), de: t(r.de, 40) };
+  return (out.msg || out.para) ? out : null;
+}
+function _notaDeSesion(meta) {
+  meta = meta || {};
+  if (!meta.regalo_msg && !meta.regalo_para) return null;
+  return { para: meta.regalo_para || '', msg: meta.regalo_msg || '', de: meta.regalo_de || '' };
+}
+function _notaHtml(n) {
+  if (!n) return '';
+  const e = v => String(v || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  return `<div style="background:#fbf6ec;border:1px dashed #b8924a;border-radius:8px;padding:12px 14px;margin:14px 0">` +
+    `<strong>🎁 Es para regalar · tarjeta con mensaje</strong><br>` +
+    (n.para ? `<em>Para:</em> ${e(n.para)}<br>` : '') +
+    (n.msg ? `<div style="white-space:pre-line;font-style:italic;margin:6px 0">“${e(n.msg)}”</div>` : '') +
+    (n.de ? `<em>De:</em> ${e(n.de)}` : '') + `</div>`;
+}
+
 async function crearCheckout(request, env, cors) {
   const body = await request.json();
   const items = body.items || {};
@@ -469,6 +492,14 @@ async function crearCheckout(request, env, cors) {
   // CP del carrito: con él se calculó la zona de envío. Al llegar el pedido se
   // compara con la dirección que el cliente escribe en Stripe (aviso, sin pasos extra).
   if (/^\d{5}$/.test(String(body.cp || '').trim())) form.append('metadata[cp]', String(body.cp).trim());
+  // Tarjeta de regalo: mensaje que el cliente escribe en el carrito. Se imprime
+  // en una tarjeta 10x15 desde el panel y se pega en la caja.
+  const rg = _regaloLimpio(body.regalo);
+  if (rg) {
+    form.append('metadata[regalo_para]', rg.para);
+    form.append('metadata[regalo_msg]', rg.msg);
+    form.append('metadata[regalo_de]', rg.de);
+  }
   // Casilla de "acepto recibir comunicaciones": Stripe la exige para poder
   // mandar el correo de recuperación a quien deja el pago a medias.
   form.append('consent_collection[promotions]', 'auto');
@@ -605,6 +636,7 @@ async function enviarEmailPedido(full, env) {
 
   const html =
     `<h2>🛒 Nuevo pedido en Savia de Alma</h2>` +
+    _notaHtml(_notaDeSesion(full.metadata)) +
     (avisoEnvio ? `<div style="background:#FDECEA;border:2px solid #C0392B;border-radius:8px;padding:12px 14px;margin:10px 0;color:#7B1E14"><strong>⚠️ Revisa el envío antes de mandarlo.</strong><br>${avisoEnvio}</div>` : '') +
     `<p><strong>Cliente:</strong> ${cd.name || ''} &lt;${cd.email || '—'}&gt;</p>` +
     `<h3>Dirección de envío</h3>` +
@@ -616,7 +648,7 @@ async function enviarEmailPedido(full, env) {
 
   await enviarEmail(env, {
     to: env.ORDER_EMAIL_TO,
-    subject: `${avisoEnvio ? '⚠️ REVISAR ENVÍO · ' : ''}Nuevo pedido — ${total}`,
+    subject: `${avisoEnvio ? '⚠️ REVISAR ENVÍO · ' : ''}${_notaDeSesion(full.metadata) ? '🎁 REGALO · ' : ''}Nuevo pedido — ${total}`,
     html,
     replyTo: cd.email || undefined,
     fromName: 'Tienda Savia de Alma',
@@ -682,6 +714,7 @@ async function enviarEmailConfirmacionCliente(full, env) {
     `<p style="text-align:right;font-size:16px;margin:4px 0 0">Total pagado: <strong>${total}</strong></p>` +
     `<h3 style="color:#6b7a4f;font-size:15px;margin-top:22px">Dirección de envío</h3>` +
     `<p>${ship.name || cd.name || ''}<br>${dir || '—'}</p>` +
+    (_notaDeSesion(full.metadata) ? _notaHtml(_notaDeSesion(full.metadata)).replace('tarjeta con mensaje', 'imprimiremos tu mensaje en una tarjeta y la pegaremos en la caja') : '') +
     `<p style="margin-top:22px">Te avisaremos por email en cuanto tu pedido salga hacia tu casa, con el número de seguimiento. 💚</p>` +
     `<p style="color:#8a9b6a;font-weight:600">Savia de Alma · Cosmética sólida natural</p>` +
     `<hr style="border:none;border-top:1px solid #eee"><p style="color:#aaa;font-size:12px">Pedido ${full.id || ''}</p>` +
@@ -942,6 +975,7 @@ async function manejarWebhook(request, env) {
             codigo: _codigoDeSesion(full, sesion),
             primerPedido,
             email: emailCli,
+            nota: _notaDeSesion(sesion.metadata),
           };
           if (emailCli) { try { await env.SAVIA_KV.delete('carrito:' + emailCli); } catch { /* */ } }
           await env.SAVIA_KV.put(clave, JSON.stringify(rec), { metadata: { fecha, items: cart } });
@@ -1299,6 +1333,7 @@ async function manejarEnviosLista(request, env, cors) {
           lineas, tracking: rec.tracking || '', enviado: !!rec.enviado,
           origen: rec.origen || '', campana: rec.campana || '', codigo: rec.codigo || '',
           primerPedido: rec.primerPedido == null ? null : !!rec.primerPedido,
+          nota: rec.nota || null,
         });
       }
       cursor = lst.list_complete ? null : lst.cursor;

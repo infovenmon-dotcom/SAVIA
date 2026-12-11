@@ -70,6 +70,7 @@ async function finalizarCompra() {
         returnUrl: _urlRetorno(),
         origen: (typeof saviaCanal === 'function' ? saviaCanal() : null),  // canal de llegada (Brevo, Google...)
         acceso: (typeof accesoGuardado === 'function' ? accesoGuardado() : ''),  // acceso anticipado Black Friday
+        regalo: (typeof window.savia_getRegalo === 'function' ? window.savia_getRegalo() : null),  // tarjeta de regalo con mensaje
       }),
     });
 
