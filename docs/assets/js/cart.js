@@ -48,11 +48,56 @@ function toggleRegalo(on) {
   if (typeof saviaEvento === 'function' && on) saviaEvento('regalo_on');
   if (window.Carrito) Carrito.render();
   if (on) setTimeout(() => { const el = document.getElementById('reg-para'); if (el) el.focus(); }, 60);
+  if (on) { _fuentesRegalo(); setTimeout(_pintarVistaRegalo, 0); }
 }
 function fijarRegalo(campo, v) {
   if (!(campo in REGALO_MAX)) return;
   REGALO[campo] = String(v || '').slice(0, REGALO_MAX[campo]); _guardarRegalo();
   if (campo === 'msg') { const c = document.getElementById('reg-cont'); if (c) c.textContent = REGALO.msg.length + '/' + REGALO_MAX.msg; }
+  _pintarVistaRegalo();
+}
+/* Vista previa en vivo: la misma tarjeta 10x15 que imprimimos, a escala. */
+function _fuentesRegalo() {
+  if (document.getElementById('regalo-fuentes')) return;
+  const l = document.createElement('link'); l.id = 'regalo-fuentes'; l.rel = 'stylesheet';
+  l.href = 'https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital@1&display=swap';
+  document.head.appendChild(l);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(_ajustarVistaRegalo, 50));
+}
+function _ajustarVistaRegalo() {
+  const box = document.getElementById('rv-msg'); if (!box) return;
+  const sp = box.firstChild; let fs = 15; sp.style.fontSize = fs + 'pt';
+  while (sp.scrollHeight > box.clientHeight && fs > 8) { fs -= .5; sp.style.fontSize = fs + 'pt'; }
+}
+function _pintarVistaRegalo() {
+  const v = document.getElementById('rv'); if (!v) return;
+  const para = REGALO.para.trim(), msg = REGALO.msg.trim(), de = REGALO.de.trim();
+  const pe = document.getElementById('rv-para'); pe.textContent = para ? 'Para ' + para + ',' : ''; pe.style.display = para ? '' : 'none';
+  const sp = document.getElementById('rv-msg').firstChild;
+  sp.textContent = msg || 'Aquí irá tu mensaje, escrito para esa persona que quieres.';
+  sp.style.opacity = msg ? '1' : '.45';
+  document.getElementById('rv-de').innerHTML = de ? 'Con cariño,<br>' + _escRegalo(de) : 'Con cariño';
+  _ajustarVistaRegalo();
+}
+function _vistaRegalo() {
+  const W = 378, H = 567, K = 0.5;
+  return `<div style="margin-top:4px;text-align:center">
+    <div style="font-size:.74rem;color:var(--texto-suave);margin-bottom:5px">Así quedará la tarjeta (10×15 cm)</div>
+    <div style="width:${W * K}px;height:${H * K}px;margin:0 auto;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.12);border-radius:6px;background:#fff">
+      <div id="rv" style="position:relative;width:100mm;height:150mm;transform:scale(${K});transform-origin:0 0;background:#fff;color:#111;text-align:center">
+        <div style="position:absolute;inset:4mm;border:1.4px solid #111;border-radius:7mm"></div>
+        <div style="position:absolute;inset:5.3mm;border:.5px solid #111;border-radius:6mm"></div>
+        <div style="position:absolute;inset:9mm 8mm 9mm;display:flex;flex-direction:column;align-items:center">
+          <div style="font-family:'Great Vibes',cursive;font-size:30pt;line-height:1;margin-top:1mm">Savia de Alma</div>
+          <div style="display:flex;align-items:center;gap:2mm;margin:2.5mm 0 4mm"><i style="display:block;width:17mm;border-top:.6px solid #111"></i><b style="display:block;width:4.5mm;height:2mm;border:.7px solid #111;border-radius:50%"></b><i style="display:block;width:17mm;border-top:.6px solid #111"></i></div>
+          <div id="rv-para" style="font-family:'Great Vibes',cursive;font-size:27pt;line-height:1.05;margin-bottom:4mm"></div>
+          <div id="rv-msg" style="font-family:'Lora',serif;font-style:italic;line-height:1.42;white-space:pre-line;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;width:100%"><span style="display:block;max-height:100%"></span></div>
+          <div id="rv-de" style="font-family:'Great Vibes',cursive;font-size:22pt;line-height:1.15;margin-top:4mm"></div>
+          <div style="width:22mm;border-top:.6px solid #111;margin-top:4mm"></div>
+        </div>
+      </div>
+    </div>
+  </div>`;
 }
 window.toggleRegalo = toggleRegalo;
 window.fijarRegalo = fijarRegalo;
@@ -79,6 +124,7 @@ function _cajaRegalo() {
       </div>
       <input type="text" maxlength="${REGALO_MAX.de}" value="${_escRegalo(REGALO.de)}" oninput="fijarRegalo('de',this.value)" placeholder="De… (tu nombre)" style="${inp}">
       <p style="font-size:.72rem;color:var(--texto-suave);margin:0">💡 En el pago, pon la dirección de quien lo recibe. Imprimimos tu mensaje en una tarjeta para la caja, y el paquete no lleva precios.</p>
+      ${_vistaRegalo()}
     </div>` : ''}
   </div>`;
 }
@@ -461,6 +507,7 @@ function renderPanelCarrito(c) {
         : '<a class="btn btn-primario btn-bloque" id="btn-finalizar" href="#" onclick="finalizarCompra();return false;">Finalizar compra</a>'}
     </div>
   `;
+  if (REGALO.on) { _fuentesRegalo(); _pintarVistaRegalo(); }
 }
 
 /* Aplica un código de descuento: lo valida contra el Worker (que lo comprueba
