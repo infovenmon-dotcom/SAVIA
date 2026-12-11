@@ -714,7 +714,7 @@ async function enviarEmailConfirmacionCliente(full, env) {
     `<p style="text-align:right;font-size:16px;margin:4px 0 0">Total pagado: <strong>${total}</strong></p>` +
     `<h3 style="color:#6b7a4f;font-size:15px;margin-top:22px">Dirección de envío</h3>` +
     `<p>${ship.name || cd.name || ''}<br>${dir || '—'}</p>` +
-    (_notaDeSesion(full.metadata) ? _notaHtml(_notaDeSesion(full.metadata)).replace('tarjeta con mensaje', 'imprimiremos tu mensaje en una tarjeta y la pegaremos en la caja') : '') +
+    (_notaDeSesion(full.metadata) ? _notaHtml(_notaDeSesion(full.metadata)).replace('tarjeta con mensaje', 'imprimiremos tu mensaje en una tarjeta y la pegaremos en la caja (el paquete no lleva precios)') : '') +
     `<p style="margin-top:22px">Te avisaremos por email en cuanto tu pedido salga hacia tu casa, con el número de seguimiento. 💚</p>` +
     `<p style="color:#8a9b6a;font-weight:600">Savia de Alma · Cosmética sólida natural</p>` +
     `<hr style="border:none;border-top:1px solid #eee"><p style="color:#aaa;font-size:12px">Pedido ${full.id || ''}</p>` +

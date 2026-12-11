@@ -78,7 +78,7 @@ function _cajaRegalo() {
         <span id="reg-cont" style="position:absolute;right:8px;bottom:6px;font-size:.68rem;color:#999">${REGALO.msg.length}/${REGALO_MAX.msg}</span>
       </div>
       <input type="text" maxlength="${REGALO_MAX.de}" value="${_escRegalo(REGALO.de)}" oninput="fijarRegalo('de',this.value)" placeholder="De… (tu nombre)" style="${inp}">
-      <p style="font-size:.72rem;color:var(--texto-suave);margin:0">💡 En el pago, pon la dirección de quien lo recibe. La tarjeta va escrita en la caja con tu mensaje.</p>
+      <p style="font-size:.72rem;color:var(--texto-suave);margin:0">💡 En el pago, pon la dirección de quien lo recibe. Imprimimos tu mensaje en una tarjeta para la caja, y el paquete no lleva precios.</p>
     </div>` : ''}
   </div>`;
 }
