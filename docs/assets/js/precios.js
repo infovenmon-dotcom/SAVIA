@@ -176,3 +176,20 @@ async function cargarConfigRemota() {
     }
   } catch (e) { /* sin conexión: seguimos con la config local de config.js */ }
 }
+
+
+/* Aviso de Navidad: franja superior hasta el 21 de diciembre de 2026 (incluido). */
+document.addEventListener('DOMContentLoaded', function () {
+  if (Date.now() >= Date.parse('2026-12-22T00:00:00+01:00')) return;
+  if (document.querySelector('.aviso-navidad')) return;
+  var d = document.createElement('div');
+  d.className = 'aviso-navidad';
+  d.setAttribute('role', 'note');
+  d.style.cssText = 'background:#7a1f1f;color:#fff;text-align:center;font-size:.85rem;font-weight:600;padding:.45em .8em;line-height:1.3;letter-spacing:.01em';
+  d.innerHTML = '🎄 Pide antes del <b>21 de diciembre</b> y llega para Navidad';
+  var fija = document.querySelector('.barra-fija');
+  var bar = document.getElementById('bar');
+  if (fija) fija.insertBefore(d, fija.firstChild);
+  else if (bar) bar.parentNode.insertBefore(d, bar);
+  else document.body.insertBefore(d, document.body.firstChild);
+});
