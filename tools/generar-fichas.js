@@ -13,7 +13,7 @@ const SITIO = 'https://saviadealma.com';
 
 /* Sello de version de los assets: al cambiar un .js o .css hay que
    subirlo, o los navegadores siguen sirviendo la copia en cache. */
-const V = '20261211-4';
+const V = '20261212-1';
 
 /* --- cargar el catalogo sin navegador --- */
 const src = fs.readFileSync(path.join(RAIZ, 'assets/js/products.js'), 'utf8');
@@ -296,7 +296,8 @@ ${CABECERA}
           ? `<button class="btn btn-secundario btn-bloque" disabled>Próximamente</button>
         <div id="avisar" data-avisame="${p.handle}"></div>`
           : `<button class="btn btn-primario btn-bloque" id="ficha-comprar" onclick="anadirDesdeFicha('${p.handle}')">Añadir al carrito</button>
-        <a class="btn btn-secundario btn-bloque" href="/tienda.html?producto=${encodeURIComponent(p.handle)}">Ver en la tienda</a>`}
+        <a class="btn btn-secundario btn-bloque" href="/tienda.html?producto=${encodeURIComponent(p.handle)}">Ver en la tienda</a>
+        <p class="ficha-nota">🎁 Llega en caja de regalo y, si quieres, con una tarjeta con tu mensaje (gratis, al pagar).<br>🚚 Preparamos en 1–2 días laborables · entrega 24–48 h en Península.</p>`}
         ${p.exclusiveWeb ? '<p class="ficha-nota">🌿 Exclusivo de la web</p>' : ''}
         ${(p.features && p.features.length) ? `<ul class="ficha-features">
           ${li(p.features)}
@@ -665,6 +666,7 @@ ${PIE.replace('<script src="/assets/js/menu.js', `<script src="/assets/js/ritual
     intro: [
       'Cuidas de todo el mundo. ¿Y de ti, cuándo? Hemos juntado cuatro productos que se entienden bien entre ellos para que no tengas que pensarlo.',
       'Cambia cualquiera por otro de su misma familia: el precio se recalcula al momento y, con el 4×3, <strong>el de menor precio te sale gratis</strong>.',
+      '🎁 ¿Es para regalar? Llega en caja de regalo y, al pagar, puedes añadir <strong>una tarjeta con tu mensaje, gratis</strong>.',
     ],
     contId: 'rituales-lista',
     sinJs: sinJsRituales,

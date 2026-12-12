@@ -362,3 +362,9 @@ html.intro-lock,html.intro-lock body{overflow:hidden;touch-action:none;height:10
 .lg .lg-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;transform-origin:50% 40.7%;pointer-events:none}
 .lg .lg-ring text{font-family:"Rationale",sans-serif;font-size:104px;letter-spacing:.04em;fill:#C9A24A}
 .loader.out .lg-ring{opacity:0!important;transition:opacity .4s}
+
+/* Tarjeta con mensaje en la sección de regalo */
+.gift-nota{display:flex;gap:16px;align-items:center;margin:0 0 1.4rem;padding:14px;border:1px dashed rgba(255,255,255,.45);border-radius:14px;background:rgba(255,255,255,.06)}
+.gift-nota img{width:92px!important;height:auto!important;flex:0 0 92px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.25);transform:rotate(-3deg);background:#fff}
+.gift-nota p{margin:0 0 .5rem;font-size:.95rem;line-height:1.5}
+.gift-nota .gift-plazo{margin:0;font-size:.85rem;opacity:.85}

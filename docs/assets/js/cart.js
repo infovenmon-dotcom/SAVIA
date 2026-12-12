@@ -482,6 +482,7 @@ function renderPanelCarrito(c) {
     ${c.descuentoCodigo > 0 ? `<div class="fila-resumen"><span class="ahorro">Código ${c.codigo.code}${c.codigo.pct ? ' · ' + c.codigo.pct + '%' : ''}</span><span class="ahorro">−${eur(c.descuentoCodigo)}</span></div>` : ''}
     <div class="fila-resumen"><span>Envío${c.envioZona === 'baleares' ? ' (Baleares)' : ''}</span><span>${c.zonaNoDisponible ? '—' : (c.envioGratis ? 'GRATIS' : eur(c.envio))}</span></div>
     <p style="font-size:.7rem;color:var(--texto-suave);text-align:center;margin:6px 0 6px">4×3: llévate 4, paga 3 (el de menor precio, gratis) · IVA incluido.</p>
+    <p style="font-size:.72rem;color:var(--texto-suave);text-align:center;margin:0 0 8px">🚚 Preparamos en 1–2 días laborables (lun–vie). Entrega en 24–48 h en Península y 48–72 h en Baleares, con CTT Express y seguimiento.</p>
     ${_campana()
       ? `<p style="font-size:.74rem;color:var(--texto-suave);margin:0 0 10px;text-align:center">Durante el ${_campana().nombre} el −${_campana().pct} % no se acumula con otros códigos de descuento.</p>`
       : c.codigo

@@ -182,11 +182,13 @@ async function cargarConfigRemota() {
 document.addEventListener('DOMContentLoaded', function () {
   if (Date.now() >= Date.parse('2026-12-22T00:00:00+01:00')) return;
   if (document.querySelector('.aviso-navidad')) return;
-  var d = document.createElement('div');
+  var d = document.createElement('a');
   d.className = 'aviso-navidad';
+  d.href = '/#regalo';
   d.setAttribute('role', 'note');
-  d.style.cssText = 'background:#7a1f1f;color:#fff;text-align:center;font-size:.85rem;font-weight:600;padding:.45em .8em;line-height:1.3;letter-spacing:.01em';
-  d.innerHTML = '🎄 Pide antes del <b>21 de diciembre</b> y llega para Navidad';
+  d.style.cssText = 'background:#7a1f1f;color:#fff;text-align:center;font-size:.85rem;font-weight:600;padding:.45em .8em;line-height:1.3;letter-spacing:.01em;display:block;text-decoration:none';
+  d.innerHTML = '🎄 Pide hasta el <b>lunes 21</b> y llega para Navidad<span class="an-mas"> · Caja de regalo · 4×3 · Tarjeta con tu mensaje gratis</span>';
+  if (!document.getElementById('aviso-navidad-css')) { var st = document.createElement('style'); st.id = 'aviso-navidad-css'; st.textContent = '.aviso-navidad,.aviso-navidad:visited{color:#fff!important;text-decoration:none!important}.aviso-navidad:hover{text-decoration:underline!important}@media(max-width:640px){.aviso-navidad .an-mas{display:none}}'; document.head.appendChild(st); }
   var fija = document.querySelector('.barra-fija');
   var bar = document.getElementById('bar');
   if (fija) fija.insertBefore(d, fija.firstChild);
