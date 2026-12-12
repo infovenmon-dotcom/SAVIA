@@ -368,3 +368,6 @@ html.intro-lock,html.intro-lock body{overflow:hidden;touch-action:none;height:10
 .gift-nota img{width:92px!important;height:auto!important;flex:0 0 92px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.25);transform:rotate(-3deg);background:#fff}
 .gift-nota p{margin:0 0 .5rem;font-size:.95rem;line-height:1.5}
 .gift-nota .gift-plazo{margin:0;font-size:.85rem;opacity:.85}
+.gift-nota .gift-nota-tit{font-family:'Playfair Display',Georgia,serif;font-size:1.35rem;line-height:1.2;color:var(--gold);margin:0 0 .45rem;font-weight:700}
+.gift-nota{margin:.6rem 0 1.2rem}
+.gift-txt p.gift-envio{font-size:.9rem;margin:-.6rem 0 1.4rem;opacity:.85}
