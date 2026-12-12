@@ -71,6 +71,7 @@ async function finalizarCompra() {
         origen: (typeof saviaCanal === 'function' ? saviaCanal() : null),  // canal de llegada (Brevo, Google...)
         acceso: (typeof accesoGuardado === 'function' ? accesoGuardado() : ''),  // acceso anticipado Black Friday
         regalo: (typeof window.savia_getRegalo === 'function' ? window.savia_getRegalo() : null),  // tarjeta de regalo con mensaje
+        pix: (typeof window.savia_pixDatos === 'function' ? window.savia_pixDatos() : null),        // solo con cookies aceptadas
       }),
     });
 

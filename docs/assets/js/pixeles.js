@@ -72,6 +72,25 @@
     window.gtag('config', GADS);
   }
 
+  /* API de conversiones (servidor): SOLO si el visitante aceptó las cookies.
+     Al ir a pagar se crea un id de evento que comparten el píxel del navegador y
+     el servidor, así Meta cuenta la compra una sola vez. */
+  function nuevoEid() {
+    var id = 'sv' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    try { sessionStorage.setItem('savia_pix_eid', id); } catch (e) { /* nada */ }
+    return id;
+  }
+  function galleta(n) {
+    var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+  window.savia_pixDatos = function () {
+    if (!META || leer() !== 'si') return null;
+    var eid = ''; try { eid = sessionStorage.getItem('savia_pix_eid') || ''; } catch (e) { eid = ''; }
+    if (!eid) eid = nuevoEid();
+    return { eid: eid, fbp: galleta('_fbp').slice(0, 120), fbc: galleta('_fbc').slice(0, 200) };
+  };
+
   /* Envía un evento a los píxeles (o lo guarda hasta que haya consentimiento). */
   function enviar(nombre, datos) {
     if (!activo) { cola.push([nombre, datos]); if (cola.length > 20) cola.shift(); return; }
@@ -79,7 +98,11 @@
     try {
       if (window.fbq) {
         var mapaMeta = { ver: 'ViewContent', carrito: 'AddToCart', pago: 'InitiateCheckout', compra: 'Purchase', alta: 'Lead' };
-        if (mapaMeta[nombre]) window.fbq('track', mapaMeta[nombre], datos);
+        if (mapaMeta[nombre]) {
+          var eidM = datos._eid; var dM = {}; for (var k in datos) if (k !== '_eid') dM[k] = datos[k];
+          if (eidM) window.fbq('track', mapaMeta[nombre], dM, { eventID: eidM });
+          else window.fbq('track', mapaMeta[nombre], dM);
+        }
         if (nombre === 'alta') window.fbq('track', 'CompleteRegistration', datos);
       }
       if (window.ttq) {
@@ -130,10 +153,12 @@
         else if (e === 'pago_iniciar') {
           var t = totalCarrito();
           try { sessionStorage.setItem('savia_pix_total', String(t)); } catch (x) { /* nada */ }
+          nuevoEid();
           enviar('pago', { currency: 'EUR', value: t });
         } else if (e === 'pago_ok') {
           var v = 0; try { v = parseFloat(sessionStorage.getItem('savia_pix_total') || '0') || 0; sessionStorage.removeItem('savia_pix_total'); } catch (x) { v = 0; }
-          enviar('compra', { currency: 'EUR', value: v });
+          var eid = ''; try { eid = sessionStorage.getItem('savia_pix_eid') || ''; sessionStorage.removeItem('savia_pix_eid'); } catch (x) { eid = ''; }
+          enviar('compra', { currency: 'EUR', value: v, _eid: eid });
         }
       } catch (err) { /* nada */ }
       return original.apply(this, arguments);

@@ -13,7 +13,7 @@ const SITIO = 'https://saviadealma.com';
 
 /* Sello de version de los assets: al cambiar un .js o .css hay que
    subirlo, o los navegadores siguen sirviendo la copia en cache. */
-const V = '20261212-1';
+const V = '20261212-2';
 
 /* --- cargar el catalogo sin navegador --- */
 const src = fs.readFileSync(path.join(RAIZ, 'assets/js/products.js'), 'utf8');
@@ -140,7 +140,7 @@ const PIE = `  <footer class="pie">
   <script src="/assets/js/menu.js?v=${V}"></script>
   <script src="/assets/js/accesibilidad.js"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "55b5e0bbafb34a94bc832c5a8500b78d"}'></script>
-  <script src="/assets/js/pixeles.js?v=20261129-1" defer></script>`;
+  <script src="/assets/js/pixeles.js?v=20261212-2" defer></script>`;
 
 /* Envio y devoluciones para Google (Fichas de comerciantes). Reflejan
    envios.html, devoluciones.html y las tarifas del Worker (stripe/worker.js:

@@ -378,6 +378,58 @@ function _notaHtml(n) {
     (n.de ? `<em>De:</em> ${e(n.de)}` : '') + `</div>`;
 }
 
+/* ---------- API de conversiones de Meta (compras desde el servidor) ----------
+   Solo para pedidos cuyo visitante aceptó las cookies (metadata pix_eid).
+   Comparte el id de evento con el píxel del navegador: Meta no la cuenta dos veces.
+   Necesita el secreto META_CAPI_TOKEN en el Worker; sin él no hace nada. */
+function _pixLimpio(p) {
+  if (!p || typeof p !== 'object') return null;
+  const eid = String(p.eid || '').replace(/[^a-z0-9]/gi, '').slice(0, 40);
+  if (!eid) return null;
+  return {
+    eid,
+    fbp: String(p.fbp || '').replace(/[^\w.\-]/g, '').slice(0, 120),
+    fbc: String(p.fbc || '').replace(/[^\w.\-]/g, '').slice(0, 200),
+  };
+}
+async function _sha256(txt) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+async function enviarCompraMeta(sesion, env) {
+  const m = (sesion && sesion.metadata) || {};
+  if (!m.pix_eid || !env.META_CAPI_TOKEN) return;
+  const pixel = String(env.META_PIXEL_ID || '1137867945797162');
+  const cd = sesion.customer_details || {};
+  const dir = cd.address || {};
+  const norm = s => String(s || '').trim().toLowerCase();
+  const ud = {};
+  if (cd.email) ud.em = [await _sha256(norm(cd.email))];
+  if (cd.phone) { const t = String(cd.phone).replace(/\D/g, ''); if (t) ud.ph = [await _sha256(t)]; }
+  if (dir.postal_code) ud.zp = [await _sha256(norm(dir.postal_code).replace(/\s/g, ''))];
+  if (dir.city) ud.ct = [await _sha256(norm(dir.city).replace(/[^a-z\u00e0-\u00ff]/g, ''))];
+  if (dir.country) ud.country = [await _sha256(norm(dir.country))];
+  if (m.pix_ip) ud.client_ip_address = m.pix_ip;
+  if (m.pix_ua) ud.client_user_agent = m.pix_ua;
+  if (m.pix_fbp) ud.fbp = m.pix_fbp;
+  if (m.pix_fbc) ud.fbc = m.pix_fbc;
+  const datos = [{
+    event_name: 'Purchase',
+    event_time: sesion.created || Math.floor(Date.now() / 1000),
+    event_id: m.pix_eid,
+    action_source: 'website',
+    event_source_url: 'https://saviadealma.com/',
+    user_data: ud,
+    custom_data: { currency: 'EUR', value: Math.round(Number(sesion.amount_total || 0)) / 100 },
+  }];
+  const r = await fetch(`https://graph.facebook.com/v21.0/${pixel}/events?access_token=${encodeURIComponent(env.META_CAPI_TOKEN)}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ data: datos }),
+  });
+  if (!r.ok) console.error('Meta CAPI:', r.status, (await r.text()).slice(0, 300));
+}
+
 async function crearCheckout(request, env, cors) {
   const body = await request.json();
   const items = body.items || {};
@@ -499,6 +551,18 @@ async function crearCheckout(request, env, cors) {
     form.append('metadata[regalo_para]', rg.para);
     form.append('metadata[regalo_msg]', rg.msg);
     form.append('metadata[regalo_de]', rg.de);
+  }
+  // API de conversiones de Meta: solo llega `pix` si el visitante ACEPTÓ las
+  // cookies de publicidad en la web. Sin eso no se guarda nada ni se envía a Meta.
+  const pix = _pixLimpio(body.pix);
+  if (pix) {
+    form.append('metadata[pix_eid]', pix.eid);
+    if (pix.fbp) form.append('metadata[pix_fbp]', pix.fbp);
+    if (pix.fbc) form.append('metadata[pix_fbc]', pix.fbc);
+    const ip = request.headers.get('CF-Connecting-IP') || '';
+    const ua = request.headers.get('User-Agent') || '';
+    if (ip) form.append('metadata[pix_ip]', ip.slice(0, 64));
+    if (ua) form.append('metadata[pix_ua]', ua.slice(0, 400));
   }
   // Casilla de "acepto recibir comunicaciones": Stripe la exige para poder
   // mandar el correo de recuperación a quien deja el pago a medias.
@@ -992,6 +1056,7 @@ async function manejarWebhook(request, env) {
       try { await generarFactura(full, env); } catch (e) { console.error('factura:', e); }
       // 5) Avisar por email del pedido al DUEÑO (sin romper el webhook si fallara).
       try { await enviarEmailPedido(full, env); } catch (e) { console.error('email pedido:', e); }
+      try { await enviarCompraMeta(sesion, env); } catch (e) { console.error('Meta CAPI:', e); }
       // 5b) Email de CONFIRMACIÓN al CLIENTE con el detalle y el regalo marcado.
       try { await enviarEmailConfirmacionCliente(full, env); } catch (e) { console.error('email confirmacion cliente:', e); }
       // 6) Notificación instantánea al móvil por Telegram (opcional).
