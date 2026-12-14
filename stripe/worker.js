@@ -2664,6 +2664,10 @@ const ENVIOS_PROGRAMADOS = [
   { id: 'bf-viernes', cuando: '2026-11-27T09:00:00+01:00' },
   { id: 'bf-ultimos', cuando: '2026-11-29T10:00:00+01:00', hasta: '2026-11-30T12:00:00+01:00' },
   { id: 'bf-horas', cuando: '2026-11-30T17:00:00+01:00', hasta: '2026-12-01T00:00:00+01:00', loteCron: 34 },
+  // Navidad: dúos pelo + piel. El del domingo 20 es el último aviso (sustituye a la semanal).
+  { id: 'nav-duo-1', cuando: '2026-12-15T10:00:00+01:00' },
+  { id: 'nav-duo-2', cuando: '2026-12-17T10:00:00+01:00' },
+  { id: 'nav-duo-3', cuando: '2026-12-20T10:00:00+01:00', hasta: '2026-12-21T18:00:00+01:00' },
 ];
 
 /* ---------- Sorteo Black Friday ----------
@@ -2800,7 +2804,9 @@ async function tareasSemanales(env) {
   await env.SAVIA_KV.put('semanal:' + semana, String(Date.now()), { expirationTtl: 30 * 86400 });
   const enVentanaBF = Date.now() >= Date.parse(ACCESO_DESDE) && Date.now() < Date.parse(CAMPANA.hasta);
   const domColecciones = Date.now() >= Date.parse(DOMINGO_COLECCIONES.desde) && Date.now() < Date.parse(DOMINGO_COLECCIONES.hasta);
+  const domNavidad = Date.now() >= Date.parse(NAV_DOMINGO.desde) && Date.now() < Date.parse(NAV_DOMINGO.hasta);
   if (domColecciones) await _encolar(env, 'colecciones-teaser', await nlDestinatarios(env));
+  else if (domNavidad) console.log('newsletter semanal omitida: domingo 20, sale el último aviso de Navidad');
   else if (!campanaActiva(await getConfig(env)) && !enVentanaBF) await encolarNewsletterSemanal(env);
   else console.log('newsletter semanal omitida: Black Friday (acceso anticipado o campaña)');
   try { await enviarSeguimientos(env); } catch (e) { console.error('seguimiento:', e); }
@@ -2853,6 +2859,8 @@ async function procesarCola(env, desdeCron = false) {
   if (job.tpl === 'bf-domingo' || job.tpl === 'bf-viernes') {
     try { ctxBF = { prods: await cargarCatalogoCompleto(env.PRODUCTS_URL), cfg: await getConfig(env) }; } catch (e) { console.error('ctx bf-domingo', e); }
   }
+  let ctxNav = null;
+  if (String(job.tpl).startsWith('nav-duo')) ctxNav = { prods: await cargarCatalogoCompleto(env.PRODUCTS_URL) };
   let n = 0;
   /* Campañas con prisa (loteCron): desde el temporizador se mandan tandas más
      grandes para que salgan todos en ~1 h. Desde las visitas, siempre la normal. */
@@ -2868,6 +2876,8 @@ async function procesarCola(env, desdeCron = false) {
         const unsub = nlWorker(env) + '/unsubscribe?e=' + encodeURIComponent(to) + '&amp;t=' + token;
         const { subject, html } = job.tpl === 'colecciones-teaser'
           ? construirCorreoColecciones(unsub)
+          : ctxNav
+          ? construirCorreoNavidad(job.tpl, unsub, ctxNav)
           : job.tpl === 'semanal'
           ? construirCorreoSemanal(ctxSemanal.prod, ctxSemanal.prods, ctxSemanal.cfg, unsub, ctxSemanal.resenas, !!(await env.SAVIA_KV.get('sorteo:' + to)))
           : construirCorreoBF(job.tpl, unsub, accesoUrl(to, await accesoToken(to, env), job.tpl), job.tpl === 'bf-acceso' ? await env.SAVIA_KV.get('sorteo:ganador') : null, ctxBF);
@@ -3116,6 +3126,198 @@ function construirCorreoColecciones(unsub) {
   return { subject: '🌿 Algo nuevo llega el lunes… ¿te atreves a adivinar?', html };
 }
 
+/* ---------- Correos de Navidad: "dúos" pelo + piel (15, 17 y 20 de diciembre) ----------
+   Cada correo protagoniza un champú (con su acondicionador recomendado) y un
+   jabón, con todas sus propiedades, y recuerda el 4×3: esos tres + uno más, y el
+   de menor precio sale gratis. Los dúos van rotando (NAV_DUOS). El del domingo 20
+   sustituye a la newsletter semanal y es el último aviso para llegar a Navidad. */
+const NAV_DOMINGO = { desde: '2026-12-20T00:00:00+01:00', hasta: '2026-12-21T00:00:00+01:00' };
+const NAV_DUOS = {
+  'nav-duo-1': {
+    subject: '🎄 El dúo de canela: pelo más fuerte y una piel con energía',
+    antetitulo: 'Regalos con propiedades',
+    titulo: 'Canela para el pelo y para la piel',
+    intro: 'Esta semana te traemos un trío pensado para regalar (o para regalarte): un champú que <strong>fortalece el pelo desde la raíz</strong>, su acondicionador para que crezca <strong>más resistente y brillante</strong>, y el jabón más navideño de la casa, con <strong>naranja y canela</strong>.',
+    pelo: 'champu-cafeina-canela', acond: 'acondicionador-ricino', piel: 'jabon-naranja-canela',
+  },
+  'nav-duo-2': {
+    subject: '🎁 Rizos definidos y una piel luminosa: el regalo que se nota',
+    antetitulo: 'Regalos con propiedades',
+    titulo: 'Almendra para los rizos, rosa mosqueta para la piel',
+    intro: 'Hoy toca un trío para quien cuida cada detalle: un champú y un acondicionador que <strong>definen el rizo y le dan movimiento</strong>, y nuestro jabón más regenerador, con <strong>rosa mosqueta</strong>, para una piel con más textura y luminosidad.',
+    pelo: 'champu-avena-almendra', acond: 'acondicionador-almendra', piel: 'jabon-rosa-mosqueta',
+  },
+  'nav-duo-3': {
+    subject: '⏰ Último aviso: pide hasta mañana lunes y llega para Navidad',
+    antetitulo: 'Último aviso',
+    titulo: 'Hasta mañana, lunes 21, y llega para Navidad',
+    intro: 'Si te falta algún regalo, estás a tiempo: <strong>pide hasta mañana lunes 21</strong> y lo tendrás antes de Nochebuena. Para cerrar, el trío más nutritivo del invierno: <strong>cacao y karité</strong> para el pelo seco y la piel que pide mimos.',
+    pelo: 'champu-cacao', acond: 'acondicionador-aguacate', piel: 'jabon-karite',
+    ultimo: true,
+  },
+};
+
+/* Propiedades de cada producto: qué es, para quién, y todo lo que aporta. */
+const NAV_PROPS = {
+  'champu-cafeina-canela': {
+    tipo: 'Champú sólido · 65 g · más de 60 lavados',
+    para: 'Pelo fino, débil o que se cae por cansancio o estrés. Y para cualquiera que quiera un pelo más fuerte y abundante.',
+    props: [
+      '<strong>Cafeína:</strong> activa el bulbo piloso y la microcirculación del cuero cabelludo. Ayuda a que el pelo crezca más fuerte y sano y a frenar su caída.',
+      '<strong>Refuerza desde la raíz:</strong> sus activos energizantes acompañan el crecimiento natural del cabello y le dan volumen.',
+      '<strong>Café en polvo:</strong> favorece un crecimiento más sano.',
+      '<strong>Canela:</strong> rica en vitamina C, tiamina y niacina. Purifica, limpia a fondo los folículos y ayuda a regular el pH del cuero cabelludo.',
+      '<strong>Aroma especiado a canela</strong>, cálido y muy de invierno.',
+      '92,5 % de ingredientes naturales (norma Cosmos), sin SLS ni SCI, vegano y sin plástico.',
+    ],
+    truco: 'Termina con un aclarado de agua templada o fría: el poro del pelo se cierra y se estimula el riego del cuero cabelludo.',
+  },
+  'acondicionador-ricino': {
+    tipo: 'Acondicionador sólido · 55 g · más de 40 lavados',
+    para: 'Pelo débil o frágil. El segundo paso ideal tras el champú de cafeína.',
+    props: [
+      '<strong>Aceite de ricino:</strong> rico en ácidos grasos esenciales. Nutre, reduce la fragilidad y deja el pelo más resistente y brillante.',
+      '<strong>Repara la fibra</strong> castigada por el secador, las planchas o los tintes.',
+      '<strong>Aceite de coco:</strong> hidrata las puntas y evita el encrespamiento.',
+      '<strong>Desenreda</strong> y facilita el peinado: el mechón queda marcado y se evita la rotura.',
+      'Aroma a arándanos. Vegano, sin siliconas y testado en pieles sensibles.',
+    ],
+  },
+  'jabon-naranja-canela': {
+    tipo: 'Jabón artesano · 100 g · aceite de oliva y coco',
+    para: 'Piel mixta o grasa, o apagada por el frío. En piel muy sensible o seca, mejor en el cuerpo y con moderación.',
+    props: [
+      '<strong>Naranja amarga:</strong> limpieza profunda y purificante. Reduce impurezas y el exceso de grasa.',
+      '<strong>Tonificante:</strong> devuelve frescor y vitalidad a la piel apagada.',
+      '<strong>Antioxidante natural</strong> (limoneno): ayuda a proteger la piel del día a día.',
+      '<strong>Canela:</strong> limpia con mucha eficacia y da un ligero efecto calor que activa la circulación y despierta la piel.',
+      '<strong>Aroma cítrico y especiado</strong> que levanta el ánimo: la ducha se convierte en un pequeño ritual.',
+      'Saponificado en frío, sin detergentes, vegano y sin plástico.',
+    ],
+  },
+  'champu-avena-almendra': {
+    tipo: 'Champú sólido · 65 g · más de 60 lavados',
+    para: 'Pelo rizado, y también encrespado, recio o seco.',
+    props: [
+      '<strong>Aceite de almendra:</strong> con vitaminas A, B1, B2, B6 y E. Nutre, refuerza la fibra capilar, da brillo y define el rizo.',
+      '<strong>Extracto de avena:</strong> emoliente y suavizante natural, hidratante y calmante para el cuero cabelludo.',
+      '<strong>Más grosor:</strong> el omega 3 de la avena hace más resistente el folículo.',
+      '<strong>Rizos suaves, flexibles y con movimiento</strong>, sin apelmazar.',
+      'Aroma a hoja de higuera. Sin SLS ni SCI, vegano y sin plástico.',
+    ],
+  },
+  'acondicionador-almendra': {
+    tipo: 'Acondicionador sólido · 55 g · más de 40 lavados',
+    para: 'Pelo rizado que pide definición e hidratación.',
+    props: [
+      '<strong>Aceite de almendra:</strong> proteínas, minerales y vitaminas A, B y E. Hidrata, nutre y aporta brillo y suavidad.',
+      '<strong>Define y da forma al rizo:</strong> cada mechón queda más manejable.',
+      '<strong>Aceite de coco:</strong> hidrata las puntas y frena el encrespamiento.',
+      '<strong>Desenreda</strong> y evita la rotura al peinar.',
+      'Aroma a fruta de la pasión. Vegano, sin siliconas y testado en pieles sensibles.',
+    ],
+  },
+  'jabon-rosa-mosqueta': {
+    tipo: 'Jabón artesano · 100 g · aceite de oliva y coco',
+    para: 'Pieles que necesitan nutrición e hidratación y recuperar textura y luminosidad.',
+    props: [
+      '<strong>Rosa mosqueta:</strong> un potente regenerador de la piel, rico en ácidos grasos esenciales y vitamina A.',
+      '<strong>Renueva y da elasticidad:</strong> ayuda a difuminar pequeñas arrugas, marcas y cicatrices.',
+      '<strong>Hidrata en profundidad</strong> y deja una suavidad sedosa.',
+      '<strong>Devuelve la luz</strong> a la piel apagada.',
+      'Delicado aroma a rosa. Saponificado en frío, sin detergentes y vegano.',
+    ],
+  },
+  'champu-cacao': {
+    tipo: 'Champú sólido · 65 g · más de 60 lavados',
+    para: 'Pelo seco, estropeado, teñido o con las puntas quebradas. Se puede usar a diario y funciona genial en el rizo.',
+    props: [
+      '<strong>Extra de manteca de cacao, cacao en polvo y coco:</strong> nutren y dan volumen.',
+      '<strong>Manteca de karité:</strong> hidrata y repara la fibra de raíz a puntas.',
+      '<strong>Actúa como un suave acondicionador:</strong> suavidad, brillo y flexibilidad.',
+      '<strong>Previene el pelo quebradizo</strong> y deja la melena sedosa.',
+      'Aroma a cookies: el más goloso de la casa. 96,5 % de ingredientes naturales (norma Cosmos), sin SLS ni SCI y vegano.',
+    ],
+  },
+  'acondicionador-aguacate': {
+    tipo: 'Acondicionador sólido · 55 g · más de 40 lavados',
+    para: 'Pelo seco, estropeado o con puntas abiertas.',
+    props: [
+      '<strong>Aceite de aguacate:</strong> sus ácidos grasos reparan la fibra capilar y aportan brillo y suavidad.',
+      '<strong>Elasticidad e hidratación profunda</strong> para el pelo dañado.',
+      '<strong>Repara las puntas abiertas</strong> y combate el encrespamiento.',
+      '<strong>Ayuda a reparar el daño del calor</strong> del secador y de las planchas.',
+      'Aroma a mango. Vegano, sin siliconas y testado en pieles sensibles.',
+    ],
+  },
+  'jabon-karite': {
+    tipo: 'Jabón artesano · 100 g · aceite de oliva y coco',
+    para: 'Piel muy seca, sensible o que se irrita con el frío.',
+    props: [
+      '<strong>Manteca de karité:</strong> muy nutritiva, con vitaminas A, D, E y F. Aporta flexibilidad a la piel seca.',
+      '<strong>Evita la deshidratación</strong> y refuerza la protección natural de la piel.',
+      '<strong>Calma la irritación</strong> y da confort inmediato.',
+      '<strong>Suavizante y reestructurante:</strong> mejora el aspecto de arrugas y estrías.',
+      'Espuma untuosa. Saponificado en frío, sin detergentes y vegano.',
+    ],
+  },
+};
+
+function _navProducto(p, props, rol, utm) {
+  const url = `${NL_SITE}/tienda.html?${utm}&amp;utm_content=${p.handle}#${encodeURIComponent(p.handle)}`;
+  const lis = props.props.map(x => `<li style="margin:0 0 7px">${x}</li>`).join('');
+  return `<div style="border:1px solid #e7ded2;border-radius:14px;overflow:hidden;margin:0 0 18px;background:#fff">` +
+    // Outlook no muestra .webp: para los jabones se usa la foto .jpg equivalente.
+    `<a href="${url}" style="display:block;text-decoration:none"><img src="${nlImg(/\.webp$/i.test(p.image || '') ? `assets/img/products/${p.handle}.jpg` : p.image)}" alt="${_escHtml(p.title)}" width="560" style="width:100%;max-width:560px;height:auto;display:block"></a>` +
+    `<div style="padding:16px 18px 18px">` +
+    `<div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#B07A2E;font-weight:700">${rol}</div>` +
+    `<div style="font-family:Georgia,serif;font-size:21px;color:#2f3d22;margin:4px 0 2px">${_escHtml(p.title)}</div>` +
+    `<div style="font-size:13px;color:#888">${props.tipo} · ${nlEur(p.price)}</div>` +
+    `<p style="margin:10px 0 8px;font-size:14px"><strong>Para quién:</strong> ${props.para}</p>` +
+    `<ul style="padding-left:18px;margin:6px 0 0;font-size:14px;line-height:1.5">${lis}</ul>` +
+    (props.truco ? `<p style="margin:10px 0 0;font-size:13px;color:#6b7a4f">💡 ${props.truco}</p>` : '') +
+    `<p style="margin:14px 0 0"><a href="${url}" style="color:#1D6B50;font-weight:700;text-decoration:none">Ver ${_escHtml(p.title)} →</a></p>` +
+    `</div></div>`;
+}
+
+function construirCorreoNavidad(tipo, unsub, ctx) {
+  const d = NAV_DUOS[tipo] || NAV_DUOS['nav-duo-1'];
+  const utm = `utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=navidad-${tipo}`;
+  const prods = (ctx && ctx.prods) || [];
+  const buscar = h => prods.find(p => p.handle === h) || { handle: h, title: h, price: 0, image: '' };
+  const pelo = buscar(d.pelo), acond = buscar(d.acond), piel = buscar(d.piel);
+  const tres = [pelo, acond, piel];
+  const suma = tres.reduce((s, p) => s + Number(p.price || 0), 0);
+  const tienda = `${NL_SITE}/tienda.html?${utm}&amp;utm_content=boton`;
+  const regalo = `${NL_SITE}/?${utm}&amp;utm_content=regalo#regalo`;
+  const html =
+    `<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:560px;margin:0 auto;color:#333;line-height:1.6">` +
+    `<div style="text-align:center;padding:18px 0 6px"><img src="${NL_SITE}/assets/img/logo-negro.png" alt="Savia de Alma" width="90" style="width:90px;height:auto"></div>` +
+    `<div style="background:#1f3a2b;color:#fff;text-align:center;padding:16px 16px 14px;border-radius:12px">` +
+    `<div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#E0B83A;font-weight:700">${d.antetitulo}</div>` +
+    `<div style="font-size:15px;margin-top:6px;font-weight:600">🎄 Pide hasta el <strong>lunes 21</strong> y llega para Navidad</div>` +
+    `<div style="font-size:13px;color:#d9e4d2;margin-top:4px">Caja de regalo · Tarjeta con tu mensaje gratis · 4×3 · Envío gratis desde 20&nbsp;€</div></div>` +
+    `<h1 style="text-align:center;font-family:Georgia,serif;font-weight:400;color:#2f3d22;font-size:27px;line-height:1.25;margin:20px 0 10px">${d.titulo}</h1>` +
+    `<p>${d.intro}</p>` +
+    _navProducto(pelo, NAV_PROPS[pelo.handle], 'Para el pelo', utm) +
+    _navProducto(acond, NAV_PROPS[acond.handle], 'Acompáñalo con', utm) +
+    _navProducto(piel, NAV_PROPS[piel.handle], 'Para la piel', utm) +
+    `<div style="border:2px solid #E0B83A;background:#fffaf0;border-radius:14px;padding:16px 18px;margin:6px 0 20px;text-align:center">` +
+    `<div style="font-size:12px;letter-spacing:2px;color:#9a7a14;font-weight:800">4×3 EN TODA LA TIENDA</div>` +
+    `<p style="margin:8px 0 6px">Estos tres ya son <strong>${nlEur(suma)}</strong>. Añade <strong>un cuarto</strong> (otro jabón, un desodorante, otro champú para regalar…) y <strong>el de menor precio te sale gratis</strong>.</p>` +
+    `<p style="margin:0;font-size:13px;color:#777">¿Prefieres otros? El 4×3 vale con cualquier combinación: de cada 4, el de menor precio es gratis. Se aplica solo en el carrito.</p></div>` +
+    `<div style="background:#eef3e6;border-radius:14px;padding:16px 18px;margin:0 0 20px">` +
+    `<div style="font-weight:700;color:#2f3d22;margin-bottom:6px">🎁 Si es para regalar</div>` +
+    `<p style="margin:0 0 6px;font-size:14px">Todos los pedidos van en <strong>caja de regalo</strong>, y el paquete no lleva precios. Al pagar, marca <strong>«¿Es para regalar?»</strong> y escribe tu mensaje: lo imprimimos en una tarjeta y la pegamos en la caja. <strong>Gratis.</strong></p>` +
+    `<p style="margin:0;font-size:14px">🚚 Preparamos en 1–2 días laborables y llega en 24–48 h en Península. ${d.ultimo ? '<strong>Último día para llegar a tiempo: mañana lunes 21.</strong>' : 'Para llegar antes de Navidad, <strong>pide hasta el lunes 21</strong>.'}</p></div>` +
+    `<p style="margin:22px 0 8px;text-align:center"><a href="${tienda}" style="display:inline-block;background:#1D6B50;color:#fff;padding:14px 26px;border-radius:8px;text-decoration:none;font-weight:700;font-size:16px">${d.ultimo ? 'Hacer mi pedido hoy' : 'Elegir mis 4'}</a></p>` +
+    `<p style="text-align:center;margin:0 0 6px"><a href="${regalo}" style="color:#1D6B50;font-size:14px">Ver ideas de regalo →</a></p>` +
+    `<p style="font-size:12px;color:#999;text-align:center;margin-top:16px">Hecho a mano en España, en pequeños lotes. Sin plástico y vegano.</p>` +
+    `<p style="color:#1D6B50;font-weight:600;margin-top:24px">Gracias por estar ahí 💚<br>Savia de Alma</p>` +
+    `<hr style="border:none;border-top:1px solid #eee"><p style="color:#aaa;font-size:12px">Recibes este correo porque estás suscrito a la newsletter de Savia de Alma. <a href="${unsub}" style="color:#aaa">Darme de baja</a>.</p></div>`;
+  return { subject: d.subject, html };
+}
+
 /* Baja de la newsletter (enlace del correo). Devuelve una página simpática. */
 async function manejarBaja(request, env) {
   const url = new URL(request.url);
@@ -3163,6 +3365,19 @@ async function manejarNewsletter(request, env, cors) {
     const { subject, html } = construirCorreoBF(tipo, nlWorker(env) + '/unsubscribe?e=' + encodeURIComponent(to) + '&amp;t=' + token, accesoUrl(to, await accesoToken(to, env), tipo), await env.SAVIA_KV.get('sorteo:ganador'), ctxBF);
     const r = await enviarEmail(env, { to, subject: '[PRUEBA] ' + subject, html, replyTo: env.ORDER_EMAIL_TO || undefined, fromName: 'Savia de Alma' });
     return jsonResp({ ok: !!(r && r.ok), tipo }, 200, cors);
+  }
+  if (accion === 'prueba_navidad') {
+    const to = body.to || env.ORDER_EMAIL_TO;
+    const tipos = NAV_DUOS[body.tipo] ? [body.tipo] : Object.keys(NAV_DUOS);
+    const ctx = { prods: await cargarCatalogoCompleto(env.PRODUCTS_URL) };
+    const token = await nlToken(to, env);
+    const res = [];
+    for (const tipo of tipos) {
+      const { subject, html } = construirCorreoNavidad(tipo, nlWorker(env) + '/unsubscribe?e=' + encodeURIComponent(to) + '&amp;t=' + token, ctx);
+      const r = await enviarEmail(env, { to, subject: '[PRUEBA] ' + subject, html, replyTo: env.ORDER_EMAIL_TO || undefined, fromName: 'Savia de Alma' });
+      res.push({ tipo, ok: !!(r && r.ok) });
+    }
+    return jsonResp({ ok: res.every(x => x.ok), res }, 200, cors);
   }
   if (accion === 'prueba_colecciones') {
     const to = body.to || env.ORDER_EMAIL_TO;
