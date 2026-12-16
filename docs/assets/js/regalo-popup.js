@@ -25,7 +25,7 @@
     '.rg-fondo.rg-on{opacity:1}' +
     '.rg-caja{position:relative;background:#F7F2EC;border-radius:20px;max-width:380px;width:100%;padding:26px 22px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);font-family:"DM Sans",-apple-system,Segoe UI,Roboto,sans-serif;color:#2b2b2b;transform:translateY(14px);transition:transform .25s}' +
     '.rg-on .rg-caja{transform:none}' +
-    '.rg-x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:28px;line-height:1;color:#777;cursor:pointer;padding:6px}' +
+    '.rg-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.08);font-size:30px;line-height:44px;text-align:center;color:#333;cursor:pointer;padding:0;z-index:2}' +
     '.rg-tag{display:inline-block;background:#1D6B50;color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;padding:5px 12px;border-radius:99px}' +
     '.rg-tit{font-family:"Playfair Display",Georgia,serif;font-size:27px;line-height:1.15;margin:12px 0 6px;color:#1D6B50}' +
     '.rg-sub{font-size:15px;line-height:1.4;margin:0 0 12px}' +
@@ -38,7 +38,7 @@
     '.rg-form button,.rg-btn{font:inherit;font-weight:700;font-size:16px;padding:14px;border:0;border-radius:12px;background:#1D6B50;color:#fff;cursor:pointer;text-decoration:none;display:block}' +
     '.rg-legal{font-size:11.5px;color:#777;margin:10px 0 0}.rg-legal a{color:#777}' +
     '.rg-negro{background:#0b0b0b;color:#eee;border:1.5px solid #C9A227}' +
-    '.rg-negro .rg-x{color:#bbb}' +
+    '.rg-negro .rg-x{color:#eee;background:rgba(255,255,255,.15)}' +
     '.rg-bf{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:46px;line-height:.98;letter-spacing:.05em;color:#E0B83A;margin:4px 0 2px;text-transform:uppercase}' +
     '.rg-bf-s{font-size:12px;font-weight:800;letter-spacing:.32em;color:#fff;margin:0}' +
     '.rg-negro .rg-tit{color:#fff;font-size:23px;margin:10px 0 6px}' +
@@ -227,7 +227,7 @@
   try { if (!sessionStorage.getItem('savia_origen')) sessionStorage.setItem('savia_origen', calcOrigen()); } catch (e) {}
   function origen() { try { return sessionStorage.getItem('savia_origen') || calcOrigen(); } catch (e) { return calcOrigen(); } }
   window.saviaOrigen = origen;
-  var desdeAnuncio = q.has('regalo') || /tiktok|instagram|facebook|ig|fb/i.test(q.get('utm_source') || '') || (function () { try { return /(tiktok|instagram|facebook)\./i.test(new URL(document.referrer).hostname); } catch (e) { return false; } })();
+  var desdeAnuncio = q.has('regalo') || /tiktok|instagram|facebook|meta|ig|fb/i.test(q.get('utm_source') || '') || q.has('fbclid') || (function () { try { return /(tiktok|instagram|facebook)\./i.test(new URL(document.referrer).hostname); } catch (e) { return false; } })();
   /* No interrumpir. La ventana salta a los 5 s pase lo que pase, y si para
      entonces el cliente tiene abierto el carrito o una ficha se le planta
      encima: ocupa la pantalla entera con z-index 9999, muy por encima del
@@ -247,7 +247,14 @@
     // Quien ya cerró la ventana (y no se apuntó) ve la cinta desde el principio.
     if (noMostrar) { setTimeout(ponerCinta, 1200); return; }
     if (/admin\.html/.test(location.pathname)) return;
-    setTimeout(intentar, desdeAnuncio ? 900 : 5000);
+    // Quien llega de un anuncio primero tiene que ver los productos: el aviso espera
+    // a que baje por la página o a los 20 s, lo que antes ocurra.
+    if (desdeAnuncio) {
+      var lanzado = false, lanzar = function () { if (lanzado) return; lanzado = true; window.removeEventListener('scroll', alBajar); intentar(); };
+      var alBajar = function () { if (window.scrollY > window.innerHeight * 1.2) lanzar(); };
+      window.addEventListener('scroll', alBajar, { passive: true });
+      setTimeout(lanzar, 20000);
+    } else setTimeout(intentar, 5000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
   window.abrirRegalo = crear;
