@@ -371,3 +371,6 @@ html.intro-lock,html.intro-lock body{overflow:hidden;touch-action:none;height:10
 .gift-nota .gift-nota-tit{font-family:'Playfair Display',Georgia,serif;font-size:1.35rem;line-height:1.2;color:var(--gold);margin:0 0 .45rem;font-weight:700}
 .gift-nota{margin:.6rem 0 1.2rem}
 .gift-txt p.gift-envio{font-size:.9rem;margin:-.6rem 0 1.4rem;opacity:.85}
+
+/* 16/12: sin animación de entrada del logo */
+#loader,#falling{display:none!important}
