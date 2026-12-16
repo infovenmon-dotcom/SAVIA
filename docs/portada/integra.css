@@ -374,3 +374,26 @@ html.intro-lock,html.intro-lock body{overflow:hidden;touch-action:none;height:10
 
 /* 16/12: sin animación de entrada del logo */
 #loader,#falling{display:none!important}
+
+/* 16/12: fila de más vendidos en el vídeo + sección «Más allá del champú» */
+/* Fila de más vendidos en el vídeo */
+.htop{display:flex;gap:.6rem;margin-top:1.4rem;flex-wrap:wrap}
+.htop a{display:flex;align-items:center;gap:.6rem;padding:.4rem .9rem .4rem .4rem;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);color:#fff;text-decoration:none;font-size:.88rem;line-height:1.15;cursor:pointer}
+.htop img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff}
+.htop b{display:block;font-weight:700}.htop .price-wrap{font-size:.85rem}.htop .price{color:var(--gold);font-weight:700}.htop s{opacity:.6;margin-right:.3em}
+.nat .proof{margin-top:1.2rem}
+@media (max-width:760px){.htop{flex-wrap:nowrap;overflow-x:auto;margin:1.1rem -1.2rem 0;padding:0 1.2rem;scrollbar-width:none}.htop::-webkit-scrollbar{display:none}.htop a{flex:0 0 auto}}
+/* Sección en círculo: jabones, acondicionadores... */
+.col2{--bg:#efe7df;--fg:#123d2f;background:var(--bg);color:var(--fg);transition:background .8s,color .6s;padding:4.5rem clamp(1.2rem,5vw,5rem)}
+.col2-in{max-width:1400px;margin:0 auto}
+.col2 .kick{color:inherit;opacity:.7}
+.col2-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0 2rem}
+.col2-tabs button{padding:.6em 1.1em;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font-weight:700;font-size:.95rem;opacity:.65;cursor:pointer}
+.col2-tabs button.on{opacity:1;background:var(--fg);color:var(--bg)}
+.col2-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.col2-art{order:-1}
+.col2 h2{font-size:clamp(2.4rem,5vw,4.6rem);line-height:.95;min-height:2em}
+.col2-dots button{cursor:pointer}
+@media (max-width:760px){.col2{padding:3rem 1.2rem}.col2-tabs{flex-wrap:nowrap;overflow-x:auto;margin:.4rem -1.2rem 1.2rem;padding:0 1.2rem;scrollbar-width:none}.col2-tabs button{flex:0 0 auto}
+.col2-grid{grid-template-columns:1fr;gap:.6rem}.col2-art{width:min(62vw,300px);justify-self:center}.col2 h2{font-size:2.1rem}}
+@media (min-width:761px){.nat-in{padding-top:6.5rem;padding-bottom:5rem}.nat h1{font-size:clamp(3.4rem,7vw,6.6rem)}}

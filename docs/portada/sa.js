@@ -187,6 +187,30 @@ function setC(i){if(i===ci)return;ci=i;const p=CH[i],hex=COLS[p.h],dark=p.h==='c
 setC(0);
 $('#colrAdd').onclick=()=>addCart(CH[ci].h);$('#colrMore').onclick=()=>openP(CH[ci].h);
 $('#colrDots').addEventListener('click',e=>{const b=e.target.closest('[data-ci]');if(!b)return;const i=+b.dataset.ci;const top=pin.getBoundingClientRect().top+scrollY;const span=pin.offsetHeight-innerHeight;scrollTo({top:top+span*(i+.5)/CH.length,behavior:'smooth'})});
+/* 16/12: fila de más vendidos en el vídeo + sección en círculo por categorías */
+{const HT=['champu-cafeina-canela','jabon-rosa-mosqueta','acondicionador-coco'].map(h=>BY[h]).filter(Boolean);
+const corto=t=>t.split(' · ')[0].replace(/ Artesanal| Sólid[oa]| Corporal/g,'').replace('Acondicionador Aceite de','Acondicionador de');
+const tipo=p=>p.col==='champus'?'Champú':p.col==='jabones'?'Jabón':p.col==='acondicionadores'?'Acondicionador':'';
+$('#heroTop').innerHTML=HT.map(p=>`<a data-h="${p.h}"><img src="${p.img[0]}" alt=""><span><b>${esc(corto(p.t))}</b></span></a>`).join('');
+$('#heroTop').addEventListener('click',e=>{const a=e.target.closest('[data-h]');if(a)openP(a.dataset.h)});
+const CATS=[['jabones','Jabones'],['acondicionadores','Acondicionadores'],['faciales','Limpiador facial'],['exfoliantes','Exfoliantes'],['ceras','Cera de peinado'],['desodorantes','Desodorantes']].map(([c,n])=>[n,P.filter(p=>p.col===c)]).filter(c=>c[1].length);
+const sec=$('#coleccion');let cat=0,k=0,timer=null;const colorDe={};
+const tono=(p,cb)=>{if(colorDe[p.h])return cb(colorDe[p.h]);const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d');x.drawImage(im,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){const s=d[i]+d[i+1]+d[i+2];if(s>690||s<60)continue;r+=d[i];g+=d[i+1];b+=d[i+2];n++}if(!n)return;const h='#'+[r,g,b].map(v=>Math.round(v/n).toString(16).padStart(2,'0')).join('');colorDe[p.h]=h;cb(h)}catch(e){}};im.src=p.img[0]};
+$('#col2Tabs').innerHTML=CATS.map((c,i)=>`<button role="tab" data-c="${i}">${c[0]}</button>`).join('');
+function pintaCat(i){cat=i;k=-1;const L=CATS[i][1];$$('#col2Tabs button').forEach((b,j)=>b.classList.toggle('on',j===i));
+ $('#col2Img').innerHTML=L.map(p=>`<img src="${p.img[0]}" alt="${esc(p.t)}" loading="lazy">`).join('');
+ $('#col2Dots').innerHTML=L.map((p,j)=>`<button data-k="${j}" aria-label="${esc(p.t)}" style="background-image:url(${p.img[0]})"></button>`).join('');setK(0)}
+function setK(j){const L=CATS[cat][1];k=(j+L.length)%L.length;const p=L[k];
+ $('#col2Name').textContent=corto(p.t);$('#col2Ind').textContent=p.ind||p.s;$('#col2Price').innerHTML=pp(p);$('#col2Add').disabled=!p.ok;$('#col2N').textContent=String(k+1).padStart(2,'0');
+ $$('#col2Img img').forEach((im,q)=>im.classList.toggle('on',q===k));$$('#col2Dots button').forEach((b,q)=>b.classList.toggle('on',q===k));
+ tono(p,h=>{if(CATS[cat][1][k]!==p)return;sec.style.setProperty('--bg',mix(h,.62))})}
+const arranca=()=>{clearInterval(timer);timer=setInterval(()=>setK(k+1),3200)};
+$('#col2Tabs').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){pintaCat(+b.dataset.c);arranca()}});
+$('#col2Dots').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){setK(+b.dataset.k);arranca()}});
+$('#col2Add').onclick=()=>addCart(CATS[cat][1][k].h);$('#col2More').onclick=()=>openP(CATS[cat][1][k].h);
+let x0=null;$('#col2Img').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});$('#col2Img').addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){setK(k+(dx<0?1:-1));arranca()}x0=null});
+pintaCat(0);new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)arranca();else clearInterval(timer)})).observe(sec)}
+
 /* bucle de scroll + naturaleza */
 const gi=$('#giant');let tick=false;
 const nat=$('#inicio'),vid=$('#natVid'),man=$('#manifest'),drop=$('#drop'),blob=$('.blob img'),zwPin=$('#zwPin'),zwT=$('#zwTitle'),zwS=$('#zwSub'),bottle=$('#bottle'),zbar=$('#zwBar'),zst=$('#zwStats');
