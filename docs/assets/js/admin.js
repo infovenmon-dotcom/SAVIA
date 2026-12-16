@@ -362,6 +362,11 @@ function registrarCompra() {
 
 function pintar(cfg) {
   document.getElementById('vacaciones').checked = !!cfg.modoVacaciones;
+  const el = document.getElementById('edicion-limitada');
+  if (el) {
+    el.innerHTML = '<option value="">Ninguno</option>' + PRODUCTOS.map(p => `<option value="${p.handle}">${p.title}</option>`).join('');
+    el.value = (cfg.edicionLimitada != null) ? cfg.edicionLimitada : 'jabon-mazapan';
+  }
   const rb = document.getElementById('regalo-bienvenida');
   if (rb) rb.checked = cfg.regaloBienvenida !== false;
   const cp = document.getElementById('coste-caja-peq');
@@ -507,7 +512,7 @@ async function guardar() {
   const _cp = document.getElementById('coste-caja-peq');
   const _cg = document.getElementById('coste-caja-grande');
   const _uc = document.getElementById('umbral-caja-peq');
-  const cfg = { modoVacaciones: document.getElementById('vacaciones').checked, regaloBienvenida: _rb ? _rb.checked : true, costeCajaPeq: _cp ? (parseFloat(_cp.value) || 0) : 0, costeCajaGrande: _cg ? (parseFloat(_cg.value) || 0) : 0, umbralCajaPeq: _uc ? (parseInt(_uc.value, 10) || 5) : 5, agotados: [], stock: {}, precios: {}, ofertas: {}, costes: {}, descuentosCategoria: {} };
+  const cfg = { modoVacaciones: document.getElementById('vacaciones').checked, regaloBienvenida: _rb ? _rb.checked : true, costeCajaPeq: _cp ? (parseFloat(_cp.value) || 0) : 0, costeCajaGrande: _cg ? (parseFloat(_cg.value) || 0) : 0, umbralCajaPeq: _uc ? (parseInt(_uc.value, 10) || 5) : 5, edicionLimitada: (document.getElementById('edicion-limitada') || {}).value || '', agotados: [], stock: {}, precios: {}, ofertas: {}, costes: {}, descuentosCategoria: {} };
 
   document.querySelectorAll('.f-desc-cat').forEach(inp => {
     const c = inp.dataset.collection;

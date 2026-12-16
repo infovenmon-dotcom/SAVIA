@@ -10,6 +10,11 @@ window.SAVIA_CONFIG = {
      false = funcionamiento normal. */
   modoVacaciones: false,
 
+  /* EDICIÓN LIMITADA EN PORTADA
+     Handle del producto que sale fijo, en grande, sobre el vídeo de la portada.
+     Se cambia desde el panel; esto es solo el valor por defecto. "" = ninguno. */
+  edicionLimitada: "jabon-mazapan",
+
   /* PASARELA DE PAGO (Stripe)
      Pega aquí la URL de tu función de Stripe (el Cloudflare Worker / función
      serverless que crea el pago). Mira STRIPE_SETUP.md para desplegarla.

@@ -194,6 +194,10 @@ const tipo=p=>p.col==='champus'?'Champú':p.col==='jabones'?'Jabón':p.col==='ac
 $('#heroTop').innerHTML=`<a class="hrot" href="#"><span class="hrot-img">${HT.map(p=>`<img src="${p.img[0]}" alt="${esc(p.t)}">`).join('')}</span><span class="hrot-txt"><small>Los más vendidos</small><b id="hrotN"></b><em>Ver producto →</em></span></a>`;
 {let hi=-1;const hs=()=>{hi=(hi+1)%HT.length;$$('#heroTop .hrot-img img').forEach((im,q)=>im.classList.toggle('on',q===hi));$('#hrotN').textContent=corto(HT[hi].t)};hs();setInterval(()=>{if(!document.hidden)hs()},2800);
 $('#heroTop .hrot').addEventListener('click',e=>{e.preventDefault();openP(HT[hi].h)})}
+/* Edición limitada: producto fijo que se elige en el panel (config.edicionLimitada). */
+{const elH=(window.SAVIA_CONFIG||{}).edicionLimitada,EL=elH&&BY[elH];
+ if(EL){$('#heroTop').insertAdjacentHTML('beforeend',`<a class="hlim" href="#"><span class="hlim-img"><img src="${EL.img[0]}" alt="${esc(EL.t)}"><i>Edición limitada</i></span><span class="hrot-txt"><small>Edición limitada</small><b>${esc(corto(EL.t))}</b><em>${EL.ok?'Ver producto →':'Próximamente · Avísame →'}</em></span></a>`);
+ $('#heroTop .hlim').addEventListener('click',e=>{e.preventDefault();openP(EL.h)});$('#heroTop').classList.add('con-lim')}}
 const CATS=[['jabones','Jabones'],['acondicionadores','Acondicionadores'],['faciales','Limpiador facial'],['exfoliantes','Exfoliantes'],['ceras','Cera de peinado'],['desodorantes','Desodorantes']].map(([c,n])=>[n,P.filter(p=>p.col===c)]).filter(c=>c[1].length);
 const sec=$('#coleccion');let cat=0,k=0,timer=null;const colorDe={};
 const tono=(p,cb)=>{if(colorDe[p.h])return cb(colorDe[p.h]);const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d');x.drawImage(im,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){const s=d[i]+d[i+1]+d[i+2];if(s>690||s<60)continue;r+=d[i];g+=d[i+1];b+=d[i+2];n++}if(!n)return;const h='#'+[r,g,b].map(v=>Math.round(v/n).toString(16).padStart(2,'0')).join('');colorDe[p.h]=h;cb(h)}catch(e){}};im.src=p.img[0]};

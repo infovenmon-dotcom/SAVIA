@@ -382,7 +382,7 @@ html.intro-lock,html.intro-lock body{overflow:hidden;touch-action:none;height:10
 .hrot-img{position:relative;width:68px;height:68px;border-radius:50%;overflow:hidden;background:#fff;flex:0 0 auto}
 .hrot-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.15) rotate(-8deg);transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .hrot-img img:not(.on){transition:opacity .5s .7s,transform .9s}
-.hrot-img img.on{opacity:1;transform:none;z-index:2}
+.hrot-img img.on{opacity:1;transform:scale(1.16);z-index:2}
 .hrot-txt{display:flex;flex-direction:column}.hrot-txt small{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
 .hrot-txt b{font-size:1rem;font-weight:700;min-width:13ch}.hrot-txt em{font-style:normal;font-size:.82rem;opacity:.8}
 .nat .proof{margin-top:1.2rem}
@@ -391,6 +391,24 @@ html.intro-lock,html.intro-lock body{overflow:hidden;touch-action:none;height:10
  .hrot{flex-direction:column;gap:1rem;padding:0;background:none;border:0;backdrop-filter:none;text-align:center}
  .hrot-img{width:clamp(260px,26vw,400px);height:clamp(260px,26vw,400px);box-shadow:0 40px 80px -30px rgba(0,0,0,.6);border:6px solid rgba(255,255,255,.85)}
  .hrot-txt{align-items:center}.hrot-txt b{font-family:var(--serif);font-size:1.6rem}
+}
+/* Edición limitada (fija, se elige en el panel) */
+.htop.con-lim{display:flex;flex-direction:column;align-items:flex-start;gap:.7rem}
+.hlim{display:inline-flex;align-items:center;gap:.9rem;padding:.45rem 1.3rem .45rem .45rem;border-radius:999px;background:rgba(122,31,31,.55);border:1px solid rgba(201,162,77,.8);backdrop-filter:blur(8px);color:#fff;text-decoration:none;line-height:1.2;order:-1}
+.hlim-img{position:relative;width:84px;height:84px;border-radius:50%;overflow:hidden;background:#fff;flex:0 0 auto}
+.hlim-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.16)}
+.hlim-img i{display:none}
+.hlim .hrot-txt b{min-width:0}
+@media (min-width:1000px){
+ .htop.con-lim{flex-direction:row;align-items:flex-end;gap:1.8rem}
+ .htop.con-lim .hrot-img{width:clamp(150px,12vw,190px);height:clamp(150px,12vw,190px)}
+ .htop.con-lim .hrot-txt b{font-size:1.15rem;min-width:0}
+ .hlim{order:0;flex-direction:column;gap:1rem;padding:0;background:none;border:0;backdrop-filter:none;text-align:center}
+ .hlim-img{width:clamp(270px,25vw,380px);height:clamp(270px,25vw,380px);box-shadow:0 40px 80px -30px rgba(0,0,0,.6);border:6px solid #c9a24d;overflow:visible}
+ .hlim-img img{transform:scale(1.16);clip-path:circle(43.1%)}
+ .hlim .hrot-txt small{display:none}
+ .hlim-img i{display:block;position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);white-space:nowrap;background:#7a1f1f;color:#fff;font-style:normal;font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;padding:.45em 1.1em;border-radius:999px;border:1px solid #c9a24d}
+ .hlim .hrot-txt{align-items:center;margin-top:.6rem}.hlim .hrot-txt b{font-family:var(--serif);font-size:1.6rem}
 }
 /* Sección en círculo: jabones, acondicionadores... */
 .col2{--bg:#efe7df;--fg:#123d2f;background:var(--bg);color:var(--fg);transition:background .8s,color .6s;padding:4.5rem clamp(1.2rem,5vw,5rem)}

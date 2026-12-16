@@ -265,6 +265,8 @@ function sanearConfig(entrada, handlesValidos) {
   out.costeCajaGrande = numNoNeg(entrada.costeCajaGrande) || 0; // caja grande + lazo
   out.umbralCajaPeq = Math.max(1, Math.floor(numNoNeg(entrada.umbralCajaPeq) || 5));
   const valido = (h) => !handlesValidos || handlesValidos.has(h);
+  // Producto en edición limitada que sale fijo en la portada ("" = ninguno).
+  out.edicionLimitada = (typeof entrada.edicionLimitada === 'string' && entrada.edicionLimitada && valido(entrada.edicionLimitada)) ? entrada.edicionLimitada : '';
 
   // Ofertas por categoría (clave = colección, valor = % de 1 a 90).
   const dc = entrada.descuentosCategoria || {};
