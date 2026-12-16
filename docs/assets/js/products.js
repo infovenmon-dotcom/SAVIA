@@ -940,6 +940,64 @@ window.SAVIA_DATA = {
       }
     },
     {
+      "handle": "jabon-mazapan",
+      "title": "Jabón Nochebuena · Almendra dulce y mazapán",
+      "short": "Edición limitada de Navidad · aceite de almendras y aroma a mazapán · 155 g con cordón",
+      "features": [
+        "Edición limitada de Navidad",
+        "Aceite de almendras dulces - nutre y suaviza",
+        "Aroma dulce a mazapán",
+        "Pastilla grande de 155 g con cordón de algodón",
+        "Oliva y coco, hecho a mano en España"
+      ],
+      "tags": [
+        "jabon",
+        "mazapan",
+        "almendra",
+        "navidad",
+        "edicion limitada",
+        "piel seca",
+        "cordon"
+      ],
+      "price": 10.99,
+      "sku": "SDA-JAB-MAZAPAN",
+      "type": "Jabones",
+      "collection": "jabones",
+      "collectionName": "Jabones Artesanales",
+      "gama": "Colección Caprichos",
+      "emoji": "🧼",
+      "image": "assets/img/products/jabones/jabon-mazapan/1-principal.webp",
+      "images": [
+        "assets/img/products/jabones/jabon-mazapan/1-principal.webp",
+        "assets/img/products/jabones/jabon-mazapan/2-beneficios.webp",
+        "assets/img/products/jabones/jabon-mazapan/3-ingredientes.webp",
+        "assets/img/products/jabones/jabon-mazapan/4-como-se-usa.webp",
+        "assets/img/products/jabones/jabon-mazapan/5-peso.webp"
+      ],
+      "bullets": [
+        "EDICIÓN LIMITADA DE NAVIDAD: solo esta temporada.",
+        "ACEITE DE ALMENDRAS DULCES, rico en vitamina E: nutre y deja la piel suave y flexible.",
+        "AROMA A MAZAPÁN, dulce y navideño.",
+        "CORDÓN DE ALGODÓN para colgarlo y que se seque entre usos.",
+        "155 G, hecho a mano en España, sin plástico."
+      ],
+      "exclusiveWeb": true,
+      "bestSeller": false,
+      "proximamente": true,
+      "lanzamiento": true,
+      "precioAntes": 11.99,
+      "descripcion": "Nuestro capricho de Navidad, en edición limitada. Jabón artesano de aceite de oliva y coco con aceite de almendras dulces, rico en ácidos grasos y vitamina E, que nutre la piel y la deja suave y flexible, sin sensación de tirantez. Su aroma a mazapán convierte la ducha en un momento dulce de las fiestas.",
+      "indicado": "Pieles secas o que se notan tirantes. Para el cuerpo, en la ducha diaria. Un regalo perfecto para estas fiestas.",
+      "modoUso": "Moja la pastilla y la piel, haz espuma entre las manos y masajea con suavidad. Aclara con agua templada. Después cuélgala por su cordón para que se seque bien y dure más.",
+      "lema": "Un dulce de Navidad para tu piel.",
+      "specs": {
+        "cpnp": "",
+        "peso": "155 g",
+        "fabricacion": "Jabón artesano saponificado con aceite de oliva y de coco, hecho a mano en España. Con cordón de algodón trenzado para colgar. Sin plástico.",
+        "inci": ""
+      }
+    },
+    {
       "handle": "jabon-cbd",
       "title": "Jabón Artesanal CBD",
       "short": "Calmante, antiinflamatorio, pieles sensibles, premium, vegano",

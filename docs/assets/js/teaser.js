@@ -15,7 +15,7 @@
 
   var INFO = {
     'Colección Raíces': { slug: 'raices', lema: 'Tres jabones que nacen de la tierra', fondo: '#1f2e1a' },
-    'Colección Caprichos': { slug: 'caprichos', lema: 'Tres caprichos para los sentidos', fondo: '#3a1220' }
+    'Colección Caprichos': { slug: 'caprichos', lema: 'Caprichos para los sentidos', fondo: '#3a1220' }
   };
   function gamasTapadas() {
     var ps = (window.SAVIA_DATA && SAVIA_DATA.products) || [];

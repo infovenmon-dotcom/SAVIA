@@ -356,7 +356,7 @@ const ORLA = '<svg class="gama-orla" viewBox="0 0 240 24" aria-hidden="true"><pa
    nombres ni fotos nitidas de los jabones, con pistas y el "Avisame". */
 const TEASER = {
   'Colección Raíces': { lema: 'Tres jabones que nacen de la tierra.', pistas: [['🌾', 'Calma'], ['🌺', 'Luz'], ['🌿', 'Frescura']] },
-  'Colección Caprichos': { lema: 'Tres caprichos para los sentidos.', pistas: [['🍂', 'Otoño'], ['🍷', 'Brindis'], ['💜', 'Dulzura']] },
+  'Colección Caprichos': { lema: 'Caprichos para los sentidos.', pistas: [['🍂', 'Otoño'], ['🍷', 'Brindis'], ['💜', 'Dulzura'], ['🎄', 'Navidad']] },
 };
 const DESTAPE = 'Se desvela el lunes 7 de diciembre';
 const FECHA_DESTAPE = '2026-12-07T00:00:00+01:00';
@@ -382,7 +382,7 @@ const teaserGama = (g, ps) => {
 };
 const GAMAS = {
   'Colección Raíces': 'Ingredientes de la tierra para el cuidado de cada día: avena, flor de hibisco y planta de tomate. Pastillas grandes de 155 g con cordón de algodón para colgar.',
-  'Colección Caprichos': 'Aromas golosos para darte un capricho en la ducha: calabaza y especias, melocotón y vino, caramelo de violeta. 155 g, con cordón de algodón.',
+  'Colección Caprichos': 'Aromas golosos para darte un capricho en la ducha: calabaza y especias, melocotón y vino, caramelo de violeta y, solo esta Navidad, mazapán. 155 g, con cordón de algodón.',
 };
 function paginaFamilia(f) {
   const url = `${SITIO}/${f.ruta}/`;
