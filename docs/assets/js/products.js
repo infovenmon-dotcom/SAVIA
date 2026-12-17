@@ -65,7 +65,7 @@ window.SAVIA_DATA = {
     {
       "slug": "sales-epsom",
       "name": "Sales de Epsom",
-      "count": 1
+      "count": 2
     }
   ],
   "products": [
@@ -3075,6 +3075,72 @@ window.SAVIA_DATA = {
         "BOLSA KRAFT CON ZIP: se cierra para conservarlas secas.",
         "BAÑO O PIES: para la bañera o para un barreño.",
         "GUÍA DE REGALO: el QR de la etiqueta lleva a tres rituales de baño, gratis."
+      ]
+    },
+    {
+      "emoji": "🛁",
+      "exclusiveWeb": false,
+      "bestSeller": false,
+      "tags": [
+        "set",
+        "regalo",
+        "navidad",
+        "ritual",
+        "bano",
+        "relax",
+        "sales",
+        "epsom",
+        "jabon",
+        "lavanda",
+        "karite",
+        "vegano"
+      ],
+      "images": [
+        "assets/img/products/set-ritual-calma/1-principal.webp",
+        "assets/img/products/set-ritual-calma/2-que-incluye.webp",
+        "assets/img/products/set-ritual-calma/3-jabones.webp",
+        "assets/img/products/set-ritual-calma/4-sales-epsom.webp",
+        "assets/img/products/set-ritual-calma/5-ritual.webp",
+        "assets/img/products/set-ritual-calma/6-regalo.webp",
+        "assets/img/products/set-ritual-calma/7-natural.webp"
+      ],
+      "specs": {
+        "peso": "Caja kraft de 33 × 22 × 5 cm",
+        "natural": "Jabones artesanos elaborados en frío y sales de Epsom 100 % puras",
+        "fabricacion": "Sales de Epsom 400 g (INCI: Magnesium Sulfate) · Jabón de Karité 100 g · Jabón de Leche de Burra y Aloe 100 g · Jabón de Lavanda 100 g · Jabonera de bambú · Bolsita de sisal · Caja de regalo kraft · Guía digital de rituales de baño (QR en la etiqueta de las sales)"
+      },
+      "handle": "set-ritual-calma",
+      "title": "Set Ritual de Calma · Sales de Epsom y 3 jabones artesanos",
+      "price": 29.95,
+      "sku": "SDA-SET-CALMA",
+      "type": "Set de regalo",
+      "collection": "sales-epsom",
+      "collectionName": "Sales de Epsom",
+      "image": "assets/img/products/set-ritual-calma/1-principal.webp",
+      "lema": "El regalo que siempre acierta.",
+      "short": "Sales de Epsom 400 g, 3 jabones artesanos, jabonera de bambú y bolsita de sisal en caja de regalo kraft.",
+      "descripcion": "Todo lo que hace falta para un baño de calma, listo para regalar. Sales de Epsom 100 % puras para el agua caliente, tres jabones artesanos elaborados en frío (karité, leche de burra y aloe, y lavanda), una jabonera de bambú para que duren más y una bolsita de sisal que hace espuma y exfolia con suavidad. Llega en su caja de regalo kraft, sin plástico, y la etiqueta de las sales lleva a nuestra guía digital con rituales de baño paso a paso.",
+      "indicado": "Para regalar en Navidad, en un cumpleaños o sin motivo, y para quien se merece un rato solo para sí.",
+      "modoUso": "Llena la bañera con agua caliente (37-39 °C) y disuelve unos 215 g de sales bajo el chorro. Lava la piel con el jabón y la bolsita de sisal, sumérgete unos 20 minutos y relájate. Después, deja los jabones sobre la jabonera de bambú para que se sequen y duren más. Las sales también sirven para baños de pies: 2-3 cucharadas en un barreño con agua caliente.",
+      "destacado": "🎁 Llega en caja de regalo kraft · 💌 Tarjeta con tu mensaje gratis al pagar · 🚚 Envío gratis",
+      "precauciones": "Sales: uso tópico, no ingerir. Evita el contacto con los ojos; si ocurre, aclara con abundante agua. No usar sobre heridas o piel irritada. Mantener fuera del alcance de los niños.",
+      "guia": {
+        "url": "/ritual-de-calma",
+        "texto": "Mira por dentro la guía de rituales que viene con el set"
+      },
+      "features": [
+        "Sales de Epsom 400 g, 100 % puras",
+        "3 jabones artesanos de 100 g: karité, leche de burra y aloe, lavanda",
+        "Jabonera de bambú y bolsita de sisal",
+        "Caja de regalo kraft, sin plástico",
+        "Guía digital de rituales de baño"
+      ],
+      "bullets": [
+        "TODO EN UNA CAJA: sales de Epsom 400 g, tres jabones artesanos, jabonera de bambú y bolsita de sisal.",
+        "TRES JABONES, TRES FORMAS DE CUIDARTE: karité para la piel seca, leche de burra y aloe para pieles delicadas y lavanda con su aroma floral.",
+        "SALES 100 % PURAS: un solo ingrediente, sulfato de magnesio, sin perfume ni aditivos.",
+        "LISTO PARA REGALAR: caja kraft y, si quieres, una tarjeta con tu mensaje, gratis.",
+        "SIN PLÁSTICO: jabones sólidos, jabonera de bambú y caja de cartón."
       ]
     },
     {

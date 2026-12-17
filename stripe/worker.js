@@ -976,7 +976,8 @@ async function manejarWebhook(request, env) {
           primerPedido = !(parseInt(prev || '0', 10) > 0);
           await env.SAVIA_KV.put('cliente:' + emailCli, String((parseInt(prev || '0', 10) || 0) + 1));
           const enCampana = !!(sesion.metadata && sesion.metadata.campana);
-          if (cfgR.regaloBienvenida !== false && !enCampana) {
+          const llevaSet = Object.keys(cart).some(h => /^set-/.test(h)); // los sets ya traen jabonera y sisal
+          if (cfgR.regaloBienvenida !== false && !enCampana && !llevaSet) {
             const esSub = await env.SAVIA_KV.get('sub:' + emailCli);
             const yaRegalo = await env.SAVIA_KV.get('regalo:' + emailCli);
             if (esSub && !yaRegalo) {

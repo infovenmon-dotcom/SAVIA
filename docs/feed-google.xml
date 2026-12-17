@@ -899,6 +899,27 @@
       <g:shipping><g:country>ES</g:country><g:service>Estándar península</g:service><g:price>3.95 EUR</g:price></g:shipping>
     </item>
     <item>
+      <g:id>SDA-SET-CALMA</g:id>
+      <g:title>Set Ritual de Calma · Sales de Epsom y 3 jabones artesanos</g:title>
+      <g:description>Todo lo que hace falta para un baño de calma, listo para regalar. Sales de Epsom 100 % puras para el agua caliente, tres jabones artesanos elaborados en frío (karité, leche de burra y aloe, y lavanda), una jabonera de bambú para que duren más y una bolsita de sisal que hace espuma y exfolia con suavidad. Llega en su caja de regalo kraft, sin plástico, y la etiqueta de las sales lleva a nuestra guía digital con rituales de baño paso a paso.</g:description>
+      <g:link>https://saviadealma.com/producto/set-ritual-calma/</g:link>
+      <g:image_link>https://saviadealma.com/assets/img/products/set-ritual-calma/1-principal.webp</g:image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/set-ritual-calma/2-que-incluye.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/set-ritual-calma/3-jabones.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/set-ritual-calma/4-sales-epsom.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/set-ritual-calma/5-ritual.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/set-ritual-calma/6-regalo.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/set-ritual-calma/7-natural.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>29.95 EUR</g:price>
+      <g:brand>Savia de Alma</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>SDA-SET-CALMA</g:mpn>
+      <g:product_type>Sales de Epsom</g:product_type>
+      <g:shipping><g:country>ES</g:country><g:service>Estándar península</g:service><g:price>0.00 EUR</g:price></g:shipping>
+    </item>
+    <item>
       <g:id>SDA-AC-NECESER-BLA</g:id>
       <g:title>Neceser Savia de Alma · Crema</g:title>
       <g:description>Con los cosméticos sólidos no necesitas botes de plástico ni miniaturas de viaje: jabón, champú y cepillo caben aquí, sin riesgo de derrames. Este neceser con asa y cremallera está pensado para durar. Su exterior se limpia con un paño húmedo, así que lo usarás viaje tras viaje.</g:description>
