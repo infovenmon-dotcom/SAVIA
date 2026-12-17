@@ -824,7 +824,7 @@ window.SAVIA_DATA = {
         "cpnp": "",
         "peso": "155 g",
         "fabricacion": "Jabón artesano saponificado con aceite de oliva y de coco, hecho a mano en España. Con cordón de algodón trenzado para colgar. Sin plástico.",
-        "inci": ""
+        "inci": "Sodium Olivate, Sodium Cocoate, Aqua, Glycerin, Parfum, Cinnamomum Zeylanicum Bark Powder, Macadamia Integrifolia Seed Oil, Cucurbita Pepo Seed Oil, Coumarin*, CI 77891, Cinnamal*, Linalool*, Eugenol*, Dimethyl Phenethyl Acetate*, Geraniol*, CI 15985"
       }
     },
     {
@@ -880,7 +880,7 @@ window.SAVIA_DATA = {
         "cpnp": "",
         "peso": "155 g",
         "fabricacion": "Jabón artesano saponificado con aceite de oliva y de coco, hecho a mano en España. Con cordón de algodón trenzado para colgar. Sin plástico.",
-        "inci": ""
+        "inci": "Sodium Olivate, Sodium Cocoate, Aqua, Glycerin, Parfum, Vitis Vinifera Vine Extract (Red Wine), Limonene*, CI 77891, Citrus Aurantium Peel Oil*, Geraniol*, CI 14720, Linalool*, Terpineol*, Prunus Persica Fruit Extract, CI 15985, CI 17200, CI 50420, Sodium Benzoate, Potassium Sorbate"
       }
     },
     {
@@ -936,7 +936,7 @@ window.SAVIA_DATA = {
         "cpnp": "",
         "peso": "155 g",
         "fabricacion": "Jabón artesano saponificado con aceite de oliva y de coco, hecho a mano en España. Con cordón de algodón trenzado para colgar. Sin plástico.",
-        "inci": ""
+        "inci": "Sodium Olivate, Sodium Cocoate, Aqua, Glycerin, Parfum, Benzyl Benzoate*, Butyrospermum Parkii Butter, Alpha-Isomethyl Ionone*, CI 77891, Limonene*, Citronellol*, Hexamethylindanopyran*, Amyl Cinnamal*, Malva Sylvestris Flower Extract, CI 17200, CI 42045"
       }
     },
     {
@@ -994,7 +994,7 @@ window.SAVIA_DATA = {
         "cpnp": "",
         "peso": "155 g",
         "fabricacion": "Jabón artesano saponificado con aceite de oliva y de coco, hecho a mano en España. Con cordón de algodón trenzado para colgar. Sin plástico.",
-        "inci": ""
+        "inci": "Sodium Olivate, Sodium Cocoate, Aqua, Glycerin, Parfum, Benzyl Alcohol*, Amyl Cinnamal* , Benzyl Salicylate*, Prunus Amygdalus Dulcis Oil, Benzaldehyde*, CI 77891, Citrus Aurantium Peel Oil*, Limonene*, Hexamethylindanopyran*, CI 19140, CI 14720, CI 42045"
       }
     },
     {
