@@ -85,9 +85,9 @@ $('#quiz').addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)r
 quiz();
 
 /* ---------- kits ---------- */
-const KITS=[['Kit de inicio cabello','Todo para pasarte al champú sólido.',['champu-cafeina-canela','acondicionador-coco','jabonera-bambu','esponja-exfoliante']],
- ['Ducha sin plástico','Pelo, cuerpo y axilas sin un solo bote.',['champu-te-matcha','jabon-rosa-mosqueta','desodorante-algodon','exfoliante-cafe-coco']],
- ['Ritual de Calma','La caja de regalo lista para un baño de desconexión.',['set-ritual-calma'],['Sales de Epsom 400 g','Jabón de Karité 100 g','Jabón de Leche de Burra y Aloe 100 g','Jabón de Lavanda 100 g','Jabonera de bambú y bolsita de sisal','Caja de regalo kraft y guía digital']]];
+const KITS=[['Ritual de Calma','La caja de regalo lista para un baño de desconexión.',['set-ritual-calma'],['Sales de Epsom 400 g','Jabón de Karité 100 g','Jabón de Leche de Burra y Aloe 100 g','Jabón de Lavanda 100 g','Jabonera de bambú y bolsita de sisal','Caja de regalo kraft y guía digital']],
+ ['Kit de inicio cabello','Todo para pasarte al champú sólido.',['champu-cafeina-canela','acondicionador-coco','jabonera-bambu','esponja-exfoliante']],
+ ['Ducha sin plástico','Pelo, cuerpo y axilas sin un solo bote.',['champu-te-matcha','jabon-rosa-mosqueta','desodorante-algodon','exfoliante-cafe-coco']]];
 const KV=KITS.filter(k=>k[2].every(h=>BY[h]));
 $('#kitsGrid').innerHTML=KV.map((k,i)=>{const L=k[2].map(h=>BY[h]),s=L.reduce((a,p)=>a+p.pr,0),m=Math.min(...L.map(p=>p.pr));
  if(k[3]){const P=L[0];return `<div class="kit reveal"><div class="imgs">${P.img.slice(0,4).map(u=>`<img src="${u}" alt="${esc(P.t)}" loading="lazy">`).join('')}</div><h3>${k[0]}</h3><p>${k[1]}</p><ul>${k[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
