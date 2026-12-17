@@ -86,12 +86,14 @@ quiz();
 
 /* ---------- kits ---------- */
 const KITS=[['Ritual de Calma','La caja de regalo lista para un baño de desconexión.',['set-ritual-calma'],['Sales de Epsom 400 g','Jabón de Karité 100 g','Jabón de Leche de Burra y Aloe 100 g','Jabón de Lavanda 100 g','Jabonera de bambú y bolsita de sisal','Caja de regalo kraft y guía digital']],
+ ['Kit Raíces','Los tres jabones grandes de la Colección Raíces, listos para regalar.',['set-raices'],['Jabón de avena, karité y canela 155 g','Jabón de hibisco, amapola y limón 155 g','Jabón de tomate, matcha y arcilla verde 155 g','Sales de Epsom 400 g','Jabonera de bambú y bolsita de sisal','Caja de regalo kraft']],
+ ['Kit Caprichos','Los tres jabones grandes de la Colección Caprichos, listos para regalar.',['set-caprichos'],['Jabón de calabaza y especias 155 g','Jabón de melocotón y vino tinto 155 g','Jabón de violetas 155 g','Sales de Epsom 400 g','Jabonera de bambú y bolsita de sisal','Caja de regalo kraft']],
  ['Kit de inicio','Champú, acondicionador y dos jabones: uno de calma y otro de energía, porque no todos los días necesitas lo mismo.',['champu-cafeina-canela','acondicionador-coco','jabon-lavanda','jabon-naranja-canela']],
  ['Ducha sin plástico','Pelo, cuerpo y axilas sin un solo bote.',['champu-te-matcha','jabon-rosa-mosqueta','desodorante-algodon','exfoliante-cafe-coco']]];
 const KV=KITS.filter(k=>k[2].every(h=>BY[h]));
 $('#kitsGrid').innerHTML=KV.map((k,i)=>{const L=k[2].map(h=>BY[h]),s=L.reduce((a,p)=>a+p.pr,0),m=Math.min(...L.map(p=>p.pr));
  if(k[3]){const P=L[0];return `<div class="kit reveal"><div class="imgs">${P.img.slice(0,4).map(u=>`<img src="${u}" alt="${esc(P.t)}" loading="lazy">`).join('')}</div><h3>${k[0]}</h3><p>${k[1]}</p><ul>${k[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
- <div class="pp"><b>${eur(P.pr)}</b><span class="save">Envío gratis · incluye tu mensaje</span></div><button class="btn" data-kit="${i}">Añadir el set</button> <a class="qback" href="/producto/${P.h}/" data-open="${P.h}">Ver el set</a></div>`}
+ <div class="pp"><b>${eur(P.pr)}</b><span class="save">Envío gratis · incluye tu mensaje</span></div>${P.ok?`<button class="btn" data-kit="${i}">Añadir el set</button>`:`<a class="btn btn-o" href="/producto/${P.h}/#avisar" data-open="${P.h}">${P.prox?'Próximamente · Avísame':'Agotado · Avísame'}</a>`} <a class="qback" href="/producto/${P.h}/" data-open="${P.h}">Ver el set</a></div>`}
  return `<div class="kit reveal"><div class="imgs">${L.map(p=>`<img src="${p.img[0]}" alt="${esc(p.t)}" loading="lazy">`).join('')}</div><h3>${k[0]}</h3><p>${k[1]}</p><ul>${L.map(p=>`<li>${esc(p.t)}</li>`).join('')}</ul>
  <div class="pp"><s>${eur(s)}</s><b>${eur(s-m)}</b><span class="save">4×3: ahorras ${eur(m)}</span></div><button class="btn" data-kit="${i}">Añadir el kit</button></div>`}).join('');
 $('#kitsGrid').addEventListener('click',e=>{const b=e.target.closest('[data-kit]');if(!b)return;KV[+b.dataset.kit][2].forEach(h=>addCart(h,1,true));openCart()});

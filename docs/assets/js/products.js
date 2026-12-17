@@ -65,7 +65,7 @@ window.SAVIA_DATA = {
     {
       "slug": "sales-epsom",
       "name": "Sales de Epsom",
-      "count": 2
+      "count": 4
     }
   ],
   "products": [
@@ -3158,6 +3158,152 @@ window.SAVIA_DATA = {
           "acondicionador-coco"
         ]
       }
+    },
+    {
+      "emoji": "🎁",
+      "exclusiveWeb": true,
+      "bestSeller": false,
+      "tags": [
+        "set",
+        "regalo",
+        "navidad",
+        "jabon",
+        "sales",
+        "epsom",
+        "raices",
+        "avena",
+        "hibisco",
+        "tomate"
+      ],
+      "images": [
+        "assets/img/products/set-raices/1-principal.webp",
+        "assets/img/products/jabones/jabon-avena-karite/1-principal.webp",
+        "assets/img/products/jabones/jabon-hibisco-amapola/1-principal.webp",
+        "assets/img/products/jabones/jabon-tomate-matcha/1-principal.webp"
+      ],
+      "image": "assets/img/products/set-raices/1-principal.webp",
+      "handle": "set-raices",
+      "title": "Set Colección Raíces · 3 jabones de 155 g y sales de Epsom",
+      "price": 35.99,
+      "sku": "SDA-SET-RAICES",
+      "type": "Set de regalo",
+      "collection": "sales-epsom",
+      "collectionName": "Sales de Epsom",
+      "gama": "Colección Raíces",
+      "proximamente": true,
+      "specs": {
+        "peso": "Caja kraft de regalo",
+        "natural": "Jabones artesanos elaborados en frío y sales de Epsom 100 % puras",
+        "fabricacion": "3 jabones de 155 g con cordón (avena, karité y canela; hibisco, amapola y limón; y planta de tomate, matcha y arcilla verde) · Sales de Epsom 400 g (INCI: Magnesium Sulfate) · Jabonera de bambú · Bolsita de sisal · Caja de regalo kraft"
+      },
+      "lema": "Lo esencial, hecho con calma.",
+      "short": "Los 3 jabones de la Colección Raíces (155 g con cordón), sales de Epsom 400 g, jabonera de bambú y bolsita de sisal en caja de regalo.",
+      "descripcion": "Un regalo completo para la ducha y el baño. Los tres jabones de la Colección Raíces, grandes, de 155 g y con cordón para colgarlos: avena, karité y canela; hibisco, amapola y limón; y planta de tomate, matcha y arcilla verde. Con ellos, sales de Epsom 100 % puras para un baño caliente, una jabonera de bambú para que los jabones duren más y una bolsita de sisal que hace espuma y exfolia con suavidad. Todo llega en caja de regalo kraft, sin plástico.",
+      "indicado": "Para regalar en Navidad, en Reyes o en un cumpleaños, y para quien quiere probar los jabones de la colección.",
+      "modoUso": "Llena la bañera con agua caliente (37-39 °C) y disuelve unos 215 g de sales bajo el chorro. Lava la piel con el jabón y la bolsita de sisal, sumérgete unos 20 minutos y relájate. Después, deja los jabones sobre la jabonera de bambú para que se sequen y duren más. Las sales también sirven para baños de pies: 2-3 cucharadas en un barreño con agua caliente.",
+      "precauciones": "Sales: uso tópico, no ingerir. Evita el contacto con los ojos; si ocurre, aclara con abundante agua. No usar sobre heridas o piel irritada. Mantener fuera del alcance de los niños.",
+      "destacado": "🎁 Llega en caja de regalo kraft · 💌 Tarjeta con tu mensaje gratis al pagar · 🚚 Envío gratis",
+      "mensajeRegalo": "¿Es para regalar? Al pagar, escribe unas palabras para quien lo recibe y las incluimos en una tarjeta dentro de la caja. Es gratis.",
+      "montaTuyo": {
+        "titulo": "¿Prefieres montar el tuyo?",
+        "texto": "Elige 4 productos de toda la gama y paga solo 3: el de menor precio te sale gratis. También llega en caja de regalo y con tu mensaje.",
+        "boton": "Montar mi ritual de 4 →",
+        "url": "/regalo-4x3/",
+        "productos": [
+          "champu-cafeina-canela",
+          "jabon-rosa-mosqueta",
+          "desodorante-algodon",
+          "limpiador-facial-aloe-pepino",
+          "exfoliante-cafe-coco",
+          "acondicionador-coco"
+        ]
+      },
+      "features": [
+        "3 jabones de 155 g con cordón: avena, karité y canela; hibisco, amapola y limón; y planta de tomate, matcha y arcilla verde",
+        "Sales de Epsom 400 g, 100 % puras",
+        "Jabonera de bambú y bolsita de sisal",
+        "Caja de regalo kraft, sin plástico"
+      ],
+      "bullets": [
+        "LA COLECCIÓN RAÍCES COMPLETA: avena, karité y canela; hibisco, amapola y limón; y planta de tomate, matcha y arcilla verde, en pastillas grandes de 155 g con cordón.",
+        "SALES 100 % PURAS: un solo ingrediente, sulfato de magnesio, sin perfume ni aditivos.",
+        "PARA QUE DUREN MÁS: jabonera de bambú y bolsita de sisal incluidas.",
+        "LISTO PARA REGALAR: caja kraft y, si quieres, una tarjeta con tu mensaje, gratis.",
+        "SIN PLÁSTICO: jabones sólidos, jabonera de bambú y caja de cartón."
+      ]
+    },
+    {
+      "emoji": "🎁",
+      "exclusiveWeb": true,
+      "bestSeller": false,
+      "tags": [
+        "set",
+        "regalo",
+        "navidad",
+        "jabon",
+        "sales",
+        "epsom",
+        "caprichos",
+        "calabaza",
+        "melocoton",
+        "violeta"
+      ],
+      "images": [
+        "assets/img/products/set-caprichos/1-principal.webp",
+        "assets/img/products/jabones/jabon-calabaza-especias/1-principal.webp",
+        "assets/img/products/jabones/jabon-melocoton-vino/1-principal.webp",
+        "assets/img/products/jabones/jabon-caramelo-violeta/1-principal.webp"
+      ],
+      "image": "assets/img/products/set-caprichos/1-principal.webp",
+      "handle": "set-caprichos",
+      "title": "Set Colección Caprichos · 3 jabones de 155 g y sales de Epsom",
+      "price": 35.99,
+      "sku": "SDA-SET-CAPRICHOS",
+      "type": "Set de regalo",
+      "collection": "sales-epsom",
+      "collectionName": "Sales de Epsom",
+      "gama": "Colección Caprichos",
+      "proximamente": true,
+      "specs": {
+        "peso": "Caja kraft de regalo",
+        "natural": "Jabones artesanos elaborados en frío y sales de Epsom 100 % puras",
+        "fabricacion": "3 jabones de 155 g con cordón (calabaza, macadamia y especias; melocotón y vino tinto; y malva azul con caramelo de violeta) · Sales de Epsom 400 g (INCI: Magnesium Sulfate) · Jabonera de bambú · Bolsita de sisal · Caja de regalo kraft"
+      },
+      "lema": "Un capricho para los sentidos.",
+      "short": "Los 3 jabones de la Colección Caprichos (155 g con cordón), sales de Epsom 400 g, jabonera de bambú y bolsita de sisal en caja de regalo.",
+      "descripcion": "Un regalo completo para la ducha y el baño. Los tres jabones de la Colección Caprichos, grandes, de 155 g y con cordón para colgarlos: calabaza, macadamia y especias; melocotón y vino tinto; y malva azul con caramelo de violeta. Con ellos, sales de Epsom 100 % puras para un baño caliente, una jabonera de bambú para que los jabones duren más y una bolsita de sisal que hace espuma y exfolia con suavidad. Todo llega en caja de regalo kraft, sin plástico.",
+      "indicado": "Para regalar en Navidad, en Reyes o en un cumpleaños, y para quien quiere probar los jabones de la colección.",
+      "modoUso": "Llena la bañera con agua caliente (37-39 °C) y disuelve unos 215 g de sales bajo el chorro. Lava la piel con el jabón y la bolsita de sisal, sumérgete unos 20 minutos y relájate. Después, deja los jabones sobre la jabonera de bambú para que se sequen y duren más. Las sales también sirven para baños de pies: 2-3 cucharadas en un barreño con agua caliente.",
+      "precauciones": "Sales: uso tópico, no ingerir. Evita el contacto con los ojos; si ocurre, aclara con abundante agua. No usar sobre heridas o piel irritada. Mantener fuera del alcance de los niños.",
+      "destacado": "🎁 Llega en caja de regalo kraft · 💌 Tarjeta con tu mensaje gratis al pagar · 🚚 Envío gratis",
+      "mensajeRegalo": "¿Es para regalar? Al pagar, escribe unas palabras para quien lo recibe y las incluimos en una tarjeta dentro de la caja. Es gratis.",
+      "montaTuyo": {
+        "titulo": "¿Prefieres montar el tuyo?",
+        "texto": "Elige 4 productos de toda la gama y paga solo 3: el de menor precio te sale gratis. También llega en caja de regalo y con tu mensaje.",
+        "boton": "Montar mi ritual de 4 →",
+        "url": "/regalo-4x3/",
+        "productos": [
+          "champu-cafeina-canela",
+          "jabon-rosa-mosqueta",
+          "desodorante-algodon",
+          "limpiador-facial-aloe-pepino",
+          "exfoliante-cafe-coco",
+          "acondicionador-coco"
+        ]
+      },
+      "features": [
+        "3 jabones de 155 g con cordón: calabaza, macadamia y especias; melocotón y vino tinto; y malva azul con caramelo de violeta",
+        "Sales de Epsom 400 g, 100 % puras",
+        "Jabonera de bambú y bolsita de sisal",
+        "Caja de regalo kraft, sin plástico"
+      ],
+      "bullets": [
+        "LA COLECCIÓN CAPRICHOS COMPLETA: calabaza, macadamia y especias; melocotón y vino tinto; y malva azul con caramelo de violeta, en pastillas grandes de 155 g con cordón.",
+        "SALES 100 % PURAS: un solo ingrediente, sulfato de magnesio, sin perfume ni aditivos.",
+        "PARA QUE DUREN MÁS: jabonera de bambú y bolsita de sisal incluidas.",
+        "LISTO PARA REGALAR: caja kraft y, si quieres, una tarjeta con tu mensaje, gratis.",
+        "SIN PLÁSTICO: jabones sólidos, jabonera de bambú y caja de cartón."
+      ]
     },
     {
       "emoji": "👜",
