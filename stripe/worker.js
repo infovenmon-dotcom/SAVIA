@@ -2671,6 +2671,8 @@ const ENVIOS_PROGRAMADOS = [
   { id: 'nav-duo-1', cuando: '2026-12-15T10:00:00+01:00' },
   { id: 'nav-duo-2', cuando: '2026-12-17T10:00:00+01:00' },
   { id: 'nav-duo-3', cuando: '2026-12-20T10:00:00+01:00', hasta: '2026-12-21T18:00:00+01:00' },
+  // Lanzamiento del jabón de mazapán (edición limitada). Viernes 18 por la mañana.
+  { id: 'nav-mazapan', cuando: '2026-12-18T10:00:00+01:00', hasta: '2026-12-19T10:00:00+01:00' },
 ];
 
 /* ---------- Sorteo Black Friday ----------
@@ -2863,7 +2865,7 @@ async function procesarCola(env, desdeCron = false) {
     try { ctxBF = { prods: await cargarCatalogoCompleto(env.PRODUCTS_URL), cfg: await getConfig(env) }; } catch (e) { console.error('ctx bf-domingo', e); }
   }
   let ctxNav = null;
-  if (String(job.tpl).startsWith('nav-duo')) ctxNav = { prods: await cargarCatalogoCompleto(env.PRODUCTS_URL) };
+  if (String(job.tpl).startsWith('nav-duo') || job.tpl === 'nav-mazapan') ctxNav ={ prods: await cargarCatalogoCompleto(env.PRODUCTS_URL) };
   let n = 0;
   /* Campañas con prisa (loteCron): desde el temporizador se mandan tandas más
      grandes para que salgan todos en ~1 h. Desde las visitas, siempre la normal. */
@@ -3283,7 +3285,54 @@ function _navProducto(p, props, rol, utm) {
     `</div></div>`;
 }
 
+/* Lanzamiento del jabón de mazapán: edición limitada de Navidad. */
+function construirCorreoMazapan(unsub, ctx) {
+  const utm = 'utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=navidad-mazapan';
+  const prods = (ctx && ctx.prods) || [];
+  const p = prods.find(x => x.handle === 'jabon-mazapan') || { handle: 'jabon-mazapan', title: 'Jabón Nochebuena · Almendra dulce y mazapán', price: 10.99, precioAntes: 11.99 };
+  const precio = Number(p.price || 10.99), antes = Number(p.precioAntes || 11.99);
+  const ficha = `${NL_SITE}/producto/jabon-mazapan/?${utm}&amp;utm_content=ficha`;
+  const caja = `${NL_SITE}/?${utm}&amp;utm_content=caja#crea-tu-caja`;
+  const lis = [
+    '<strong>Aceite de almendras dulces</strong>, rico en vitamina E: nutre y deja la piel suave y flexible, sin tirantez.',
+    '<strong>Aroma a mazapán</strong>, dulce y navideño: la ducha huele a fiestas.',
+    '<strong>Pastilla grande de 155 g con cordón</strong> de algodón para colgarla y que se seque entre usos.',
+    'Hecho a mano en España, saponificado en frío, sin plástico y vegano.',
+  ].map(x => `<li style="margin:0 0 7px">${x}</li>`).join('');
+  const html =
+    `<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:560px;margin:0 auto;color:#333;line-height:1.6">` +
+    `<div style="text-align:center;padding:18px 0 6px"><img src="${NL_SITE}/assets/img/logo-negro.png" alt="Savia de Alma" width="90" style="width:90px;height:auto"></div>` +
+    `<div style="background:#1f3a2b;color:#fff;text-align:center;padding:16px 16px 14px;border-radius:12px">` +
+    `<div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#E0B83A;font-weight:700">Edición limitada · Solo esta Navidad</div>` +
+    `<div style="font-size:15px;margin-top:6px;font-weight:600">🎄 Pide hasta el <strong>lunes 21</strong> y llega para Navidad</div>` +
+    `<div style="font-size:13px;color:#d9e4d2;margin-top:4px">Caja de regalo · Tarjeta con tu mensaje gratis · 4×3 · Envío gratis desde 20&nbsp;€</div></div>` +
+    `<h1 style="text-align:center;font-family:Georgia,serif;font-weight:400;color:#2f3d22;font-size:27px;line-height:1.25;margin:20px 0 10px">Nochebuena: almendra dulce y mazapán</h1>` +
+    `<p>Este año nos hemos dado un capricho: un jabón que <strong>huele a Navidad de verdad</strong>. Aceite de almendras dulces y aroma a mazapán, en una pastilla grande con cordón para colgarla en la ducha.</p>` +
+    `<p>Es una <strong>edición limitada</strong>: hemos hecho pocas unidades y, cuando se acaben, no volverá hasta el año que viene.</p>` +
+    `<div style="border:1px solid #e7ded2;border-radius:14px;overflow:hidden;margin:6px 0 18px;background:#fff">` +
+    `<a href="${ficha}" style="display:block;text-decoration:none"><img src="${NL_SITE}/assets/img/products/jabon-mazapan.jpg" alt="${_escHtml(p.title)}" width="560" style="width:100%;max-width:560px;height:auto;display:block"></a>` +
+    `<div style="padding:16px 18px 18px">` +
+    `<div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#B07A2E;font-weight:700">Colección Caprichos · Edición limitada</div>` +
+    `<div style="font-family:Georgia,serif;font-size:21px;color:#2f3d22;margin:4px 0 2px">${_escHtml(p.title)}</div>` +
+    `<div style="font-size:15px;margin:2px 0 0"><span style="color:#999;text-decoration:line-through">${nlEur(antes)}</span> <strong style="color:#1D6B50;font-size:18px">${nlEur(precio)}</strong> <span style="font-size:12px;color:#888">· precio de lanzamiento</span></div>` +
+    `<ul style="padding-left:18px;margin:12px 0 0;font-size:14px;line-height:1.5">${lis}</ul>` +
+    `<p style="margin:16px 0 0;text-align:center"><a href="${ficha}" style="display:inline-block;background:#1D6B50;color:#fff;padding:13px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:16px">Quiero el de mazapán</a></p>` +
+    `</div></div>` +
+    `<div style="border:2px solid #E0B83A;background:#fffaf0;border-radius:14px;padding:16px 18px;margin:6px 0 20px;text-align:center">` +
+    `<div style="font-size:12px;letter-spacing:2px;color:#9a7a14;font-weight:800">MÉTELO EN TU CAJA DE REGALO</div>` +
+    `<p style="margin:8px 0 6px">Elige <strong>4 productos</strong> (el mazapán y tres más: jabones, champús, desodorantes…) y <strong>el de menor precio te sale gratis</strong>. Los metemos juntos en una caja de regalo.</p>` +
+    `<p style="margin:10px 0 0"><a href="${caja}" style="color:#1D6B50;font-weight:700;text-decoration:none">Montar mi caja de 4 →</a></p></div>` +
+    `<div style="background:#eef3e6;border-radius:14px;padding:16px 18px;margin:0 0 20px">` +
+    `<div style="font-weight:700;color:#2f3d22;margin-bottom:6px">🎁 Si es para regalar</div>` +
+    `<p style="margin:0 0 6px;font-size:14px">Todos los pedidos van en <strong>caja de regalo</strong>. Al pagar, marca <strong>«¿Es para regalar?»</strong> y escribe tu mensaje: lo ponemos en una tarjeta dentro de la caja. <strong>Gratis.</strong></p>` +
+    `<p style="margin:0;font-size:14px">🚚 Para llegar antes de Navidad, <strong>pide hasta el lunes 21</strong>.</p></div>` +
+    `<p style="color:#1D6B50;font-weight:600;margin-top:24px">Felices fiestas 💚<br>Savia de Alma</p>` +
+    `<hr style="border:none;border-top:1px solid #eee"><p style="color:#aaa;font-size:12px">Recibes este correo porque estás suscrito a la newsletter de Savia de Alma. <a href="${unsub}" style="color:#aaa">Darme de baja</a>.</p></div>`;
+  return { subject: '✨ Edición limitada: jabón de mazapán, solo esta Navidad', html };
+}
+
 function construirCorreoNavidad(tipo, unsub, ctx) {
+  if (tipo === 'nav-mazapan') return construirCorreoMazapan(unsub, ctx);
   const d = NAV_DUOS[tipo] || NAV_DUOS['nav-duo-1'];
   const utm = `utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=navidad-${tipo}`;
   const prods = (ctx && ctx.prods) || [];
@@ -3371,7 +3420,7 @@ async function manejarNewsletter(request, env, cors) {
   }
   if (accion === 'prueba_navidad') {
     const to = body.to || env.ORDER_EMAIL_TO;
-    const tipos = NAV_DUOS[body.tipo] ? [body.tipo] : Object.keys(NAV_DUOS);
+    const tipos = body.tipo === 'nav-mazapan' ? ['nav-mazapan'] : NAV_DUOS[body.tipo] ? [body.tipo] : Object.keys(NAV_DUOS);
     const ctx = { prods: await cargarCatalogoCompleto(env.PRODUCTS_URL) };
     const token = await nlToken(to, env);
     const res = [];
