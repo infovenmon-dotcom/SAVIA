@@ -97,7 +97,7 @@ $('#kitsGrid').innerHTML=KV.map((k,i)=>{const L=k[2].map(h=>BY[h]),s=L.reduce((a
 $('#kitsGrid').addEventListener('click',e=>{const b=e.target.closest('[data-kit]');if(!b)return;KV[+b.dataset.kit][2].forEach(h=>addCart(h,1,true));openCart()});
 
 /* ---------- crea tu caja (17/12) ---------- */
-(()=>{const g=$('#kitsGrid');if(!g)return;const D=document.createElement('div');D.className='kit kit-diy reveal';g.appendChild(D);
+(()=>{const g=$('#kitsGrid');if(!g)return;const D=document.createElement('div');D.className='kit kit-diy reveal';D.id='crea-tu-caja';D.style.scrollMarginTop='90px';g.appendChild(D);
  const sel=[],nm=t=>t.split(' · ')[0].replace(/^(Champú Sólido|Jabón Artesanal( de)?|Jabón|Desodorante Sólido|Acondicionador Sólido( Aceite de)?|Limpiador Facial Sólido|Exfoliante Corporal Sólido|Espuma Sólida|Cera de Peinado Sólida)\s*/,'').trim()||t;
  const disp=()=>P.filter(p=>p.ok&&!/^set-/.test(p.h)&&p.img&&p.img[0]);let fam='';
  const fams=[...new Set(disp().map(p=>p.col))].map(c=>[c,(SA.c.find(x=>x.s===c)||{}).n||c]);
