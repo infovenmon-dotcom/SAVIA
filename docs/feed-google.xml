@@ -309,6 +309,25 @@
       <g:shipping><g:country>ES</g:country><g:service>Estándar península</g:service><g:price>3.95 EUR</g:price></g:shipping>
     </item>
     <item>
+      <g:id>SDA-JAB-MAZAPAN</g:id>
+      <g:title>Jabón Nochebuena · Almendra dulce y mazapán</g:title>
+      <g:description>Nuestro capricho de Navidad, en edición limitada. Jabón artesano de aceite de oliva y coco con aceite de almendras dulces, rico en ácidos grasos y vitamina E, que nutre la piel y la deja suave y flexible, sin sensación de tirantez. Su aroma a mazapán convierte la ducha en un momento dulce de las fiestas.</g:description>
+      <g:link>https://saviadealma.com/producto/jabon-mazapan/</g:link>
+      <g:image_link>https://saviadealma.com/assets/img/products/jabones/jabon-mazapan/1-principal.webp</g:image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-mazapan/2-beneficios.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-mazapan/3-ingredientes.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-mazapan/4-como-se-usa.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-mazapan/5-peso.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>10.99 EUR</g:price>
+      <g:brand>Savia de Alma</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>SDA-JAB-MAZAPAN</g:mpn>
+      <g:product_type>Jabones Artesanales</g:product_type>
+      <g:shipping><g:country>ES</g:country><g:service>Estándar península</g:service><g:price>3.95 EUR</g:price></g:shipping>
+    </item>
+    <item>
       <g:id>SDA-JAB-CBD</g:id>
       <g:title>Jabón Artesanal CBD</g:title>
       <g:description>El CBD es un calmante y antiinflamatorio natural que ayuda a reducir rojeces e irritaciones. Combinado con aceite de oliva, ofrece una hidratación profunda y reconfortante.</g:description>

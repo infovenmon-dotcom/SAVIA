@@ -983,7 +983,7 @@ window.SAVIA_DATA = {
       ],
       "exclusiveWeb": true,
       "bestSeller": false,
-      "proximamente": true,
+      "proximamente": false,
       "lanzamiento": true,
       "precioAntes": 11.99,
       "descripcion": "Nuestro capricho de Navidad, en edición limitada. Jabón artesano de aceite de oliva y coco con aceite de almendras dulces, rico en ácidos grasos y vitamina E, que nutre la piel y la deja suave y flexible, sin sensación de tirantez. Su aroma a mazapán convierte la ducha en un momento dulce de las fiestas.",
