@@ -704,6 +704,44 @@
       <g:shipping><g:country>ES</g:country><g:service>Estándar península</g:service><g:price>3.95 EUR</g:price></g:shipping>
     </item>
     <item>
+      <g:id>SDA-ACOND-RICINO</g:id>
+      <g:title>Acondicionador Sólido Aceite de Ricino</g:title>
+      <g:description>Acondicionador sólido con aroma a arándanos, indicado para fortalecer el cabello y favorecer su crecimiento. Ideal como segundo paso tras el champú de ricino, completando así el tratamiento capilar idóneo para el crecimiento del cabello. El aceite de ricino aporta nutrición y reduce la fragilidad del cabello débil; el aceite de coco hidrata las puntas y evita el encrespamiento. Elaborado de forma artesanal con ingredientes cosméticos de origen natural.</g:description>
+      <g:link>https://saviadealma.com/producto/acondicionador-ricino/</g:link>
+      <g:image_link>https://saviadealma.com/assets/img/products/acondicionador-ricino.jpg</g:image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/acondicionador-ricino-2.jpg</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/acondicionador-ricino-3.jpg</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/acondicionador-ricino-4.jpg</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/acondicionador-ricino-5.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>11.99 EUR</g:price>
+      <g:brand>Savia de Alma</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>SDA-ACOND-RICINO</g:mpn>
+      <g:product_type>Acondicionadores</g:product_type>
+      <g:shipping><g:country>ES</g:country><g:service>Estándar península</g:service><g:price>3.95 EUR</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>SDA-ACOND-AGUACATE</g:id>
+      <g:title>Acondicionador Sólido Aceite de Aguacate</g:title>
+      <g:description>Pastilla de acondicionador sólido con aroma de mango, indicada para pelos secos y estropeados. Proporciona elasticidad e hidratación al pelo dañado o con puntas abiertas gracias al aceite de aguacate, que repara el cabello y le aporta nutrición y flexibilidad. El aceite de coco hidrata las puntas y evita el encrespamiento. Elaborado de forma artesanal en España.</g:description>
+      <g:link>https://saviadealma.com/producto/acondicionador-aguacate/</g:link>
+      <g:image_link>https://saviadealma.com/assets/img/products/acondicionador-aguacate.jpg</g:image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/acondicionador-aguacate-2.jpg</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/acondicionador-aguacate-3.jpg</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/acondicionador-aguacate-4.jpg</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/acondicionador-aguacate-5.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>11.99 EUR</g:price>
+      <g:brand>Savia de Alma</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>SDA-ACOND-AGUACATE</g:mpn>
+      <g:product_type>Acondicionadores</g:product_type>
+      <g:shipping><g:country>ES</g:country><g:service>Estándar península</g:service><g:price>3.95 EUR</g:price></g:shipping>
+    </item>
+    <item>
       <g:id>SDA-FACIAL-ROSAMOSQ</g:id>
       <g:title>Limpiador Facial Sólido Rosa Mosqueta</g:title>
       <g:description>La rosa mosqueta regenera y unifica el tono, aportando luminosidad. Limpia en profundidad sin resecar, respetando la piel.</g:description>
