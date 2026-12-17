@@ -109,7 +109,7 @@ $('#kitsGrid').addEventListener('click',e=>{const b=e.target.closest('[data-kit]
  <div class="diy-list"></div>
  <div class="diy-ft"><div class="pp diy-pp"></div><button class="btn diy-add" disabled>Elige 4 productos</button></div>`;
  const draw=()=>{D.querySelector('.diy-slots').innerHTML=[0,1,2,3].map(i=>{const p=sel[i]&&BY[sel[i]];return p?`<button class="diy-slot full" data-rm="${i}" title="Quitar"><img src="${p.img[0]}" alt="${esc(p.t)}"><i>×</i><small>${esc(nm(p.t))}</small></button>`:`<div class="diy-slot"><span>${i+1}</span></div>`}).join('');
-  D.querySelector('.diy-list').innerHTML=disp().filter(p=>!fam||p.col===fam).map(p=>`<button class="diy-it" data-pk="${p.h}"><img src="${p.img[0]}" alt="" loading="lazy"><small>${esc(nm(p.t))}</small><b>${eur(p.pr)}</b><i>+</i></button>`).join('');
+  D.querySelector('.diy-list').innerHTML=disp().filter(p=>!fam||p.col===fam).map(p=>`<button class="diy-it" data-pk="${p.h}"><img src="${p.img[0]}" alt="" loading="lazy"><small>${esc(nm(p.t))}</small><span class="diy-pr">${p.antes?`<s>${eur(p.antes)}</s>`:''}<b>${eur(p.pr)}</b></span><i>+</i></button>`).join('');
   const L=sel.map(h=>BY[h]),s=L.reduce((a,p)=>a+p.pr,0),pp=D.querySelector('.diy-pp'),b=D.querySelector('.diy-add');
   if(L.length===4){const m=Math.min(...L.map(p=>p.pr));pp.innerHTML=`<s>${eur(s)}</s><b>${eur(s-m)}</b><span class="save">4×3: ahorras ${eur(m)}</span>`;b.disabled=false;b.textContent='Añadir mi caja'}
   else{pp.innerHTML=L.length?`<b>${eur(s)}</b><span class="save">Te faltan ${4-L.length}</span>`:'<span class="save">🎁 Caja de regalo y tu mensaje, gratis</span>';b.disabled=true;b.textContent=L.length?`Elige ${4-L.length} más`:'Elige 4 productos'}};

@@ -347,3 +347,4 @@ body{background-color:var(--cream);background-image:url("data:image/svg+xml,%3Cs
 .diy-add[disabled]{opacity:.55;cursor:not-allowed}
 .kit-diy,.kit-diy>*{min-width:0;max-width:100%}.diy-list,.diy-fams{width:100%}
 @media (max-width:600px){.diy-box{padding:2rem .6rem .9rem}.diy-slots{gap:7px}.diy-it{width:104px}.diy-ft .btn{width:100%}}
+.diy-pr{display:flex;gap:.35em;align-items:baseline;flex-wrap:wrap}.diy-pr s{font-size:.75rem;color:#999}
