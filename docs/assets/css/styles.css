@@ -400,6 +400,15 @@ img { max-width: 100%; display: block; }
 .ficha-guia { margin: -6px 0 14px; font-size: .94rem; }
 .ficha-guia a { font-weight: 600; color: var(--verde-oscuro); text-decoration: underline; text-underline-offset: 3px; }
 .ficha-guia a::before { content: "📖 "; text-decoration: none; }
+/* Bloques extra de fichas de sets (17/12) */
+.ficha-mensaje { background: #fbf3e4; border-left: 4px solid #c9a14a; border-radius: 12px; padding: 18px 20px; }
+.fgb-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.fgb-rejilla img { width: 100%; height: auto; border-radius: 12px; display: block; }
+.ficha-monta { text-align: center; background: #eef4ef; border-radius: 16px; padding: 24px 18px; }
+.ficha-monta .fm-prods { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 16px 0 18px; }
+.ficha-monta .fm-prods a { width: 104px; text-decoration: none; color: inherit; }
+.ficha-monta .fm-prods img { width: 104px; height: 104px; object-fit: cover; border-radius: 50%; display: block; background: #fff; }
+.ficha-monta .fm-prods small { display: block; margin-top: 6px; font-size: .78rem; line-height: 1.2; }
 /* Precauciones: avisos de seguridad, en tono sobrio y sin alarmar. */
 .ficha-precauciones p { font-size: .9rem; color: var(--texto-suave); }
 

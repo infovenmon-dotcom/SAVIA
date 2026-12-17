@@ -13,7 +13,7 @@ const SITIO = 'https://saviadealma.com';
 
 /* Sello de version de los assets: al cambiar un .js o .css hay que
    subirlo, o los navegadores siguen sirviendo la copia en cache. */
-const V = '20261212-2';
+const V = '20261217-1';
 
 /* --- cargar el catalogo sin navegador --- */
 const src = fs.readFileSync(path.join(RAIZ, 'assets/js/products.js'), 'utf8');
@@ -307,6 +307,18 @@ ${CABECERA}
 
     ${desc ? `<section class="ficha-bloque"><h2>Descripción</h2><p>${esc(desc)}</p></section>` : ''}
 
+    ${p.mensajeRegalo ? `<section class="ficha-bloque ficha-mensaje">
+      <h2>💌 Incluye tu mensaje</h2>
+      <p>${esc(p.mensajeRegalo)}</p>
+    </section>` : ''}
+
+    ${p.galeriaBloque ? `<section class="ficha-bloque ficha-galeria-bloque">
+      <h2>${esc(p.galeriaBloque)}</h2>
+      <div class="fgb-rejilla">
+        ${imgs.slice(1).map(i => `<img src="${esc(rel(i))}" alt="${esc(p.title)}" loading="lazy" width="600" height="600">`).join('\n        ')}
+      </div>
+    </section>` : ''}
+
     ${(p.bullets && p.bullets.length) ? `<section class="ficha-bloque">
       <h2>Por qué te va a gustar</h2>
       <ul>
@@ -316,6 +328,14 @@ ${CABECERA}
 
     ${(p.indicado || sp.indicado) ? `<section class="ficha-bloque"><h2>Indicado para</h2><p>${esc(p.indicado || sp.indicado)}</p></section>` : ''}
     ${(p.modoUso || sp.modoUso) ? `<section class="ficha-bloque"><h2>Modo de uso</h2><p>${esc(p.modoUso || sp.modoUso)}</p></section>` : ''}
+    ${p.montaTuyo ? `<section class="ficha-bloque ficha-monta">
+      <h2>${esc(p.montaTuyo.titulo)}</h2>
+      <p>${esc(p.montaTuyo.texto)}</p>
+      <div class="fm-prods">
+        ${(p.montaTuyo.productos || []).map(h => PRODUCTOS.find(x => x.handle === h)).filter(Boolean).map(o => `<a href="/producto/${esc(o.handle)}/"><img src="${esc(rel(o.image))}" alt="${esc(o.title)}" loading="lazy" width="160" height="160"><small>${esc(o.title.split(' · ')[0].replace(/^Jabón Artesanal (de )?|^Champú Sólido |^Desodorante Sólido /, ''))}</small></a>`).join('\n        ')}
+      </div>
+      <a class="btn btn-primario" href="${esc(p.montaTuyo.url)}">${esc(p.montaTuyo.boton)}</a>
+    </section>` : ''}
     ${p.precauciones ? `<section class="ficha-bloque ficha-precauciones"><h2>Precauciones</h2><p>${esc(p.precauciones)}</p></section>` : ''}
 
     <section class="ficha-bloque">

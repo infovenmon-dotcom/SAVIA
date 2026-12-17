@@ -3141,7 +3141,23 @@ window.SAVIA_DATA = {
         "SALES 100 % PURAS: un solo ingrediente, sulfato de magnesio, sin perfume ni aditivos.",
         "LISTO PARA REGALAR: caja kraft y, si quieres, una tarjeta con tu mensaje, gratis.",
         "SIN PLÁSTICO: jabones sólidos, jabonera de bambú y caja de cartón."
-      ]
+      ],
+      "mensajeRegalo": "¿Es para regalar? Al pagar, escribe unas palabras para quien lo recibe y las incluimos en una tarjeta dentro de la caja. Es gratis.",
+      "galeriaBloque": "Así es tu Ritual de Calma",
+      "montaTuyo": {
+        "titulo": "¿Prefieres montar el tuyo?",
+        "texto": "Elige 4 productos de toda la gama y paga solo 3: el de menor precio te sale gratis. También llega en caja de regalo y con tu mensaje.",
+        "boton": "Montar mi ritual de 4 →",
+        "url": "/regalo-4x3/",
+        "productos": [
+          "champu-cafeina-canela",
+          "jabon-rosa-mosqueta",
+          "desodorante-algodon",
+          "limpiador-facial-aloe-pepino",
+          "exfoliante-cafe-coco",
+          "acondicionador-coco"
+        ]
+      }
     },
     {
       "emoji": "👜",
