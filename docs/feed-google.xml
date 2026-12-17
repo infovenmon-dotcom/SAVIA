@@ -195,6 +195,120 @@
       <g:shipping><g:country>ES</g:country><g:service>Estándar península</g:service><g:price>3.95 EUR</g:price></g:shipping>
     </item>
     <item>
+      <g:id>SDA-JAB-AVENA</g:id>
+      <g:title>Jabón Abrazo de Avena · Avena, canela y karité</g:title>
+      <g:description>Un jabón pensado para las pieles que piden mimo. La avena calma y suaviza, la manteca de karité nutre y ayuda a mantener la barrera natural de la piel, y la canela le da un aroma cálido y envolvente. Hecho con aceite de oliva y de coco, deja la piel limpia, suave y sin sensación de tirantez.</g:description>
+      <g:link>https://saviadealma.com/producto/jabon-avena-karite/</g:link>
+      <g:image_link>https://saviadealma.com/assets/img/products/jabones/jabon-avena-karite/1-principal.webp</g:image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-avena-karite/2-beneficios.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-avena-karite/3-ingredientes.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-avena-karite/4-como-se-usa.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-avena-karite/5-peso.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>10.99 EUR</g:price>
+      <g:brand>Savia de Alma</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>SDA-JAB-AVENA</g:mpn>
+      <g:product_type>Jabones Artesanales</g:product_type>
+      <g:shipping><g:country>ES</g:country><g:service>Estándar península</g:service><g:price>3.95 EUR</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>SDA-JAB-HIBISCO</g:id>
+      <g:title>Jabón Amanecer de Hibisco · Hibisco, amapola y limón</g:title>
+      <g:description>La flor de hibisco aporta antioxidantes y ácidos de fruta naturales que ayudan a renovar la piel con suavidad. Las semillas de amapola hacen una exfoliación ligera, el limón le da un aroma fresco y la manteca de karité y la caléndula dejan la piel cuidada y suave. Un jabón para empezar el día con energía.</g:description>
+      <g:link>https://saviadealma.com/producto/jabon-hibisco-amapola/</g:link>
+      <g:image_link>https://saviadealma.com/assets/img/products/jabones/jabon-hibisco-amapola/1-principal.webp</g:image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-hibisco-amapola/2-beneficios.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-hibisco-amapola/3-ingredientes.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-hibisco-amapola/4-como-se-usa.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-hibisco-amapola/5-peso.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>10.99 EUR</g:price>
+      <g:brand>Savia de Alma</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>SDA-JAB-HIBISCO</g:mpn>
+      <g:product_type>Jabones Artesanales</g:product_type>
+      <g:shipping><g:country>ES</g:country><g:service>Estándar península</g:service><g:price>3.95 EUR</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>SDA-JAB-TOMATE</g:id>
+      <g:title>Jabón Huerta de Verano · Planta de tomate, matcha y arcilla verde</g:title>
+      <g:description>Huele a huerto, a hoja de tomatera recién tocada. El té matcha aporta antioxidantes, la arcilla verde limpia en profundidad y ayuda a equilibrar la piel, y la manteca de karité evita que se reseque. Un jabón fresco y purificante para el día a día.</g:description>
+      <g:link>https://saviadealma.com/producto/jabon-tomate-matcha/</g:link>
+      <g:image_link>https://saviadealma.com/assets/img/products/jabones/jabon-tomate-matcha/1-principal.webp</g:image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-tomate-matcha/2-beneficios.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-tomate-matcha/3-ingredientes.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-tomate-matcha/4-como-se-usa.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-tomate-matcha/5-peso.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>10.99 EUR</g:price>
+      <g:brand>Savia de Alma</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>SDA-JAB-TOMATE</g:mpn>
+      <g:product_type>Jabones Artesanales</g:product_type>
+      <g:shipping><g:country>ES</g:country><g:service>Estándar península</g:service><g:price>3.95 EUR</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>SDA-JAB-CALABAZA</g:id>
+      <g:title>Jabón Hoguera de Otoño · Calabaza, macadamia y especias</g:title>
+      <g:description>Un capricho de otoño. El aceite de semilla de calabaza y el de macadamia nutren y suavizan la piel, ayudando a cuidar su barrera natural, y el aroma de calabaza con canela y especias convierte la ducha en un momento cálido y goloso.</g:description>
+      <g:link>https://saviadealma.com/producto/jabon-calabaza-especias/</g:link>
+      <g:image_link>https://saviadealma.com/assets/img/products/jabones/jabon-calabaza-especias/1-principal.webp</g:image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-calabaza-especias/2-beneficios.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-calabaza-especias/3-ingredientes.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-calabaza-especias/4-como-se-usa.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-calabaza-especias/5-peso.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>10.99 EUR</g:price>
+      <g:brand>Savia de Alma</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>SDA-JAB-CALABAZA</g:mpn>
+      <g:product_type>Jabones Artesanales</g:product_type>
+      <g:shipping><g:country>ES</g:country><g:service>Estándar península</g:service><g:price>3.95 EUR</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>SDA-JAB-MELOCOTON</g:id>
+      <g:title>Jabón Brindis · Melocotón y vino tinto</g:title>
+      <g:description>El aceite de melocotón aporta vitaminas A, B y E que suavizan e hidratan, y el vino tinto, con sus taninos y polifenoles, ayuda a tonificar la piel. Su aroma afrutado hace de cada ducha un pequeño capricho.</g:description>
+      <g:link>https://saviadealma.com/producto/jabon-melocoton-vino/</g:link>
+      <g:image_link>https://saviadealma.com/assets/img/products/jabones/jabon-melocoton-vino/1-principal.webp</g:image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-melocoton-vino/2-beneficios.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-melocoton-vino/3-ingredientes.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-melocoton-vino/4-como-se-usa.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-melocoton-vino/5-peso.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>10.99 EUR</g:price>
+      <g:brand>Savia de Alma</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>SDA-JAB-MELOCOTON</g:mpn>
+      <g:product_type>Jabones Artesanales</g:product_type>
+      <g:shipping><g:country>ES</g:country><g:service>Estándar península</g:service><g:price>3.95 EUR</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>SDA-JAB-VIOLETA</g:id>
+      <g:title>Jabón Violetas de Madrid · Malva azul y caramelo de violeta</g:title>
+      <g:description>Huele a los caramelos de violeta de siempre. La malva azul calma y suaviza, por eso va muy bien para la piel sensible y después de la depilación, y deja la piel hidratada y con un aroma dulce que dura.</g:description>
+      <g:link>https://saviadealma.com/producto/jabon-caramelo-violeta/</g:link>
+      <g:image_link>https://saviadealma.com/assets/img/products/jabones/jabon-caramelo-violeta/1-principal.webp</g:image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-caramelo-violeta/2-beneficios.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-caramelo-violeta/3-ingredientes.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-caramelo-violeta/4-como-se-usa.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-caramelo-violeta/5-peso.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>10.99 EUR</g:price>
+      <g:brand>Savia de Alma</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>SDA-JAB-VIOLETA</g:mpn>
+      <g:product_type>Jabones Artesanales</g:product_type>
+      <g:shipping><g:country>ES</g:country><g:service>Estándar península</g:service><g:price>3.95 EUR</g:price></g:shipping>
+    </item>
+    <item>
       <g:id>SDA-JAB-CBD</g:id>
       <g:title>Jabón Artesanal CBD</g:title>
       <g:description>El CBD es un calmante y antiinflamatorio natural que ayuda a reducir rojeces e irritaciones. Combinado con aceite de oliva, ofrece una hidratación profunda y reconfortante.</g:description>
@@ -916,6 +1030,42 @@
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
       <g:mpn>SDA-SET-CALMA</g:mpn>
+      <g:product_type>Sales de Epsom</g:product_type>
+      <g:shipping><g:country>ES</g:country><g:service>Estándar península</g:service><g:price>0.00 EUR</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>SDA-SET-RAICES</g:id>
+      <g:title>Set Colección Raíces · 3 jabones de 155 g y sales de Epsom</g:title>
+      <g:description>Un regalo completo para la ducha y el baño. Los tres jabones de la Colección Raíces, grandes, de 155 g y con cordón para colgarlos: avena, karité y canela; hibisco, amapola y limón; y planta de tomate, matcha y arcilla verde. Con ellos, sales de Epsom 100 % puras para un baño caliente, una jabonera de bambú para que los jabones duren más y una bolsita de sisal que hace espuma y exfolia con suavidad. Todo llega en caja de regalo kraft, sin plástico.</g:description>
+      <g:link>https://saviadealma.com/producto/set-raices/</g:link>
+      <g:image_link>https://saviadealma.com/assets/img/products/set-raices/1-principal.webp</g:image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-avena-karite/1-principal.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-hibisco-amapola/1-principal.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-tomate-matcha/1-principal.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>35.99 EUR</g:price>
+      <g:brand>Savia de Alma</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>SDA-SET-RAICES</g:mpn>
+      <g:product_type>Sales de Epsom</g:product_type>
+      <g:shipping><g:country>ES</g:country><g:service>Estándar península</g:service><g:price>0.00 EUR</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>SDA-SET-CAPRICHOS</g:id>
+      <g:title>Set Colección Caprichos · 3 jabones de 155 g y sales de Epsom</g:title>
+      <g:description>Un regalo completo para la ducha y el baño. Los tres jabones de la Colección Caprichos, grandes, de 155 g y con cordón para colgarlos: calabaza, macadamia y especias; melocotón y vino tinto; y malva azul con caramelo de violeta. Con ellos, sales de Epsom 100 % puras para un baño caliente, una jabonera de bambú para que los jabones duren más y una bolsita de sisal que hace espuma y exfolia con suavidad. Todo llega en caja de regalo kraft, sin plástico.</g:description>
+      <g:link>https://saviadealma.com/producto/set-caprichos/</g:link>
+      <g:image_link>https://saviadealma.com/assets/img/products/set-caprichos/1-principal.webp</g:image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-calabaza-especias/1-principal.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-melocoton-vino/1-principal.webp</g:additional_image_link>
+      <g:additional_image_link>https://saviadealma.com/assets/img/products/jabones/jabon-caramelo-violeta/1-principal.webp</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>35.99 EUR</g:price>
+      <g:brand>Savia de Alma</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>SDA-SET-CAPRICHOS</g:mpn>
       <g:product_type>Sales de Epsom</g:product_type>
       <g:shipping><g:country>ES</g:country><g:service>Estándar península</g:service><g:price>0.00 EUR</g:price></g:shipping>
     </item>
