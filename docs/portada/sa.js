@@ -87,11 +87,14 @@ quiz();
 /* ---------- kits ---------- */
 const KITS=[['Kit de inicio cabello','Todo para pasarte al champú sólido.',['champu-cafeina-canela','acondicionador-coco','jabonera-bambu','esponja-exfoliante']],
  ['Ducha sin plástico','Pelo, cuerpo y axilas sin un solo bote.',['champu-te-matcha','jabon-rosa-mosqueta','desodorante-algodon','exfoliante-cafe-coco']],
- ['Regalo de calma','Un baño para desconectar, listo para regalar.',['sales-epsom-500','jabon-lavanda','jabon-karite','jabonera-pequena']]];
-$('#kitsGrid').innerHTML=KITS.map((k,i)=>{const L=k[2].map(h=>BY[h]),s=L.reduce((a,p)=>a+p.pr,0),m=Math.min(...L.map(p=>p.pr));
+ ['Ritual de Calma','La caja de regalo lista para un baño de desconexión.',['set-ritual-calma'],['Sales de Epsom 400 g','Jabón de Karité 100 g','Jabón de Leche de Burra y Aloe 100 g','Jabón de Lavanda 100 g','Jabonera de bambú y bolsita de sisal','Caja de regalo kraft y guía digital']]];
+const KV=KITS.filter(k=>k[2].every(h=>BY[h]));
+$('#kitsGrid').innerHTML=KV.map((k,i)=>{const L=k[2].map(h=>BY[h]),s=L.reduce((a,p)=>a+p.pr,0),m=Math.min(...L.map(p=>p.pr));
+ if(k[3]){const P=L[0];return `<div class="kit reveal"><div class="imgs">${P.img.slice(0,4).map(u=>`<img src="${u}" alt="${esc(P.t)}" loading="lazy">`).join('')}</div><h3>${k[0]}</h3><p>${k[1]}</p><ul>${k[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <div class="pp"><b>${eur(P.pr)}</b><span class="save">Envío gratis · incluye tu mensaje</span></div><button class="btn" data-kit="${i}">Añadir el set</button> <a class="qback" href="/producto/${P.h}/" data-open="${P.h}">Ver el set</a></div>`}
  return `<div class="kit reveal"><div class="imgs">${L.map(p=>`<img src="${p.img[0]}" alt="${esc(p.t)}" loading="lazy">`).join('')}</div><h3>${k[0]}</h3><p>${k[1]}</p><ul>${L.map(p=>`<li>${esc(p.t)}</li>`).join('')}</ul>
  <div class="pp"><s>${eur(s)}</s><b>${eur(s-m)}</b><span class="save">4×3: ahorras ${eur(m)}</span></div><button class="btn" data-kit="${i}">Añadir el kit</button></div>`}).join('');
-$('#kitsGrid').addEventListener('click',e=>{const b=e.target.closest('[data-kit]');if(!b)return;KITS[+b.dataset.kit][2].forEach(h=>addCart(h,1,true));openCart()});
+$('#kitsGrid').addEventListener('click',e=>{const b=e.target.closest('[data-kit]');if(!b)return;KV[+b.dataset.kit][2].forEach(h=>addCart(h,1,true));openCart()});
 
 /* ---------- opiniones ---------- */
 const pick=allRv.filter(r=>r.t.length>50&&r.t.length<230&&/[áéíóúñ]/i.test(r.t)).sort((a,b)=>b.t.length-a.t.length).slice(0,9);
