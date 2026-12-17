@@ -96,6 +96,28 @@ $('#kitsGrid').innerHTML=KV.map((k,i)=>{const L=k[2].map(h=>BY[h]),s=L.reduce((a
  <div class="pp"><s>${eur(s)}</s><b>${eur(s-m)}</b><span class="save">4×3: ahorras ${eur(m)}</span></div><button class="btn" data-kit="${i}">Añadir el kit</button></div>`}).join('');
 $('#kitsGrid').addEventListener('click',e=>{const b=e.target.closest('[data-kit]');if(!b)return;KV[+b.dataset.kit][2].forEach(h=>addCart(h,1,true));openCart()});
 
+/* ---------- crea tu caja (17/12) ---------- */
+(()=>{const g=$('#kitsGrid');if(!g)return;const D=document.createElement('div');D.className='kit kit-diy reveal';g.appendChild(D);
+ const sel=[],nm=t=>t.split(' · ')[0].replace(/^(Champú Sólido|Jabón Artesanal( de)?|Jabón|Desodorante Sólido|Acondicionador Sólido( Aceite de)?|Limpiador Facial Sólido|Exfoliante Corporal Sólido|Espuma Sólida|Cera de Peinado Sólida)\s*/,'').trim()||t;
+ const disp=()=>P.filter(p=>p.ok&&!/^set-/.test(p.h)&&p.img&&p.img[0]);let fam='';
+ const fams=[...new Set(disp().map(p=>p.col))].map(c=>[c,(SA.c.find(x=>x.s===c)||{}).n||c]);
+ D.innerHTML=`<div class="diy-hd"><h3>¿Quieres crear el tuyo?</h3><p>Elige 4 productos y los metemos en tu caja de regalo. Con el 4×3, el más barato te sale gratis.</p></div>
+ <div class="diy-box" aria-label="Tu caja"><div class="diy-tapa">Savia de Alma · tu caja</div><div class="diy-slots"></div></div>
+ <div class="diy-fams"><button class="on" data-f="">Todos</button>${fams.map(([c,n])=>`<button data-f="${c}">${esc(n)}</button>`).join('')}</div>
+ <div class="diy-list"></div>
+ <div class="diy-ft"><div class="pp diy-pp"></div><button class="btn diy-add" disabled>Elige 4 productos</button></div>`;
+ const draw=()=>{D.querySelector('.diy-slots').innerHTML=[0,1,2,3].map(i=>{const p=sel[i]&&BY[sel[i]];return p?`<button class="diy-slot full" data-rm="${i}" title="Quitar"><img src="${p.img[0]}" alt="${esc(p.t)}"><i>×</i><small>${esc(nm(p.t))}</small></button>`:`<div class="diy-slot"><span>${i+1}</span></div>`}).join('');
+  D.querySelector('.diy-list').innerHTML=disp().filter(p=>!fam||p.col===fam).map(p=>`<button class="diy-it" data-pk="${p.h}"><img src="${p.img[0]}" alt="" loading="lazy"><small>${esc(nm(p.t))}</small><b>${eur(p.pr)}</b><i>+</i></button>`).join('');
+  const L=sel.map(h=>BY[h]),s=L.reduce((a,p)=>a+p.pr,0),pp=D.querySelector('.diy-pp'),b=D.querySelector('.diy-add');
+  if(L.length===4){const m=Math.min(...L.map(p=>p.pr));pp.innerHTML=`<s>${eur(s)}</s><b>${eur(s-m)}</b><span class="save">4×3: ahorras ${eur(m)}</span>`;b.disabled=false;b.textContent='Añadir mi caja'}
+  else{pp.innerHTML=L.length?`<b>${eur(s)}</b><span class="save">Te faltan ${4-L.length}</span>`:'<span class="save">🎁 Caja de regalo y tu mensaje, gratis</span>';b.disabled=true;b.textContent=L.length?`Elige ${4-L.length} más`:'Elige 4 productos'}};
+ D.addEventListener('click',e=>{const f=e.target.closest('[data-f]'),k=e.target.closest('[data-pk]'),r=e.target.closest('[data-rm]');
+  if(f){fam=f.dataset.f;D.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===f));draw()}
+  else if(k){if(sel.length>=4){toast('Tu caja ya tiene 4: quita uno para cambiarlo');return}sel.push(k.dataset.pk);draw()}
+  else if(r){sel.splice(+r.dataset.rm,1);draw()}
+  else if(e.target.closest('.diy-add')&&sel.length===4){sel.forEach(h=>addCart(h,1,true));sel.length=0;draw();openCart()}});
+ draw()})();
+
 /* ---------- opiniones ---------- */
 const pick=allRv.filter(r=>r.t.length>50&&r.t.length<230&&/[áéíóúñ]/i.test(r.t)).sort((a,b)=>b.t.length-a.t.length).slice(0,9);
 $('#revs').innerHTML=pick.map(r=>`<div class="rev reveal"><span class="s">${'★'.repeat(r.r)}</span><p>«${esc(r.t)}»</p><small>${esc(r.n)} · <a href="/producto/${r.h}/" data-open="${r.h}">${esc(r.t2)}</a></small></div>`).join('');
