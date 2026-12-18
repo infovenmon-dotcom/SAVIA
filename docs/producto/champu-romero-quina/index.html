@@ -14,8 +14,8 @@
   <meta property="og:description" content="Champú sólido de romero y quina, anticaída y anticaspa, para cabello fino o quebradizo. Favorece el crecimiento. 65 g. Vegano, hecho a mano en España. 4×3 y envío gratis desde 20 €.">
   <meta property="og:url" content="https://saviadealma.com/producto/champu-romero-quina/">
   <meta property="og:image" content="https://saviadealma.com/assets/img/products/champu-romero-quina.jpg">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261217-1">
-  <link rel="stylesheet" href="/assets/css/ficha.css?v=20261217-1">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261218-2">
+  <link rel="stylesheet" href="/assets/css/ficha.css?v=20261218-2">
   <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -143,6 +143,7 @@
       <div class="ficha-info">
         <p class="ficha-coleccion">Champús Sólidos</p>
         <h1>Champú Sólido Romero y Quina</h1>
+        <a class="ficha-estrellas" href="#opiniones"><span aria-hidden="true">★★★★★</span> 5,0 · 2 opiniones de Amazon</a>
         <p class="ficha-lema">El romero y la quina devuelven al cabello su memoria de fuerza.</p>
         
         
@@ -150,8 +151,9 @@
         <p class="ficha-corta">Crecimiento capilar, anticaspa, anticaída, vegano</p>
         
         <button class="btn btn-primario btn-bloque" id="ficha-comprar" onclick="anadirDesdeFicha('champu-romero-quina')">Añadir al carrito</button>
+        <p class="ficha-confianza"><span>📦 Envío incluido desde 20 €</span><span>🎁 Caja de regalo</span><span>🔒 Pago seguro</span></p>
         <a class="btn btn-secundario btn-bloque" href="/tienda.html?producto=champu-romero-quina">Ver en la tienda</a>
-        <p class="ficha-nota">🎁 Llega en caja de regalo y, si quieres, con una tarjeta con tu mensaje (gratis, al pagar).<br>🚚 Preparamos en 1–2 días laborables · entrega 24–48 h en Península.</p>
+        <p class="ficha-nota">🎁 Llega en caja de regalo y, si quieres, con una tarjeta con tu mensaje (incluida, al pagar).<br>🚚 Preparamos en 1–2 días laborables · entrega 24–48 h en Península.</p>
         
         <ul class="ficha-features">
           <li>Sin sulfatos ni siliconas</li>
@@ -196,7 +198,7 @@
       <p class="ficha-inci"><strong>Ingredients:</strong> Sodium Coco-Sulfate, Cocos nucifera Oil, Aqua, Cinchona calisaya bark Extract, Rosmarinus officinalis leaf Extract, Illite, Kaolin, Alcohol Denat, Parfum, Benzyl Benzoate, Cinnamal, Citral, Citronellol, Coumarin, Eugenol, Farnesol, Alpha-Isomethyl Ionone, Geraniol, Hydroxycitronellal, Isoeugenol, Limonene, Linalool.</p>
     </section>
 
-    <section class="ficha-bloque ficha-resenas">
+    <section class="ficha-bloque ficha-resenas" id="opiniones">
       <h2>⭐ Opiniones de clientes</h2>
       <div class="fr-item">
         <div class="resena-estrellas">★★★★★</div>
@@ -211,6 +213,11 @@
     </section>
 
     <section class="ficha-bloque ficha-resenas" id="opiniones-web" data-handle="champu-romero-quina" hidden></section>
+
+    <div class="ficha-barra" id="ficha-barra" aria-hidden="true">
+      <div class="fb-txt"><strong>Champú Sólido Romero y Quina</strong><span class="fb-precio" id="fb-precio">10,25 €</span></div>
+      <button class="btn btn-primario" type="button" tabindex="-1" onclick="anadirDesdeFicha('champu-romero-quina')">Añadir al carrito</button>
+    </div>
 
     <p class="ficha-volver"><a href="/tienda.html">← Ver todos los productos</a></p>
   </main>
@@ -266,7 +273,7 @@
     <div class="panel-items" id="carrito-items"></div>
     <div class="panel-resumen" id="carrito-resumen"></div>
   </aside>
-  <script src="/assets/js/products.js?v=20261207-1"></script>
+  <script src="/assets/js/products.js?v=20261218-2"></script>
   <script>
     /* products.js guarda las imagenes con ruta relativa ("assets/img/..").
        Desde /producto/<handle>/ eso apunta dentro de esta carpeta y el
@@ -285,9 +292,9 @@
     })();
   </script>
   <script src="/assets/js/config.js"></script>
-  <script src="/assets/js/precios.js?v=20261217-1"></script>
-  <script src="/assets/js/cart.js?v=20261217-1"></script>
-  <script src="/assets/js/checkout.js?v=20261217-1"></script>
+  <script src="/assets/js/precios.js?v=20261218-2"></script>
+  <script src="/assets/js/cart.js?v=20261218-2"></script>
+  <script src="/assets/js/checkout.js?v=20261218-2"></script>
   <script>
     /* La ficha no carga app.js (espera la rejilla de la tienda), asi que
        anade al carrito con la API de Carrito directamente. */
@@ -297,11 +304,11 @@
       if (typeof abrirCarrito === 'function') abrirCarrito();
     }
   </script>
-  <script src="/assets/js/ficha.js?v=20261120-2"></script>
+  <script src="/assets/js/ficha.js?v=20261218-2"></script>
   <script src="/assets/js/avisame.js?v=20261205-1"></script>
-  <script src="/assets/js/menu.js?v=20261217-1"></script>
+  <script src="/assets/js/menu.js?v=20261218-2"></script>
   <script src="/assets/js/accesibilidad.js"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "55b5e0bbafb34a94bc832c5a8500b78d"}'></script>
-  <script src="/assets/js/pixeles.js?v=20261212-2" defer></script>
+  <script src="/assets/js/pixeles.js?v=20261218-1" defer></script>
 </body>
 </html>

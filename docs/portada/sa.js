@@ -85,7 +85,7 @@ $('#quiz').addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)r
 quiz();
 
 /* ---------- kits ---------- */
-const KITS=[['Ritual de Calma','La caja de regalo lista para un baño de desconexión.',['set-ritual-calma'],['Sales de Epsom 400 g','Jabón de Karité 100 g','Jabón de Leche de Burra y Aloe 100 g','Jabón de Lavanda 100 g','Jabonera de bambú y bolsita de sisal','Caja de regalo kraft y guía digital']],
+const KITS=[['Ritual de Calma','La caja de regalo lista para un baño de desconexión.',['set-ritual-calma'],['Sales de Epsom 400 g','Jabón de Karité 100 g','Jabón de Leche y Aloe 100 g','Jabón de Lavanda 100 g','Jabonera de bambú y bolsita de sisal','Caja de regalo kraft y guía digital']],
  ['Kit Raíces','Los tres jabones grandes de la Colección Raíces, listos para regalar.',['set-raices'],['Jabón de avena, karité y canela 155 g','Jabón de hibisco, amapola y limón 155 g','Jabón de tomate, matcha y arcilla verde 155 g','Sales de Epsom 400 g','Jabonera de bambú y bolsita de sisal','Caja de regalo kraft']],
  ['Kit Caprichos','Los tres jabones grandes de la Colección Caprichos, listos para regalar.',['set-caprichos'],['Jabón de calabaza y especias 155 g','Jabón de melocotón y vino tinto 155 g','Jabón de violetas 155 g','Sales de Epsom 400 g','Jabonera de bambú y bolsita de sisal','Caja de regalo kraft']],
  ['Kit de inicio','Champú, acondicionador y dos jabones: uno de calma y otro de energía, porque no todos los días necesitas lo mismo.',['champu-cafeina-canela','acondicionador-coco','jabon-lavanda','jabon-naranja-canela']],

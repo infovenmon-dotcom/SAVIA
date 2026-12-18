@@ -34,7 +34,7 @@ const SEO = {
   'jabon-lavanda': ['Jabón artesanal de lavanda · Relajante · 100 g', 'Jabón artesanal de lavanda para la ducha de la noche y piel sensible. Aroma relajante. 100 g.'],
   'jabon-aguacate': ['Jabón artesanal de aguacate · Piel seca o madura · 100 g', 'Jabón artesanal de aguacate para piel seca o madura que necesita nutrición intensa. 100 g.'],
   'jabon-leche-cabra': ['Jabón artesanal de leche de cabra · Piel sensible y seca · 100 g', 'Jabón artesanal de leche de cabra para piel sensible, seca o delicada. Hidratante y nutritivo. 100 g.', 'nov'],
-  'jabon-leche-burra-aloe': ['Jabón de leche de burra y aloe vera · Piel madura o sensible · 100 g', 'Jabón artesanal de leche de burra y aloe vera para piel madura, seca o sensible. Nutre y calma. 100 g.', 'nov'],
+  'jabon-leche-burra-aloe': ['Jabón de leche y aloe vera · Piel madura o sensible · 100 g', 'Jabón artesanal de leche y aloe vera para piel madura, seca o sensible. Nutre y calma. 100 g.', 'nov'],
   'jabon-aceite-arroz': ['Jabón artesanal de arroz · Antioxidante · Ritual K-Beauty · 100 g', 'Jabón artesanal de arroz, el ritual coreano de la piel luminosa. Antioxidante y suavizante para todo tipo de piel. 100 g.'],
   // ---------- Desodorantes ----------
   'desodorante-te-verde': ['Desodorante sólido de té verde sin aluminio · 50 g', 'Desodorante sólido natural de té verde, sin aluminio ni alcohol. Fragancia ligera para piel sensible. 50 g.'],

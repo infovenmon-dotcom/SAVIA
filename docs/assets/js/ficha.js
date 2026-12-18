@@ -82,7 +82,29 @@
       btn.textContent = enVacaciones() ? 'Volvemos pronto' : 'Agotado';
     }
 
+    // Barra de compra fija (móvil): mismo precio que la ficha; fuera si está agotado.
+    const barra = document.getElementById('ficha-barra');
+    if (barra) {
+      if (estaAgotado(p)) barra.remove();
+      else {
+        const fbp = document.getElementById('fb-precio'), a = el.querySelector('.precio-antes'), n = el.querySelector('.precio-ahora');
+        if (fbp && n) fbp.innerHTML = (a ? `<s>${a.textContent}</s> ` : '') + `<b>${n.textContent}</b>`;
+      }
+    }
+
     if (window.Carrito && typeof Carrito.render === 'function') Carrito.render();
+  }
+
+  /* La barra aparece cuando el botón principal ya no se ve (al bajar). */
+  function barraCompra() {
+    const barra = document.getElementById('ficha-barra'), btn = document.getElementById('ficha-comprar');
+    if (!barra || !btn || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(([e]) => {
+      const ver = !e.isIntersecting && e.boundingClientRect.top < 0;
+      barra.classList.toggle('vis', ver);
+      barra.setAttribute('aria-hidden', ver ? 'false' : 'true');
+      barra.querySelector('button').tabIndex = ver ? 0 : -1;
+    }).observe(btn);
   }
 
   /* Opiniones de compradores verificados de la web (aprobadas en el panel).
@@ -125,6 +147,7 @@
   }
 
   async function iniciar() {
+    barraCompra();
     if (typeof cargarConfigRemota === 'function') await cargarConfigRemota();
     pintarFicha();
     pintarOpiniones();

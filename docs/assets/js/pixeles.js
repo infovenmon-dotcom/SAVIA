@@ -204,7 +204,14 @@
     d.setAttribute('role', 'dialog');
     d.setAttribute('aria-label', 'Aviso de cookies');
     d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9998;max-width:560px;margin:0 auto;background:#fffdf8;color:#2b2b2b;border:1px solid #e7ded2;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 16px;font:14px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif';
-    d.innerHTML =
+    // En el móvil, versión compacta: que no tape el precio ni el botón de compra.
+    if (window.innerWidth < 600) {
+      d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:9998;background:#fffdf8;color:#2b2b2b;border:1px solid #e7ded2;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.16);padding:9px 10px;font:12.5px/1.35 -apple-system,Segoe UI,Roboto,Arial,sans-serif;display:flex;align-items:center;gap:8px';
+      d.innerHTML =
+        '<p style="margin:0;flex:1">🍪 Cookies para medir anuncios y mejorar la web. <a href="/privacidad.html" style="color:#1D6B50">Más info</a></p>' +
+        '<button type="button" data-c="no" style="padding:7px 10px;border-radius:999px;border:1px solid #1D6B50;background:#fff;color:#1D6B50;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap">No</button>' +
+        '<button type="button" data-c="si" style="padding:7px 12px;border-radius:999px;border:0;background:#1D6B50;color:#fff;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap">Vale</button>';
+    } else d.innerHTML =
       '<p style="margin:0 0 10px">🍪 <strong>¿Una galletita?</strong> Las usamos para saber qué anuncios te han traído hasta aquí y para mejorar la web. Tú decides: la tienda funciona igual. <a href="/privacidad.html" style="color:#1D6B50">Más info</a></p>' +
       '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">' +
       '<button type="button" data-c="no" style="padding:9px 16px;border-radius:999px;border:1px solid #1D6B50;background:#fff;color:#1D6B50;font-weight:700;cursor:pointer">No, gracias</button>' +

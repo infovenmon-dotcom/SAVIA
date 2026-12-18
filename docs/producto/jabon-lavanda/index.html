@@ -14,8 +14,8 @@
   <meta property="og:description" content="Jabón artesanal de lavanda para la ducha de la noche y piel sensible. Aroma relajante. 100 g. Vegano, hecho a mano en España. 4×3 y envío gratis desde 20 €.">
   <meta property="og:url" content="https://saviadealma.com/producto/jabon-lavanda/">
   <meta property="og:image" content="https://saviadealma.com/assets/img/products/jabones/jabon-lavanda/1-principal.webp">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261217-1">
-  <link rel="stylesheet" href="/assets/css/ficha.css?v=20261217-1">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261218-2">
+  <link rel="stylesheet" href="/assets/css/ficha.css?v=20261218-2">
   <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -143,6 +143,7 @@
       <div class="ficha-info">
         <p class="ficha-coleccion">Jabones Artesanales</p>
         <h1>Jabón Artesanal de Lavanda</h1>
+        <a class="ficha-estrellas" href="#opiniones"><span aria-hidden="true">★★★★★</span> 5,0 · 3 opiniones de Amazon</a>
         <p class="ficha-lema">Cada ducha puede ser una noche estrellada.</p>
         
         
@@ -150,8 +151,9 @@
         <p class="ficha-corta">Relajante, antiséptico natural, antiacné suave, vegano</p>
         
         <button class="btn btn-primario btn-bloque" id="ficha-comprar" onclick="anadirDesdeFicha('jabon-lavanda')">Añadir al carrito</button>
+        <p class="ficha-confianza"><span>📦 Envío incluido desde 20 €</span><span>🎁 Caja de regalo</span><span>🔒 Pago seguro</span></p>
         <a class="btn btn-secundario btn-bloque" href="/tienda.html?producto=jabon-lavanda">Ver en la tienda</a>
-        <p class="ficha-nota">🎁 Llega en caja de regalo y, si quieres, con una tarjeta con tu mensaje (gratis, al pagar).<br>🚚 Preparamos en 1–2 días laborables · entrega 24–48 h en Península.</p>
+        <p class="ficha-nota">🎁 Llega en caja de regalo y, si quieres, con una tarjeta con tu mensaje (incluida, al pagar).<br>🚚 Preparamos en 1–2 días laborables · entrega 24–48 h en Península.</p>
         
         <ul class="ficha-features">
           <li>Lavanda - relajante y antiséptico natural</li>
@@ -196,7 +198,7 @@
       <p class="ficha-inci"><strong>Ingredients:</strong> Sodium Olivate, Sodium Cocoate, Aqua, Glycerin, Lavandula Angustifolia Oil, Linalool, Limonene, CI 77007, CI 17200, CI 45100.</p>
     </section>
 
-    <section class="ficha-bloque ficha-resenas">
+    <section class="ficha-bloque ficha-resenas" id="opiniones">
       <h2>⭐ Opiniones de clientes</h2>
       <div class="fr-item">
         <div class="resena-estrellas">★★★★★</div>
@@ -216,6 +218,11 @@
     </section>
 
     <section class="ficha-bloque ficha-resenas" id="opiniones-web" data-handle="jabon-lavanda" hidden></section>
+
+    <div class="ficha-barra" id="ficha-barra" aria-hidden="true">
+      <div class="fb-txt"><strong>Jabón Artesanal de Lavanda</strong><span class="fb-precio" id="fb-precio">8,99 €</span></div>
+      <button class="btn btn-primario" type="button" tabindex="-1" onclick="anadirDesdeFicha('jabon-lavanda')">Añadir al carrito</button>
+    </div>
 
     <p class="ficha-volver"><a href="/tienda.html">← Ver todos los productos</a></p>
   </main>
@@ -271,7 +278,7 @@
     <div class="panel-items" id="carrito-items"></div>
     <div class="panel-resumen" id="carrito-resumen"></div>
   </aside>
-  <script src="/assets/js/products.js?v=20261207-1"></script>
+  <script src="/assets/js/products.js?v=20261218-2"></script>
   <script>
     /* products.js guarda las imagenes con ruta relativa ("assets/img/..").
        Desde /producto/<handle>/ eso apunta dentro de esta carpeta y el
@@ -290,9 +297,9 @@
     })();
   </script>
   <script src="/assets/js/config.js"></script>
-  <script src="/assets/js/precios.js?v=20261217-1"></script>
-  <script src="/assets/js/cart.js?v=20261217-1"></script>
-  <script src="/assets/js/checkout.js?v=20261217-1"></script>
+  <script src="/assets/js/precios.js?v=20261218-2"></script>
+  <script src="/assets/js/cart.js?v=20261218-2"></script>
+  <script src="/assets/js/checkout.js?v=20261218-2"></script>
   <script>
     /* La ficha no carga app.js (espera la rejilla de la tienda), asi que
        anade al carrito con la API de Carrito directamente. */
@@ -302,11 +309,11 @@
       if (typeof abrirCarrito === 'function') abrirCarrito();
     }
   </script>
-  <script src="/assets/js/ficha.js?v=20261120-2"></script>
+  <script src="/assets/js/ficha.js?v=20261218-2"></script>
   <script src="/assets/js/avisame.js?v=20261205-1"></script>
-  <script src="/assets/js/menu.js?v=20261217-1"></script>
+  <script src="/assets/js/menu.js?v=20261218-2"></script>
   <script src="/assets/js/accesibilidad.js"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "55b5e0bbafb34a94bc832c5a8500b78d"}'></script>
-  <script src="/assets/js/pixeles.js?v=20261212-2" defer></script>
+  <script src="/assets/js/pixeles.js?v=20261218-1" defer></script>
 </body>
 </html>

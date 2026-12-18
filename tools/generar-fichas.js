@@ -13,7 +13,7 @@ const SITIO = 'https://saviadealma.com';
 
 /* Sello de version de los assets: al cambiar un .js o .css hay que
    subirlo, o los navegadores siguen sirviendo la copia en cache. */
-const V = '20261217-1';
+const V = '20261218-2';
 
 /* --- cargar el catalogo sin navegador --- */
 const src = fs.readFileSync(path.join(RAIZ, 'assets/js/products.js'), 'utf8');
@@ -104,7 +104,7 @@ const PIE = `  <footer class="pie">
     <div class="panel-items" id="carrito-items"></div>
     <div class="panel-resumen" id="carrito-resumen"></div>
   </aside>
-  <script src="/assets/js/products.js?v=20261207-1"></script>
+  <script src="/assets/js/products.js?v=20261218-2"></script>
   <script>
     /* products.js guarda las imagenes con ruta relativa ("assets/img/..").
        Desde /producto/<handle>/ eso apunta dentro de esta carpeta y el
@@ -135,12 +135,12 @@ const PIE = `  <footer class="pie">
       if (typeof abrirCarrito === 'function') abrirCarrito();
     }
   </script>
-  <script src="/assets/js/ficha.js?v=20261120-2"></script>
+  <script src="/assets/js/ficha.js?v=${V}"></script>
   <script src="/assets/js/avisame.js?v=20261205-1"></script>
   <script src="/assets/js/menu.js?v=${V}"></script>
   <script src="/assets/js/accesibilidad.js"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "55b5e0bbafb34a94bc832c5a8500b78d"}'></script>
-  <script src="/assets/js/pixeles.js?v=20261212-2" defer></script>`;
+  <script src="/assets/js/pixeles.js?v=20261218-1" defer></script>`;
 
 /* Envio y devoluciones para Google (Fichas de comerciantes). Reflejan
    envios.html, devoluciones.html y las tarifas del Worker (stripe/worker.js:
@@ -269,6 +269,7 @@ ${CABECERA}
       <div class="ficha-info">
         <p class="ficha-coleccion">${esc(p.collectionName || p.type || '')}</p>${p.gama ? `\n        <p class="ficha-gama ficha-gama-${slugGama(p.gama)}"><span>Colección</span> ${esc(p.gama.replace(/^Colección\s+/i, ''))}</p>` : ''}
         <h1>${esc(p.title)}</h1>
+        ${(() => { const rs = resenasPublicables(p.handle); if (!rs.length) return ''; const m = rs.reduce((a, r) => a + (r.r || 5), 0) / rs.length; return `<a class="ficha-estrellas" href="#opiniones"><span aria-hidden="true">${'★'.repeat(Math.round(m))}${'☆'.repeat(5 - Math.round(m))}</span> ${m.toFixed(1).replace('.', ',')} · ${rs.length} ${rs.length === 1 ? 'opinión' : 'opiniones'} de Amazon</a>`; })()}
         ${p.lema ? `<p class="ficha-lema">${esc(p.lema)}</p>` : ''}
         ${p.destacado ? `<p class="ficha-destacado">${esc(p.destacado)}</p>` : ''}
         ${p.guia ? `<p class="ficha-guia"><a href="${esc(p.guia.url)}">${esc(p.guia.texto)}</a></p>` : ''}
@@ -296,8 +297,9 @@ ${CABECERA}
           ? `<button class="btn btn-secundario btn-bloque" disabled>Próximamente</button>
         <div id="avisar" data-avisame="${p.handle}"></div>`
           : `<button class="btn btn-primario btn-bloque" id="ficha-comprar" onclick="anadirDesdeFicha('${p.handle}')">Añadir al carrito</button>
+        <p class="ficha-confianza"><span>📦 Envío incluido desde 20 €</span><span>🎁 Caja de regalo</span><span>🔒 Pago seguro</span></p>
         <a class="btn btn-secundario btn-bloque" href="/tienda.html?producto=${encodeURIComponent(p.handle)}">Ver en la tienda</a>
-        <p class="ficha-nota">🎁 Llega en caja de regalo y, si quieres, con una tarjeta con tu mensaje (gratis, al pagar).<br>🚚 Preparamos en 1–2 días laborables · entrega 24–48 h en Península.</p>`}
+        <p class="ficha-nota">🎁 Llega en caja de regalo y, si quieres, con una tarjeta con tu mensaje (incluida, al pagar).<br>🚚 Preparamos en 1–2 días laborables · entrega 24–48 h en Península.</p>`}
         ${p.exclusiveWeb ? '<p class="ficha-nota">🌿 Exclusivo de la web</p>' : ''}
         ${(p.features && p.features.length) ? `<ul class="ficha-features">
           ${li(p.features)}
@@ -349,7 +351,7 @@ ${CABECERA}
       ${sp.inci ? `<p class="ficha-inci"><strong>Ingredients:</strong> ${esc(sp.inci)}</p>` : ''}
     </section>
 
-    ${resenasPublicables(p.handle).length ? `<section class="ficha-bloque ficha-resenas">
+    ${resenasPublicables(p.handle).length ? `<section class="ficha-bloque ficha-resenas" id="opiniones">
       <h2>⭐ Opiniones de clientes</h2>
       ${resenasPublicables(p.handle).map(rv => `<div class="fr-item">
         <div class="resena-estrellas">${'★'.repeat(rv.r || 5)}${'☆'.repeat(5 - (rv.r || 5))}</div>
@@ -359,6 +361,11 @@ ${CABECERA}
     </section>` : ''}
 
     <section class="ficha-bloque ficha-resenas" id="opiniones-web" data-handle="${p.handle}" hidden></section>
+
+    ${(!p.proximamente && conPrecio) ? `<div class="ficha-barra" id="ficha-barra" aria-hidden="true">
+      <div class="fb-txt"><strong>${esc(p.title.split(' · ')[0])}</strong><span class="fb-precio" id="fb-precio">${Number(p.price).toFixed(2).replace('.', ',')} €</span></div>
+      <button class="btn btn-primario" type="button" tabindex="-1" onclick="anadirDesdeFicha('${p.handle}')">Añadir al carrito</button>
+    </div>` : ''}
 
     <p class="ficha-volver"><a href="/tienda.html">← Ver todos los productos</a></p>
   </main>

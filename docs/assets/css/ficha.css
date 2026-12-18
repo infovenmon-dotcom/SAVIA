@@ -82,3 +82,50 @@
 .fc-op:hover { border-color: var(--borde); }
 .fc-activa { border-color: var(--verde-oscuro); }
 .fc-activa small { color: var(--verde-oscuro); font-weight: 600; }
+
+/* ===== Primera pantalla que vende (18/12) =====
+   Título, precio, botón y confianza visibles sin hacer scroll en el móvil. */
+.ficha-estrellas { display: inline-block; font-size: .88rem; color: #6b705c; text-decoration: none; margin: 0 0 6px; }
+.ficha-estrellas span { color: #d9a441; letter-spacing: .06em; }
+.ficha-confianza { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px;
+  font-size: .8rem; font-weight: 600; color: var(--verde-oscuro); margin: 8px 0 12px; }
+.ficha-barra { display: none; }
+
+@media (max-width: 45.99em) {
+  .ficha { padding-top: 8px; }
+  .ficha-migas { display: none; }
+  .ficha-grid { gap: 12px; }
+  /* Galería deslizable: se ve un trozo de la siguiente foto */
+  .ficha-galeria { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px;
+    margin: 0 -16px; padding: 0 16px; scrollbar-width: none; }
+  .ficha-galeria::-webkit-scrollbar { display: none; }
+  .ficha-galeria img, .ficha-img-mini { flex: 0 0 86%; width: 86%; height: 36vh; max-height: 330px;
+    object-fit: contain; scroll-snap-align: center; border-radius: 14px; background: #fff; }
+  /* Orden en móvil: título, estrellas, precio, botón, confianza y luego lo demás */
+  .ficha-info { display: flex; flex-direction: column; }
+  .ficha-info > * { order: 20; }
+  .ficha-info > .ficha-gama { order: 1; }
+  .ficha-info > h1 { order: 2; font-size: 1.45rem; margin-bottom: 2px; }
+  .ficha-info > .ficha-estrellas { order: 3; }
+  .ficha-info > .ficha-precio { order: 4; font-size: 1.55rem; margin: 2px 0 8px; }
+  .ficha-info > .sello-lanzamiento { order: 5; }
+  .ficha-info > .ficha-colores { order: 6; margin: 4px 0 10px; }
+  .ficha-info > #ficha-comprar, .ficha-info > button[disabled] { order: 7; }
+  .ficha-info > #avisar { order: 8; }
+  .ficha-info > .ficha-confianza { order: 9; }
+  .ficha-info > .ficha-features { order: 10; margin-top: 4px; }
+  .ficha-info > .ficha-coleccion { display: none; }
+
+  /* Barra de compra fija abajo */
+  .ficha-barra { display: flex; align-items: center; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0;
+    z-index: 140; background: #fffdf8; border-top: 1px solid #e7ded2; box-shadow: 0 -6px 18px rgba(0,0,0,.1);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); transform: translateY(110%); transition: transform .25s; }
+  .ficha-barra.vis { transform: none; }
+  .ficha-barra .fb-txt { flex: 1; min-width: 0; line-height: 1.2; }
+  .ficha-barra .fb-txt strong { display: block; font-size: .82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ficha-barra .fb-precio { font-size: .95rem; color: var(--verde-oscuro); }
+  .ficha-barra .fb-precio s { color: #8a8f7a; font-size: .8rem; margin-right: 3px; }
+  .ficha-barra .btn { flex: 0 0 auto; padding: 11px 16px; font-size: .92rem; }
+  body:has(.ficha-barra.vis) .a11y-btn { bottom: 84px; }
+  body:has(#sv-cookies) .ficha-barra { bottom: 66px; }
+}

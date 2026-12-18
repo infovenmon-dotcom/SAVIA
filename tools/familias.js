@@ -42,7 +42,7 @@ module.exports = [
     meta: 'Jabones artesanales hechos a mano en España por saponificación en frío: rosa mosqueta, lavanda, karité, argán, carbón activo y más. Sin plástico.',
     intro: [
       'Nuestros jabones se hacen a mano en España por saponificación en frío, con aceite de oliva y de coco, en lotes muy pequeños. Es un proceso lento que conserva la glicerina natural del jabón y deja la piel limpia y suave, sin sensación de tirantez.',
-      'Hay uno para cada rutina: de rosa mosqueta, lavanda, karité, argán, aguacate, árbol de té, carbón activo, arroz… Cada pastilla viene sin plástico y la mayoría son veganos (los de leche de cabra y leche de burra, no).',
+      'Hay uno para cada rutina: de rosa mosqueta, lavanda, karité, argán, aguacate, árbol de té, carbón activo, arroz… Cada pastilla viene sin plástico y la mayoría son veganos (los de leche de cabra y de leche y aloe, no).',
     ],
     elegir: [
       'Para un baño relajante antes de dormir, el de lavanda; para un aroma de verano, el de monoï, con flor de tiaré.',

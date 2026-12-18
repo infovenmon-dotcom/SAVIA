@@ -2675,18 +2675,18 @@ window.SAVIA_DATA = {
     },
     {
       "handle": "jabon-leche-burra-aloe",
-      "title": "Jabón Artesanal de Leche de Burra y Aloe",
-      "short": "Jabón artesanal de leche de burra y aloe vera · nutritivo y regenerador · pieles maduras y sensibles",
+      "title": "Jabón Artesanal de Leche y Aloe",
+      "short": "Jabón artesanal de leche y aloe vera · nutritivo y regenerador · pieles maduras y sensibles",
       "features": [
         "Nutre y ayuda a regenerar la piel",
-        "Leche de burra + aloe vera",
+        "Leche + aloe vera",
         "Ideal para pieles maduras y sensibles",
         "No testado en animales (cruelty-free)",
         "Sin plástico · Hecho a mano en España"
       ],
       "tags": [
         "jabon",
-        "leche de burra",
+        "leche",
         "aloe",
         "regenerador",
         "sensible",
@@ -2708,7 +2708,7 @@ window.SAVIA_DATA = {
         "assets/img/products/jabones/jabon-leche-burra-aloe/5-peso.webp"
       ],
       "bullets": [
-        "UN CLÁSICO PREMIUM: la leche de burra, muy valorada en cosmética, es rica en vitaminas y ácidos grasos que nutren y ayudan a mantener la piel joven y elástica.",
+        "UN CLÁSICO PREMIUM: la leche, muy valorada en cosmética, es rica en vitaminas y ácidos grasos que nutren y ayudan a mantener la piel joven y elástica.",
         "CON ALOE VERA: aporta calma e hidratación extra, perfecto para pieles sensibles o que necesitan un mimo.",
         "NUTRE Y REGENERA: cuida especialmente las pieles maduras, secas o delicadas, dejándolas suaves y confortables.",
         "ZERO WASTE · HECHO A MANO: pastilla sólida sin plástico, elaborada artesanalmente en pequeños lotes en España.",
@@ -2716,10 +2716,10 @@ window.SAVIA_DATA = {
       ],
       "exclusiveWeb": true,
       "bestSeller": false,
-      "descripcion": "Jabón artesanal de leche de burra y aloe vera, una combinación premium muy apreciada en cosmética natural. La leche de burra, rica en vitaminas y ácidos grasos, nutre y ayuda a mantener la piel elástica; el aloe vera calma e hidrata. Ideal para pieles maduras, secas o sensibles. Sin plástico.",
+      "descripcion": "Jabón artesanal de leche y aloe vera, una combinación premium muy apreciada en cosmética natural. La leche, rica en vitaminas y ácidos grasos, nutre y ayuda a mantener la piel elástica; el aloe vera calma e hidrata. Ideal para pieles maduras, secas o sensibles. Sin plástico.",
       "indicado": "Para pieles maduras, secas o sensibles que buscan nutrición, calma y un cuidado regenerador.",
       "modoUso": "Aplica sobre la piel húmeda haciendo espuma con las manos o una esponja, masajea suavemente y aclara. Para rostro y cuerpo.",
-      "lema": "El mimo de la leche de burra.",
+      "lema": "El mimo de la leche y el aloe.",
       "specs": {
         "natural": "Ingredientes naturales, hecho a mano",
         "cpnp": "2745586",
@@ -3074,7 +3074,7 @@ window.SAVIA_DATA = {
         "SIN PERFUME NI ADITIVOS: nada que no necesites.",
         "BOLSA KRAFT CON ZIP: se cierra para conservarlas secas.",
         "BAÑO O PIES: para la bañera o para un barreño.",
-        "GUÍA DE REGALO: el QR de la etiqueta lleva a tres rituales de baño, gratis."
+        "GUÍA DE REGALO: el QR de la etiqueta lleva a tres rituales de baño."
       ]
     },
     {
@@ -3107,7 +3107,7 @@ window.SAVIA_DATA = {
       "specs": {
         "peso": "Caja kraft de 33 × 22 × 5 cm",
         "natural": "Jabones artesanos elaborados en frío y sales de Epsom 100 % puras",
-        "fabricacion": "Sales de Epsom 400 g (INCI: Magnesium Sulfate) · Jabón de Karité 100 g · Jabón de Leche de Burra y Aloe 100 g · Jabón de Lavanda 100 g · Jabonera de bambú · Bolsita de sisal · Caja de regalo kraft · Guía digital de rituales de baño (QR en la etiqueta de las sales)"
+        "fabricacion": "Sales de Epsom 400 g (INCI: Magnesium Sulfate) · Jabón de Karité 100 g · Jabón de Leche y Aloe 100 g · Jabón de Lavanda 100 g · Jabonera de bambú · Bolsita de sisal · Caja de regalo kraft · Guía digital de rituales de baño (QR en la etiqueta de las sales)"
       },
       "handle": "set-ritual-calma",
       "title": "Set Ritual de Calma · Sales de Epsom y 3 jabones artesanos",
@@ -3119,10 +3119,10 @@ window.SAVIA_DATA = {
       "image": "assets/img/products/set-ritual-calma/1-principal.webp",
       "lema": "El regalo que siempre acierta.",
       "short": "Sales de Epsom 400 g, 3 jabones artesanos, jabonera de bambú y bolsita de sisal en caja de regalo kraft.",
-      "descripcion": "Todo lo que hace falta para un baño de calma, listo para regalar. Sales de Epsom 100 % puras para el agua caliente, tres jabones artesanos elaborados en frío (karité, leche de burra y aloe, y lavanda), una jabonera de bambú para que duren más y una bolsita de sisal que hace espuma y exfolia con suavidad. Llega en su caja de regalo kraft, sin plástico, y la etiqueta de las sales lleva a nuestra guía digital con rituales de baño paso a paso.",
+      "descripcion": "Todo lo que hace falta para un baño de calma, listo para regalar. Sales de Epsom 100 % puras para el agua caliente, tres jabones artesanos elaborados en frío (karité, leche y aloe, y lavanda), una jabonera de bambú para que duren más y una bolsita de sisal que hace espuma y exfolia con suavidad. Llega en su caja de regalo kraft, sin plástico, y la etiqueta de las sales lleva a nuestra guía digital con rituales de baño paso a paso.",
       "indicado": "Para regalar en Navidad, en un cumpleaños o sin motivo, y para quien se merece un rato solo para sí.",
       "modoUso": "Llena la bañera con agua caliente (37-39 °C) y disuelve unos 215 g de sales bajo el chorro. Lava la piel con el jabón y la bolsita de sisal, sumérgete unos 20 minutos y relájate. Después, deja los jabones sobre la jabonera de bambú para que se sequen y duren más. Las sales también sirven para baños de pies: 2-3 cucharadas en un barreño con agua caliente.",
-      "destacado": "💰 Por separado 41,44 € · ahorras 11,49 € · 🎁 Llega en caja de regalo kraft · 💌 Tarjeta con tu mensaje gratis al pagar · 🚚 Envío gratis",
+      "destacado": "💰 Por separado 41,44 € · ahorras 11,49 € · 🎁 Llega en caja de regalo kraft · 💌 Tarjeta con tu mensaje incluida · 🚚 Envío incluido",
       "precauciones": "Sales: uso tópico, no ingerir. Evita el contacto con los ojos; si ocurre, aclara con abundante agua. No usar sobre heridas o piel irritada. Mantener fuera del alcance de los niños.",
       "guia": {
         "url": "/ritual-de-calma",
@@ -3130,23 +3130,23 @@ window.SAVIA_DATA = {
       },
       "features": [
         "Sales de Epsom 400 g, 100 % puras",
-        "3 jabones artesanos de 100 g: karité, leche de burra y aloe, lavanda",
+        "3 jabones artesanos de 100 g: karité, leche y aloe, lavanda",
         "Jabonera de bambú y bolsita de sisal",
         "Caja de regalo kraft, sin plástico",
         "Guía digital de rituales de baño"
       ],
       "bullets": [
         "TODO EN UNA CAJA: sales de Epsom 400 g, tres jabones artesanos, jabonera de bambú y bolsita de sisal.",
-        "TRES JABONES, TRES FORMAS DE CUIDARTE: karité para la piel seca, leche de burra y aloe para pieles delicadas y lavanda con su aroma floral.",
+        "TRES JABONES, TRES FORMAS DE CUIDARTE: karité para la piel seca, leche y aloe para pieles delicadas y lavanda con su aroma floral.",
         "SALES 100 % PURAS: un solo ingrediente, sulfato de magnesio, sin perfume ni aditivos.",
-        "LISTO PARA REGALAR: caja kraft y, si quieres, una tarjeta con tu mensaje, gratis.",
+        "LISTO PARA REGALAR: caja kraft y, si quieres, una tarjeta con tu mensaje incluida.",
         "SIN PLÁSTICO: jabones sólidos, jabonera de bambú y caja de cartón."
       ],
-      "mensajeRegalo": "¿Es para regalar? Al pagar, escribe unas palabras para quien lo recibe y las incluimos en una tarjeta dentro de la caja. Es gratis.",
+      "mensajeRegalo": "¿Es para regalar? Al pagar, escribe unas palabras para quien lo recibe y las incluimos en una tarjeta dentro de la caja. Va incluida.",
       "galeriaBloque": "Así es tu Ritual de Calma",
       "montaTuyo": {
         "titulo": "¿Prefieres montar el tuyo?",
-        "texto": "Elige 4 productos de toda la gama y paga solo 3: el de menor precio te sale gratis. También llega en caja de regalo y con tu mensaje.",
+        "texto": "Elige 4 productos de toda la gama y paga solo 3: el de menor precio va de regalo. También llega en caja de regalo y con tu mensaje.",
         "boton": "Montar mi ritual de 4 →",
         "url": "/regalo-4x3/",
         "productos": [
@@ -3203,11 +3203,11 @@ window.SAVIA_DATA = {
       "indicado": "Para regalar en Navidad, en Reyes o en un cumpleaños, y para quien quiere probar los jabones de la colección.",
       "modoUso": "Llena la bañera con agua caliente (37-39 °C) y disuelve unos 215 g de sales bajo el chorro. Lava la piel con el jabón y la bolsita de sisal, sumérgete unos 20 minutos y relájate. Después, deja los jabones sobre la jabonera de bambú para que se sequen y duren más. Las sales también sirven para baños de pies: 2-3 cucharadas en un barreño con agua caliente.",
       "precauciones": "Sales: uso tópico, no ingerir. Evita el contacto con los ojos; si ocurre, aclara con abundante agua. No usar sobre heridas o piel irritada. Mantener fuera del alcance de los niños.",
-      "destacado": "💰 Por separado 47,44 € · ahorras 11,45 € · 🎁 Llega en caja de regalo kraft · 💌 Tarjeta con tu mensaje gratis al pagar · 🚚 Envío gratis",
-      "mensajeRegalo": "¿Es para regalar? Al pagar, escribe unas palabras para quien lo recibe y las incluimos en una tarjeta dentro de la caja. Es gratis.",
+      "destacado": "💰 Por separado 47,44 € · ahorras 11,45 € · 🎁 Llega en caja de regalo kraft · 💌 Tarjeta con tu mensaje incluida · 🚚 Envío incluido",
+      "mensajeRegalo": "¿Es para regalar? Al pagar, escribe unas palabras para quien lo recibe y las incluimos en una tarjeta dentro de la caja. Va incluida.",
       "montaTuyo": {
         "titulo": "¿Prefieres montar el tuyo?",
-        "texto": "Elige 4 productos de toda la gama y paga solo 3: el de menor precio te sale gratis. También llega en caja de regalo y con tu mensaje.",
+        "texto": "Elige 4 productos de toda la gama y paga solo 3: el de menor precio va de regalo. También llega en caja de regalo y con tu mensaje.",
         "boton": "Montar mi ritual de 4 →",
         "url": "/regalo-4x3/",
         "productos": [
@@ -3229,7 +3229,7 @@ window.SAVIA_DATA = {
         "LA COLECCIÓN RAÍCES COMPLETA: avena, karité y canela; hibisco, amapola y limón; y planta de tomate, matcha y arcilla verde, en pastillas grandes de 155 g con cordón.",
         "SALES 100 % PURAS: un solo ingrediente, sulfato de magnesio, sin perfume ni aditivos.",
         "PARA QUE DUREN MÁS: jabonera de bambú y bolsita de sisal incluidas.",
-        "LISTO PARA REGALAR: caja kraft y, si quieres, una tarjeta con tu mensaje, gratis.",
+        "LISTO PARA REGALAR: caja kraft y, si quieres, una tarjeta con tu mensaje incluida.",
         "SIN PLÁSTICO: jabones sólidos, jabonera de bambú y caja de cartón."
       ],
       "precioAntes": 47.44
@@ -3277,11 +3277,11 @@ window.SAVIA_DATA = {
       "indicado": "Para regalar en Navidad, en Reyes o en un cumpleaños, y para quien quiere probar los jabones de la colección.",
       "modoUso": "Llena la bañera con agua caliente (37-39 °C) y disuelve unos 215 g de sales bajo el chorro. Lava la piel con el jabón y la bolsita de sisal, sumérgete unos 20 minutos y relájate. Después, deja los jabones sobre la jabonera de bambú para que se sequen y duren más. Las sales también sirven para baños de pies: 2-3 cucharadas en un barreño con agua caliente.",
       "precauciones": "Sales: uso tópico, no ingerir. Evita el contacto con los ojos; si ocurre, aclara con abundante agua. No usar sobre heridas o piel irritada. Mantener fuera del alcance de los niños.",
-      "destacado": "💰 Por separado 47,44 € · ahorras 11,45 € · 🎁 Llega en caja de regalo kraft · 💌 Tarjeta con tu mensaje gratis al pagar · 🚚 Envío gratis",
-      "mensajeRegalo": "¿Es para regalar? Al pagar, escribe unas palabras para quien lo recibe y las incluimos en una tarjeta dentro de la caja. Es gratis.",
+      "destacado": "💰 Por separado 47,44 € · ahorras 11,45 € · 🎁 Llega en caja de regalo kraft · 💌 Tarjeta con tu mensaje incluida · 🚚 Envío incluido",
+      "mensajeRegalo": "¿Es para regalar? Al pagar, escribe unas palabras para quien lo recibe y las incluimos en una tarjeta dentro de la caja. Va incluida.",
       "montaTuyo": {
         "titulo": "¿Prefieres montar el tuyo?",
-        "texto": "Elige 4 productos de toda la gama y paga solo 3: el de menor precio te sale gratis. También llega en caja de regalo y con tu mensaje.",
+        "texto": "Elige 4 productos de toda la gama y paga solo 3: el de menor precio va de regalo. También llega en caja de regalo y con tu mensaje.",
         "boton": "Montar mi ritual de 4 →",
         "url": "/regalo-4x3/",
         "productos": [
@@ -3303,7 +3303,7 @@ window.SAVIA_DATA = {
         "LA COLECCIÓN CAPRICHOS COMPLETA: calabaza, macadamia y especias; melocotón y vino tinto; y malva azul con caramelo de violeta, en pastillas grandes de 155 g con cordón.",
         "SALES 100 % PURAS: un solo ingrediente, sulfato de magnesio, sin perfume ni aditivos.",
         "PARA QUE DUREN MÁS: jabonera de bambú y bolsita de sisal incluidas.",
-        "LISTO PARA REGALAR: caja kraft y, si quieres, una tarjeta con tu mensaje, gratis.",
+        "LISTO PARA REGALAR: caja kraft y, si quieres, una tarjeta con tu mensaje incluida.",
         "SIN PLÁSTICO: jabones sólidos, jabonera de bambú y caja de cartón."
       ],
       "precioAntes": 47.44
