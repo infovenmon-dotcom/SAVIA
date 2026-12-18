@@ -3122,7 +3122,7 @@ window.SAVIA_DATA = {
       "descripcion": "Todo lo que hace falta para un baño de calma, listo para regalar. Sales de Epsom 100 % puras para el agua caliente, tres jabones artesanos elaborados en frío (karité, leche de burra y aloe, y lavanda), una jabonera de bambú para que duren más y una bolsita de sisal que hace espuma y exfolia con suavidad. Llega en su caja de regalo kraft, sin plástico, y la etiqueta de las sales lleva a nuestra guía digital con rituales de baño paso a paso.",
       "indicado": "Para regalar en Navidad, en un cumpleaños o sin motivo, y para quien se merece un rato solo para sí.",
       "modoUso": "Llena la bañera con agua caliente (37-39 °C) y disuelve unos 215 g de sales bajo el chorro. Lava la piel con el jabón y la bolsita de sisal, sumérgete unos 20 minutos y relájate. Después, deja los jabones sobre la jabonera de bambú para que se sequen y duren más. Las sales también sirven para baños de pies: 2-3 cucharadas en un barreño con agua caliente.",
-      "destacado": "🎁 Llega en caja de regalo kraft · 💌 Tarjeta con tu mensaje gratis al pagar · 🚚 Envío gratis",
+      "destacado": "💰 Por separado 41,44 € · ahorras 11,49 € · 🎁 Llega en caja de regalo kraft · 💌 Tarjeta con tu mensaje gratis al pagar · 🚚 Envío gratis",
       "precauciones": "Sales: uso tópico, no ingerir. Evita el contacto con los ojos; si ocurre, aclara con abundante agua. No usar sobre heridas o piel irritada. Mantener fuera del alcance de los niños.",
       "guia": {
         "url": "/ritual-de-calma",
@@ -3157,7 +3157,8 @@ window.SAVIA_DATA = {
           "exfoliante-cafe-coco",
           "acondicionador-coco"
         ]
-      }
+      },
+      "precioAntes": 41.44
     },
     {
       "emoji": "🎁",
@@ -3202,7 +3203,7 @@ window.SAVIA_DATA = {
       "indicado": "Para regalar en Navidad, en Reyes o en un cumpleaños, y para quien quiere probar los jabones de la colección.",
       "modoUso": "Llena la bañera con agua caliente (37-39 °C) y disuelve unos 215 g de sales bajo el chorro. Lava la piel con el jabón y la bolsita de sisal, sumérgete unos 20 minutos y relájate. Después, deja los jabones sobre la jabonera de bambú para que se sequen y duren más. Las sales también sirven para baños de pies: 2-3 cucharadas en un barreño con agua caliente.",
       "precauciones": "Sales: uso tópico, no ingerir. Evita el contacto con los ojos; si ocurre, aclara con abundante agua. No usar sobre heridas o piel irritada. Mantener fuera del alcance de los niños.",
-      "destacado": "🎁 Llega en caja de regalo kraft · 💌 Tarjeta con tu mensaje gratis al pagar · 🚚 Envío gratis",
+      "destacado": "💰 Por separado 47,44 € · ahorras 11,45 € · 🎁 Llega en caja de regalo kraft · 💌 Tarjeta con tu mensaje gratis al pagar · 🚚 Envío gratis",
       "mensajeRegalo": "¿Es para regalar? Al pagar, escribe unas palabras para quien lo recibe y las incluimos en una tarjeta dentro de la caja. Es gratis.",
       "montaTuyo": {
         "titulo": "¿Prefieres montar el tuyo?",
@@ -3230,7 +3231,8 @@ window.SAVIA_DATA = {
         "PARA QUE DUREN MÁS: jabonera de bambú y bolsita de sisal incluidas.",
         "LISTO PARA REGALAR: caja kraft y, si quieres, una tarjeta con tu mensaje, gratis.",
         "SIN PLÁSTICO: jabones sólidos, jabonera de bambú y caja de cartón."
-      ]
+      ],
+      "precioAntes": 47.44
     },
     {
       "emoji": "🎁",
@@ -3275,7 +3277,7 @@ window.SAVIA_DATA = {
       "indicado": "Para regalar en Navidad, en Reyes o en un cumpleaños, y para quien quiere probar los jabones de la colección.",
       "modoUso": "Llena la bañera con agua caliente (37-39 °C) y disuelve unos 215 g de sales bajo el chorro. Lava la piel con el jabón y la bolsita de sisal, sumérgete unos 20 minutos y relájate. Después, deja los jabones sobre la jabonera de bambú para que se sequen y duren más. Las sales también sirven para baños de pies: 2-3 cucharadas en un barreño con agua caliente.",
       "precauciones": "Sales: uso tópico, no ingerir. Evita el contacto con los ojos; si ocurre, aclara con abundante agua. No usar sobre heridas o piel irritada. Mantener fuera del alcance de los niños.",
-      "destacado": "🎁 Llega en caja de regalo kraft · 💌 Tarjeta con tu mensaje gratis al pagar · 🚚 Envío gratis",
+      "destacado": "💰 Por separado 47,44 € · ahorras 11,45 € · 🎁 Llega en caja de regalo kraft · 💌 Tarjeta con tu mensaje gratis al pagar · 🚚 Envío gratis",
       "mensajeRegalo": "¿Es para regalar? Al pagar, escribe unas palabras para quien lo recibe y las incluimos en una tarjeta dentro de la caja. Es gratis.",
       "montaTuyo": {
         "titulo": "¿Prefieres montar el tuyo?",
@@ -3303,7 +3305,8 @@ window.SAVIA_DATA = {
         "PARA QUE DUREN MÁS: jabonera de bambú y bolsita de sisal incluidas.",
         "LISTO PARA REGALAR: caja kraft y, si quieres, una tarjeta con tu mensaje, gratis.",
         "SIN PLÁSTICO: jabones sólidos, jabonera de bambú y caja de cartón."
-      ]
+      ],
+      "precioAntes": 47.44
     },
     {
       "emoji": "👜",

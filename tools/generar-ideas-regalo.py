@@ -34,7 +34,7 @@ def tarjeta_set(h, nombre, txt):
     <h3><a href="/producto/{h}/">{e(nombre)}</a></h3>
     <p>{e(txt)}</p>
     <ul>{lis}</ul>
-    <div class="ir-pp"><b>{eur(p['price'])}</b><span>Envío gratis · caja de regalo</span></div>
+    <div class="ir-pp">{('<s>'+eur(p['precioAntes'])+'</s> ') if p.get('precioAntes') else ''}<b>{eur(p['price'])}</b><span>{('Ahorras '+eur(p['precioAntes']-p['price'])+' frente a comprarlo por separado') if p.get('precioAntes') else 'Envío gratis · caja de regalo'}</span></div>
     <div class="ir-btns"><button class="btn btn-primario" onclick="Carrito.añadir('{h}',1);abrirCarrito()">Añadir el set</button><a class="ir-link" href="/producto/{h}/">Ver el set →</a></div>
   </div>
 </article>'''
