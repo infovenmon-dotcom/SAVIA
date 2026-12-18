@@ -709,7 +709,7 @@ ${PIE.replace('<script src="/assets/js/menu.js', `<script src="/assets/js/ritual
 /* --- sitemap: paginas fijas + una por producto --- */
 const FIJAS = ['/', '/tienda.html', '/envios.html', '/devoluciones.html',
   '/condiciones-venta.html', '/aviso-legal.html', '/privacidad.html', '/accesibilidad.html',
-  '/ritual-de-calma', '/rituales/', '/encuentra-tu-ritual/'];
+  '/ritual-de-calma', '/rituales/', '/encuentra-tu-ritual/', '/ideas-regalo/'];
 const hoy = new Date().toISOString().slice(0, 10);
 const urls = [
   ...FIJAS.map(u => ({ loc: SITIO + u, pri: u === '/' ? '1.0' : '0.6' })),

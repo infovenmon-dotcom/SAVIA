@@ -69,6 +69,7 @@ const GRUPOS = [
       L('Guía Ritual de Calma', '/ritual-de-calma'),
     ]),
     C('Para regalar', [
+      L('🎁 Ideas para regalar', '/ideas-regalo/'),
       L('Accesorios', '/accesorios-zero-waste/'),
       L('Neceseres', '/producto/neceser-rosa/'),
     ]),
