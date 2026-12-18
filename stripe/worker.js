@@ -3331,8 +3331,60 @@ function construirCorreoMazapan(unsub, ctx) {
   return { subject: '✨ Edición limitada: jabón de mazapán, solo esta Navidad', html };
 }
 
+/* Último aviso (domingo 20/12): historia del cliente («¿otra taza?») y los sets
+   como salida. Sustituye al dúo cacao/karité. Sin «gratis»: «envío incluido». */
+function construirCorreoUltimoAviso(unsub, ctx) {
+  const utm = 'utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=navidad-ultimo-aviso';
+  const prods = (ctx && ctx.prods) || [];
+  const P = (h, t, pr, an) => prods.find(x => x.handle === h) || { handle: h, title: t, price: pr, precioAntes: an };
+  const ficha = (h, c) => `${NL_SITE}/producto/${h}/?${utm}&amp;utm_content=${c}`;
+  const precio = p => (p.precioAntes ? `<span style="color:#999;text-decoration:line-through">${nlEur(p.precioAntes)}</span> ` : '') + `<strong style="color:#1D6B50;font-size:18px">${nlEur(p.price)}</strong>`;
+  const ritual = P('set-ritual-calma', 'Set Ritual de Calma', 29.95, 41.44);
+  const raices = P('set-raices', 'Kit Raíces', 35.99, 47.44);
+  const caprichos = P('set-caprichos', 'Kit Caprichos', 35.99, 47.44);
+  const mini = (p, img, para, txt, c) =>
+    `<td width="50%" valign="top" style="padding:0 6px">` +
+    `<a href="${ficha(p.handle, c)}" style="display:block;text-decoration:none;color:#333;border:1px solid #e7ded2;border-radius:14px;overflow:hidden;background:#fff">` +
+    `<img src="${NL_SITE}/assets/img/products/${img}" alt="${_escHtml(p.title)}" width="268" style="width:100%;height:auto;display:block">` +
+    `<div style="padding:12px 12px 14px"><div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#B07A2E;font-weight:700">${para}</div>` +
+    `<div style="font-family:Georgia,serif;font-size:17px;color:#2f3d22;margin:3px 0 4px">${_escHtml(p.title.split(' · ')[0])}</div>` +
+    `<div style="font-size:13px;color:#555;margin:0 0 6px">${txt}</div><div>${precio(p)}</div></div></a></td>`;
+  const html =
+    `<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:560px;margin:0 auto;color:#333;line-height:1.6">` +
+    `<div style="text-align:center;padding:18px 0 6px"><img src="${NL_SITE}/assets/img/logo-negro.png" alt="Savia de Alma" width="90" style="width:90px;height:auto"></div>` +
+    `<div style="background:#7a1f1f;color:#fff;text-align:center;padding:12px 14px;border-radius:12px;font-size:15px;font-weight:600">🎄 Último aviso: pide hasta <strong>mañana lunes 21</strong> y llega para Navidad</div>` +
+    `<h1 style="text-align:center;font-family:Georgia,serif;font-weight:400;color:#2f3d22;font-size:30px;line-height:1.2;margin:22px 0 14px">¿Otra taza este año?</h1>` +
+    `<p>Cada diciembre pasa lo mismo. Llega la cena, alguien abre tu regalo, sonríe y dice «qué mono». Y tú sabes que esa taza va a acabar en el fondo del armario, con las tres del año pasado.</p>` +
+    `<p>No es que regales mal. Es que te quedas sin ideas para alguien que ya lo tiene todo.</p>` +
+    `<p>Por eso este año te proponemos regalos que no se quedan en la estantería: <strong>se usan</strong>. Media hora de baño sin móvil. Una ducha que huele distinto cada mañana. Y como se gastan, cada vez que los usan se acuerdan de quién se los regaló.</p>` +
+    `<div style="border:1px solid #e7ded2;border-radius:14px;overflow:hidden;margin:18px 0 16px;background:#fff">` +
+    `<a href="${ficha(ritual.handle, 'ritual-foto')}" style="display:block;text-decoration:none"><img src="${NL_SITE}/assets/img/products/set-ritual-calma.jpg" alt="${_escHtml(ritual.title)}" width="560" style="width:100%;max-width:560px;height:auto;display:block"></a>` +
+    `<div style="padding:16px 18px 18px">` +
+    `<div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#B07A2E;font-weight:700">Para quien nunca se para</div>` +
+    `<div style="font-family:Georgia,serif;font-size:22px;color:#2f3d22;margin:4px 0 6px">Ritual de Calma</div>` +
+    `<p style="margin:0 0 10px;font-size:14px">Sales de Epsom de 400 g, tres jabones artesanos (karité, leche y aloe, y lavanda), jabonera de bambú y bolsita de sisal. Todo en su caja kraft, con la guía de rituales de baño.</p>` +
+    `<div style="font-size:15px">${precio(ritual)}</div>` +
+    `<p style="margin:16px 0 0;text-align:center"><a href="${ficha(ritual.handle, 'ritual-boton')}" style="display:inline-block;background:#1D6B50;color:#fff;padding:13px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:16px">Quiero el Ritual de Calma</a></p>` +
+    `</div></div>` +
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 18px"><tr>` +
+    mini(raices, 'set-raices.jpg', 'Para quien lo quiere natural', 'Los tres jabones grandes de la colección Raíces, con sales de Epsom.', 'raices') +
+    mini(caprichos, 'set-caprichos.jpg', 'Para quien se lo merece todo', 'Los tres jabones grandes de la colección Caprichos, con sales de Epsom.', 'caprichos') +
+    `</tr></table>` +
+    `<div style="border:2px solid #E0B83A;background:#fffaf0;border-radius:14px;padding:16px 18px;margin:0 0 18px;text-align:center">` +
+    `<div style="font-weight:700;color:#2f3d22">¿Lo conoces mejor que nadie? Monta tú su caja</div>` +
+    `<p style="margin:6px 0 8px;font-size:14px">Elige 4 productos de toda la tienda y pagas solo 3.</p>` +
+    `<a href="${NL_SITE}/?${utm}&amp;utm_content=caja#crea-tu-caja" style="color:#1D6B50;font-weight:700;text-decoration:none">Montar mi caja →</a></div>` +
+    `<div style="background:#eef3e6;border-radius:14px;padding:14px 18px;margin:0 0 20px;font-size:14px">` +
+    `🎁 Llega en <strong>caja de regalo</strong> y, si quieres, con <strong>tu mensaje en una tarjeta</strong> dentro (al pagar, marca «¿Es para regalar?»).<br>` +
+    `🚚 Envío incluido desde 20 €. <strong>Pide hasta mañana lunes 21</strong> y lo tienes antes de Nochebuena.</div>` +
+    `<p style="color:#1D6B50;font-weight:600;margin-top:24px">Que este año no haya taza 💚<br>Savia de Alma</p>` +
+    `<hr style="border:none;border-top:1px solid #eee"><p style="color:#aaa;font-size:12px">Recibes este correo porque estás suscrito a la newsletter de Savia de Alma. <a href="${unsub}" style="color:#aaa">Darme de baja</a>.</p></div>`;
+  return { subject: '¿Otra taza este año? 🎄 (último aviso: hasta mañana)', html };
+}
+
 function construirCorreoNavidad(tipo, unsub, ctx) {
   if (tipo === 'nav-mazapan') return construirCorreoMazapan(unsub, ctx);
+  if (tipo === 'nav-duo-3') return construirCorreoUltimoAviso(unsub, ctx);
   const d = NAV_DUOS[tipo] || NAV_DUOS['nav-duo-1'];
   const utm = `utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=navidad-${tipo}`;
   const prods = (ctx && ctx.prods) || [];
