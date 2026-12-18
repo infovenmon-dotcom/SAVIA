@@ -118,7 +118,8 @@ $('#kitsGrid').addEventListener('click',e=>{const b=e.target.closest('[data-kit]
   else if(k){if(sel.length>=4){toast('Tu caja ya tiene 4: quita uno para cambiarlo');return}sel.push(k.dataset.pk);draw()}
   else if(r){sel.splice(+r.dataset.rm,1);draw()}
   else if(e.target.closest('.diy-add')&&sel.length===4){sel.forEach(h=>addCart(h,1,true));sel.length=0;draw();openCart()}});
- draw()})();
+ draw();
+ const ir=()=>{if(location.hash==='#crea-tu-caja'){D.classList.add('in','on','vis');[0,400,1200].forEach(t=>setTimeout(()=>D.scrollIntoView({block:'start'}),t))}};ir();addEventListener('hashchange',ir);addEventListener('load',ir)})();
 
 /* ---------- opiniones ---------- */
 const pick=allRv.filter(r=>r.t.length>50&&r.t.length<230&&/[áéíóúñ]/i.test(r.t)).sort((a,b)=>b.t.length-a.t.length).slice(0,9);
