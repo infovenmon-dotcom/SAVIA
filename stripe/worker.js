@@ -1684,6 +1684,15 @@ async function manejarEtiquetaCTT(request, env, cors) {
     try { etiqueta = await getEtiquetaCTT(rec.tracking, env); } catch (e) { console.error('label (reimprimir):', e); }
     return jsonResp({ ok: true, yaExistia: true, tracking: rec.tracking, pdfBase64: etiqueta.pdfBase64, thermal: etiqueta.thermal, avisado: false }, 200, cors);
   }
+  // Corrección de dirección/email desde el panel antes de crear el envío
+  // (p. ej. el cliente escribió dos direcciones en el mismo campo).
+  if (body.cambios && typeof body.cambios === 'object') {
+    rec.envio = rec.envio || {};
+    for (const k of ['line1', 'line2', 'cp', 'ciudad', 'email', 'telefono', 'nombre']) {
+      if (typeof body.cambios[k] === 'string') rec.envio[k] = body.cambios[k].trim().slice(0, 120);
+    }
+    rec.envioCorregido = new Date().toISOString();
+  }
   // Candado de 2 min para que dos clics seguidos no creen dos envíos.
   const candado = 'ctt:creando:' + clave;
   if (await env.SAVIA_KV.get(candado)) return jsonResp({ error: 'en_curso', detalle: 'Ya se está creando el envío de este pedido; espera unos segundos y recarga la lista.' }, 409, cors);
