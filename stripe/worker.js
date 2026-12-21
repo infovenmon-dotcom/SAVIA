@@ -3391,6 +3391,62 @@ function construirCorreoUltimoAviso(unsub, ctx) {
   return { subject: '¿Otra taza este año? 🎄 (último aviso: hasta mañana)', html };
 }
 
+/* Última hora (lunes 21/12 noche) para los suscriptores nuevos que aún no han
+   comprado: pide esta noche o mañana antes de las 10:00 y llega para Navidad.
+   Mismo estilo que el último aviso. Sin «gratis»: «envío incluido». */
+function construirCorreoUltimaHora(unsub, ctx) {
+  const utm = 'utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=navidad-ultima-hora';
+  const prods = (ctx && ctx.prods) || [];
+  const P = (h, t, pr, an) => prods.find(x => x.handle === h) || { handle: h, title: t, price: pr, precioAntes: an };
+  const ficha = (h, c) => `${NL_SITE}/producto/${h}/?${utm}&amp;utm_content=${c}`;
+  const precio = p => (p.precioAntes ? `<span style="color:#999;text-decoration:line-through">${nlEur(p.precioAntes)}</span> ` : '') + `<strong style="color:#1D6B50;font-size:18px">${nlEur(p.price)}</strong>`;
+  const ritual = P('set-ritual-calma', 'Set Ritual de Calma', 29.95, 41.44);
+  const raices = P('set-raices', 'Kit Raíces', 35.99, 47.44);
+  const caprichos = P('set-caprichos', 'Kit Caprichos', 35.99, 47.44);
+  const mini = (p, img, para, txt, c) =>
+    `<td width="50%" valign="top" style="padding:0 6px">` +
+    `<a href="${ficha(p.handle, c)}" style="display:block;text-decoration:none;color:#333;border:1px solid #e7ded2;border-radius:14px;overflow:hidden;background:#fff">` +
+    `<img src="${NL_SITE}/assets/img/products/${img}" alt="${_escHtml(p.title)}" width="268" style="width:100%;height:auto;display:block">` +
+    `<div style="padding:12px 12px 14px"><div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#B07A2E;font-weight:700">${para}</div>` +
+    `<div style="font-family:Georgia,serif;font-size:17px;color:#2f3d22;margin:3px 0 4px">${_escHtml(p.title.split(' · ')[0])}</div>` +
+    `<div style="font-size:13px;color:#555;margin:0 0 6px">${txt}</div><div>${precio(p)}</div></div></a></td>`;
+  const html =
+    `<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:560px;margin:0 auto;color:#333;line-height:1.6">` +
+    `<div style="text-align:center;padding:18px 0 6px"><img src="${NL_SITE}/assets/img/logo-negro.png" alt="Savia de Alma" width="90" style="width:90px;height:auto"></div>` +
+    `<div style="background:#7a1f1f;color:#fff;text-align:center;padding:12px 14px;border-radius:12px;font-size:15px;font-weight:600">⏰ Pide esta noche o <strong>mañana antes de las 10:00</strong> y llega para Navidad</div>` +
+    `<h1 style="text-align:center;font-family:Georgia,serif;font-weight:400;color:#2f3d22;font-size:30px;line-height:1.2;margin:22px 0 14px">Aún llegas a tiempo</h1>` +
+    `<p>Hace unos días te apuntaste en Savia de Alma y queríamos avisarte antes de que fuera tarde.</p>` +
+    `<p>Si haces tu pedido <strong>esta noche o mañana antes de las 10:00</strong>, sale mañana mismo y lo tienes <strong>antes de Navidad</strong>. Y no tienes que envolver nada: va en su caja de regalo, con tu mensaje en una tarjeta.</p>` +
+    `<div style="border:2px dashed #1D6B50;background:#eef3e6;border-radius:14px;padding:14px 18px;margin:18px 0;text-align:center">` +
+    `<div style="font-size:12px;letter-spacing:2px;color:#1D6B50;font-weight:800">TU REGALO DE BIENVENIDA</div>` +
+    `<div style="font-family:Georgia,serif;font-size:24px;color:#2f3d22;margin:4px 0">10 % con el código <strong>REGALATE10</strong></div>` +
+    `<div style="font-size:13px;color:#555">Escríbelo en el carrito antes de pagar.</div></div>` +
+    `<div style="border:1px solid #e7ded2;border-radius:14px;overflow:hidden;margin:18px 0 16px;background:#fff">` +
+    `<a href="${ficha(ritual.handle, 'ritual-foto')}" style="display:block;text-decoration:none"><img src="${NL_SITE}/assets/img/products/set-ritual-calma.jpg" alt="${_escHtml(ritual.title)}" width="560" style="width:100%;max-width:560px;height:auto;display:block"></a>` +
+    `<div style="padding:16px 18px 18px">` +
+    `<div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#B07A2E;font-weight:700">Para quien nunca se para</div>` +
+    `<div style="font-family:Georgia,serif;font-size:22px;color:#2f3d22;margin:4px 0 6px">Ritual de Calma</div>` +
+    `<p style="margin:0 0 10px;font-size:14px">Sales de Epsom de 400 g, tres jabones artesanos (karité, leche y aloe, y lavanda), jabonera de bambú y bolsita de sisal. Todo en su caja kraft, con la guía de rituales de baño.</p>` +
+    `<div style="font-size:15px">${precio(ritual)}</div>` +
+    `<p style="margin:16px 0 0;text-align:center"><a href="${ficha(ritual.handle, 'ritual-boton')}" style="display:inline-block;background:#1D6B50;color:#fff;padding:13px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:16px">Quiero el Ritual de Calma</a></p>` +
+    `</div></div>` +
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 18px"><tr>` +
+    mini(raices, 'set-raices.jpg', 'Para quien lo quiere natural', 'Los tres jabones grandes de la colección Raíces, con sales de Epsom.', 'raices') +
+    mini(caprichos, 'set-caprichos.jpg', 'Para quien se lo merece todo', 'Los tres jabones grandes de la colección Caprichos, con sales de Epsom.', 'caprichos') +
+    `</tr></table>` +
+    `<div style="border:2px solid #E0B83A;background:#fffaf0;border-radius:14px;padding:16px 18px;margin:0 0 18px;text-align:center">` +
+    `<div style="font-weight:700;color:#2f3d22">¿Lo conoces mejor que nadie? Monta tú su caja</div>` +
+    `<p style="margin:6px 0 8px;font-size:14px">Elige 4 productos de toda la tienda y pagas solo 3.</p>` +
+    `<a href="${NL_SITE}/?${utm}&amp;utm_content=caja#crea-tu-caja" style="color:#1D6B50;font-weight:700;text-decoration:none">Montar mi caja →</a></div>` +
+    `<div style="background:#eef3e6;border-radius:14px;padding:14px 18px;margin:0 0 20px;font-size:14px">` +
+    `🎁 Llega en <strong>caja de regalo</strong> y, si quieres, con <strong>tu mensaje en una tarjeta</strong> dentro (al pagar, marca «¿Es para regalar?»).<br>` +
+    `🚚 Envío incluido desde 20 €. <strong>Pide antes de mañana a las 10:00</strong> y lo tienes antes de Nochebuena.</div>` +
+    `<p style="margin:22px 0 8px;text-align:center"><a href="${NL_SITE}/ideas-regalo/?${utm}&amp;utm_content=boton" style="display:inline-block;background:#1D6B50;color:#fff;padding:14px 26px;border-radius:8px;text-decoration:none;font-weight:700;font-size:16px">Ver ideas para regalar</a></p>` +
+    `<p style="color:#1D6B50;font-weight:600;margin-top:24px">Un abrazo 💚<br>Savia de Alma</p>` +
+    `<hr style="border:none;border-top:1px solid #eee"><p style="color:#aaa;font-size:12px">Recibes este correo porque te apuntaste en saviadealma.com. <a href="${unsub}" style="color:#aaa">Darme de baja</a>.</p></div>`;
+  return { subject: '⏰ Aún llega para Navidad: pide antes de mañana a las 10:00', html };
+}
+
 function construirCorreoNavidad(tipo, unsub, ctx) {
   if (tipo === 'nav-mazapan') return construirCorreoMazapan(unsub, ctx);
   if (tipo === 'nav-duo-3') return construirCorreoUltimoAviso(unsub, ctx);
@@ -3491,6 +3547,20 @@ async function manejarNewsletter(request, env, cors) {
       res.push({ tipo, ok: !!(r && r.ok) });
     }
     return jsonResp({ ok: res.every(x => x.ok), res }, 200, cors);
+  }
+  if (accion === 'ultima_hora') {
+    // Prueba (body.to) o envío a una tanda de hasta 15 emails (body.emails). Salta bajas.
+    const lista = body.to ? [String(body.to).toLowerCase()] : (Array.isArray(body.emails) ? body.emails : []).map(e => String(e).trim().toLowerCase()).filter(e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)).slice(0, 15);
+    const ctx = { prods: await cargarCatalogoCompleto(env.PRODUCTS_URL) };
+    const res = [];
+    for (const to of lista) {
+      if (!body.to && env.SAVIA_KV && await env.SAVIA_KV.get('unsub:' + to)) { res.push({ to, ok: false, motivo: 'baja' }); continue; }
+      const token = await nlToken(to, env);
+      const { subject, html } = construirCorreoUltimaHora(nlWorker(env) + '/unsubscribe?e=' + encodeURIComponent(to) + '&amp;t=' + token, ctx);
+      const r = await enviarEmail(env, { to, subject: (body.to ? '[PRUEBA] ' : '') + subject, html, replyTo: env.ORDER_EMAIL_TO || undefined, fromName: 'Savia de Alma' });
+      res.push({ to, ok: !!(r && r.ok) });
+    }
+    return jsonResp({ ok: true, enviados: res.filter(x => x.ok).length, res }, 200, cors);
   }
   if (accion === 'prueba_colecciones') {
     const to = body.to || env.ORDER_EMAIL_TO;
