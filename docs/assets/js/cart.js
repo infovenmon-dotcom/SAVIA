@@ -8,7 +8,7 @@
    =========================================================================== */
 
 const ENVIO_GRATIS_DESDE = 20;
-const ENVIO_TOLERANCIA = 0.10; // se queda corto por <=0,10 € tras el 4x3 -> asumimos la diferencia y damos envío gratis
+const ENVIO_TOLERANCIA = 0.10; // se queda corto por <=0,10 € tras el 4x3 -> asumimos la diferencia y damos envío incluido
 const ENVIO_PENINSULA = 3.95;
 const ENVIO_BALEARES = 6;
 const GRUPO_GRATIS = 4; // 4x3: por cada 4 unidades, la mas barata es gratis
@@ -311,13 +311,13 @@ const Carrito = {
       else envio = ENVIO_BALEARES;
     } else {
       // Península, o sin CP todavía (se muestra la estimación peninsular).
-      // Tolerancia: si tras el 4x3 se queda corto por <=0,10 €, envío gratis igual.
+      // Tolerancia: si tras el 4x3 se queda corto por <=0,10 €, envío incluido igual.
       if (subtotalConPromo >= ENVIO_GRATIS_DESDE - ENVIO_TOLERANCIA) { envio = 0; envioGratis = true; }
       else envio = ENVIO_PENINSULA;
     }
 
     // Código de descuento: SOLO sobre los productos (subtotal con 4x3), nunca
-    // sobre el envío. El envío gratis ya se decidió arriba, antes del código.
+    // sobre el envío. El envío incluido ya se decidió arriba, antes del código.
     let descuentoCodigo = 0;
     // Durante la campaña (Black Friday) los códigos no se acumulan.
     if (this.codigo && unidades > 0 && !_campana()) {
@@ -370,7 +370,7 @@ const Carrito = {
 window.Carrito = Carrito;
 
 /* Barra de estado de promociones en la propia pagina de compra (mientras
-   navegas), con el progreso hacia el regalo (1 por cada 4) y al envio gratis. */
+   navegas), con el progreso hacia el regalo (1 por cada 4) y al envio incluido. */
 function actualizarBarraPromo(c) {
   const bar = document.getElementById('barra-promo');
   if (!bar) return;
@@ -392,7 +392,7 @@ function actualizarBarraPromo(c) {
 let _avisoTimer = null;
 /* Un solo aviso a la vez: el nuevo sustituye al anterior en vez de apilarse.
    Anadiendo tres productos seguidos salian cuatro mensajes amontonados (uno
-   por producto mas el de envio gratis) que tapaban el carrito entero en un
+   por producto mas el de envio incluido) que tapaban el carrito entero en un
    movil pequeno. Al reemplazarlo se repite ademas la animacion de entrada,
    asi que el mensaje nuevo se nota igual. */
 function mostrarAvisoFlotante(msg) {

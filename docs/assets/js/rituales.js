@@ -198,7 +198,7 @@
     var t = totales(elegidos(cont, rid));
     card.querySelector('.ritual-precio').innerHTML =
       '<s>' + eur(t.total) + '</s> <strong>' + eur(t.pagas) + '</strong>' +
-      '<span>' + ((typeof campanaActiva === 'function' && campanaActiva()) ? '🖤 Black Friday −20 % y con el 4×3' : 'Con el 4×3') + ', el de menor precio (' + eur(t.gratis) + ') te sale gratis</span>';
+      '<span>' + ((typeof campanaActiva === 'function' && campanaActiva()) ? '🖤 Black Friday −20 % y con el 4×3' : 'Con el 4×3') + ', el de menor precio (' + eur(t.gratis) + ') va de regalo</span>';
   }
 
   /* ---------- Pagina /encuentra-tu-ritual/ ---------- */

@@ -3,9 +3,9 @@
    primeros en "champú sólido". Sin promesas médicas nuevas: tipo de piel o
    cabello, aroma y formato. La descripción cierra con el 4×3 y el envío.
    Si un producto no está aquí, el generador usa su título y su "short". */
-const CIERRE = 'Vegano, hecho a mano en España. 4×3 y envío gratis desde 20 €.';
-const CIERRE_NOV = 'Hecho a mano en España. 4×3 y envío gratis desde 20 €.';
-const CIERRE_ACC = 'Envío gratis desde 20 €.';
+const CIERRE = 'Vegano, hecho a mano en España. 4×3 y envío incluido desde 20 €.';
+const CIERRE_NOV = 'Hecho a mano en España. 4×3 y envío incluido desde 20 €.';
+const CIERRE_ACC = 'Envío incluido desde 20 €.';
 
 const SEO = {
   // ---------- Champús ----------

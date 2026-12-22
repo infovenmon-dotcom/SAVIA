@@ -665,7 +665,7 @@ ${CABECERA}
     <div id="${contId}" class="ritual-cont">
 ${sinJs}
     </div>
-    <p class="ritual-legal">En cada grupo de 4 productos, el de menor precio es gratis. Se aplica solo en el carrito. Envío gratis desde 20 €. <a href="/condiciones-venta.html">Condiciones</a>.</p>
+    <p class="ritual-legal">En cada grupo de 4 productos, el de menor precio va de regalo. Se aplica solo en el carrito. Envío incluido desde 20 €. <a href="/condiciones-venta.html">Condiciones</a>.</p>
   </main>
 
 ${PIE.replace('<script src="/assets/js/menu.js', `<script src="/assets/js/rituales.js?v=${V}"></script>\n  <script src="/assets/js/menu.js`)}
@@ -688,12 +688,12 @@ ${PIE.replace('<script src="/assets/js/menu.js', `<script src="/assets/js/ritual
   fs.writeFileSync(path.join(RAIZ, 'rituales', 'index.html'), paginaRitual({
     ruta: 'rituales',
     titulo: 'Rituales de cosmética sólida · Packs de 4 con el 4×3',
-    meta: 'Rituales de 4 productos de cosmética sólida hecha a mano en España. Elige uno, cambia lo que quieras y el de menor precio te sale gratis.',
+    meta: 'Rituales de 4 productos de cosmética sólida hecha a mano en España. Elige uno, cambia lo que quieras y el de menor precio va de regalo.',
     h1: 'Rituales de 4',
     intro: [
       'Cuidas de todo el mundo. ¿Y de ti, cuándo? Hemos juntado cuatro productos que se entienden bien entre ellos para que no tengas que pensarlo.',
-      'Cambia cualquiera por otro de su misma familia: el precio se recalcula al momento y, con el 4×3, <strong>el de menor precio te sale gratis</strong>.',
-      '🎁 ¿Es para regalar? Llega en caja de regalo y, al pagar, puedes añadir <strong>una tarjeta con tu mensaje, gratis</strong>.',
+      'Cambia cualquiera por otro de su misma familia: el precio se recalcula al momento y, con el 4×3, <strong>el de menor precio va de regalo</strong>.',
+      '🎁 ¿Es para regalar? Llega en caja de regalo y, al pagar, puedes añadir <strong>una tarjeta con tu mensaje, incluida</strong>.',
     ],
     contId: 'rituales-lista',
     sinJs: sinJsRituales,

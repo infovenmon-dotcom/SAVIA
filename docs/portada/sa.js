@@ -78,7 +78,7 @@ function quiz(){const key=QS.length===0?'start':QS.length===1?QS[0]:(QS[0]==='ha
  else{let hs=[...R[QS[1]]];
   if(QS[0]==='hair'){const champ=hs.filter(h=>h.startsWith('champu'));const acond=hs.find(h=>h.startsWith('acond'))||(QS[1]==='h:rizo'?'acondicionador-almendra':'acondicionador-coco');hs=QS[2]==='c:si'?[champ[0],acond]:[champ[0]];if(champ[1]&&QS[2]==='c:no')hs.push(champ[1])}
   hs=[...new Set(hs)];if(!hs.includes('jabonera-bambu'))hs.push('jabonera-bambu');
-  const L=hs.map(h=>BY[h]);$('#quiz').innerHTML=`<div class="qstep">${'<i class="on"></i>'.repeat(total)}</div><h3>Tu ritual</h3><p class="lead" style="margin:0 0 .4rem">Te recomendamos esto. Añade uno más y con el 4×3 el más barato te sale gratis.</p><div class="qres grid">${L.map(card).join('')}</div><button class="btn" id="qall">Añadir todo al carrito</button> <button class="qback" id="qre">Repetir el test</button>`;
+  const L=hs.map(h=>BY[h]);$('#quiz').innerHTML=`<div class="qstep">${'<i class="on"></i>'.repeat(total)}</div><h3>Tu ritual</h3><p class="lead" style="margin:0 0 .4rem">Te recomendamos esto. Añade uno más y con el 4×3 el más barato va de regalo.</p><div class="qres grid">${L.map(card).join('')}</div><button class="btn" id="qall">Añadir todo al carrito</button> <button class="qback" id="qre">Repetir el test</button>`;
   $('#qall').onclick=()=>{hs.forEach(h=>addCart(h,1,true));openCart()};$('#qre').onclick=()=>{QS=[];quiz()}}
  const bk=$('#qback');if(bk)bk.onclick=()=>{QS.pop();quiz()}}
 $('#quiz').addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;QS.push(o.dataset.q);quiz();$('#test').scrollIntoView({behavior:'smooth'})});
@@ -93,7 +93,7 @@ const KITS=[['Ritual de Calma','La caja de regalo lista para un baño de descone
 const KV=KITS.filter(k=>k[2].every(h=>BY[h]));
 $('#kitsGrid').innerHTML=KV.map((k,i)=>{const L=k[2].map(h=>BY[h]),s=L.reduce((a,p)=>a+p.pr,0),m=Math.min(...L.map(p=>p.pr));
  if(k[3]){const P=L[0];return `<div class="kit reveal"><div class="imgs">${P.img.slice(0,4).map(u=>`<img src="${u}" alt="${esc(P.t)}" loading="lazy">`).join('')}</div><h3>${k[0]}</h3><p>${k[1]}</p><ul>${k[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
- <div class="pp">${P.antes?`<s>${eur(P.antes)}</s>`:''}<b>${eur(P.pr)}</b><span class="save">${P.antes?`Ahorras ${eur(P.antes-P.pr)} · envío gratis`:'Envío gratis · incluye tu mensaje'}</span></div>${P.ok?`<button class="btn" data-kit="${i}">Añadir el set</button>`:`<a class="btn btn-o" href="/producto/${P.h}/#avisar" data-open="${P.h}">${P.prox?'Próximamente · Avísame':'Agotado · Avísame'}</a>`} <a class="qback" href="/producto/${P.h}/" data-open="${P.h}">Ver el set</a></div>`}
+ <div class="pp">${P.antes?`<s>${eur(P.antes)}</s>`:''}<b>${eur(P.pr)}</b><span class="save">${P.antes?`Ahorras ${eur(P.antes-P.pr)} · envío incluido`:'Envío incluido · incluye tu mensaje'}</span></div>${P.ok?`<button class="btn" data-kit="${i}">Añadir el set</button>`:`<a class="btn btn-o" href="/producto/${P.h}/#avisar" data-open="${P.h}">${P.prox?'Próximamente · Avísame':'Agotado · Avísame'}</a>`} <a class="qback" href="/producto/${P.h}/" data-open="${P.h}">Ver el set</a></div>`}
  return `<div class="kit reveal"><div class="imgs">${L.map(p=>`<img src="${p.img[0]}" alt="${esc(p.t)}" loading="lazy">`).join('')}</div><h3>${k[0]}</h3><p>${k[1]}</p><ul>${L.map(p=>`<li>${esc(p.t)}</li>`).join('')}</ul>
  <div class="pp"><s>${eur(s)}</s><b>${eur(s-m)}</b><span class="save">4×3: ahorras ${eur(m)}</span></div><button class="btn" data-kit="${i}">Añadir el kit</button></div>`}).join('');
 $('#kitsGrid').addEventListener('click',e=>{const b=e.target.closest('[data-kit]');if(!b)return;KV[+b.dataset.kit][2].forEach(h=>addCart(h,1,true));openCart()});
@@ -103,7 +103,7 @@ $('#kitsGrid').addEventListener('click',e=>{const b=e.target.closest('[data-kit]
  const sel=[],nm=t=>t.split(' · ')[0].replace(/^(Champú Sólido|Jabón Artesanal( de)?|Jabón|Desodorante Sólido|Acondicionador Sólido( Aceite de)?|Limpiador Facial Sólido|Exfoliante Corporal Sólido|Espuma Sólida|Cera de Peinado Sólida)\s*/,'').trim()||t;
  const disp=()=>P.filter(p=>p.ok&&!/^set-/.test(p.h)&&p.img&&p.img[0]);let fam='';
  const fams=[...new Set(disp().map(p=>p.col))].map(c=>[c,(SA.c.find(x=>x.s===c)||{}).n||c]);
- D.innerHTML=`<div class="diy-hd"><h3>¿Quieres crear el tuyo?</h3><p>Elige 4 productos y los metemos en tu caja de regalo. Con el 4×3, el más barato te sale gratis.</p></div>
+ D.innerHTML=`<div class="diy-hd"><h3>¿Quieres crear el tuyo?</h3><p>Elige 4 productos y los metemos en tu caja de regalo. Con el 4×3, el más barato va de regalo.</p></div>
  <div class="diy-box" aria-label="Tu caja"><div class="diy-tapa">Savia de Alma · tu caja</div><div class="diy-slots"></div></div>
  <div class="diy-fams"><button class="on" data-f="">Todos</button>${fams.map(([c,n])=>`<button data-f="${c}">${esc(n)}</button>`).join('')}</div>
  <div class="diy-list"></div>
@@ -112,7 +112,7 @@ $('#kitsGrid').addEventListener('click',e=>{const b=e.target.closest('[data-kit]
   D.querySelector('.diy-list').innerHTML=disp().filter(p=>!fam||p.col===fam).map(p=>`<button class="diy-it" data-pk="${p.h}"><img src="${p.img[0]}" alt="" loading="lazy"><small>${esc(nm(p.t))}</small><span class="diy-pr">${p.antes?`<s>${eur(p.antes)}</s>`:''}<b>${eur(p.pr)}</b></span><i>+</i></button>`).join('');
   const L=sel.map(h=>BY[h]),s=L.reduce((a,p)=>a+p.pr,0),pp=D.querySelector('.diy-pp'),b=D.querySelector('.diy-add');
   if(L.length===4){const m=Math.min(...L.map(p=>p.pr));pp.innerHTML=`<s>${eur(s)}</s><b>${eur(s-m)}</b><span class="save">4×3: ahorras ${eur(m)}</span>`;b.disabled=false;b.textContent='Añadir mi caja'}
-  else{pp.innerHTML=L.length?`<b>${eur(s)}</b><span class="save">Te faltan ${4-L.length}</span>`:'<span class="save">🎁 Caja de regalo y tu mensaje, gratis</span>';b.disabled=true;b.textContent=L.length?`Elige ${4-L.length} más`:'Elige 4 productos'}};
+  else{pp.innerHTML=L.length?`<b>${eur(s)}</b><span class="save">Te faltan ${4-L.length}</span>`:'<span class="save">🎁 Caja de regalo y tu mensaje, incluidos</span>';b.disabled=true;b.textContent=L.length?`Elige ${4-L.length} más`:'Elige 4 productos'}};
  D.addEventListener('click',e=>{const f=e.target.closest('[data-f]'),k=e.target.closest('[data-pk]'),r=e.target.closest('[data-rm]');
   if(f){fam=f.dataset.f;D.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===f));draw()}
   else if(k){if(sel.length>=4){toast('Tu caja ya tiene 4: quita uno para cambiarlo');return}sel.push(k.dataset.pk);draw()}
@@ -137,7 +137,7 @@ function openP(h){const p=BY[h];if(!p)return;const isCh=/lavados/.test(p.peso);
  <div class="pinfo"><p class="kick">${esc(p.cn)}${p.ex?' · Solo en la web':''}</p><h2>${esc(p.t)}</h2>${p.lema?`<p class="lema">${esc(p.lema)}</p>`:''}
  ${p.rv.length?`<p class="rt" style="color:#777;font-size:.9rem"><span class="stars">★★★★★</span> ${avg(p).toFixed(1).replace('.',',')} · ${p.rv.length} opiniones de Amazon</p>`:''}
  <p class="pr">${p.antes?`<s class="antes">${eur(p.antes)}</s>`:''}${eur(p.pr)}${dto(p)?` <small style="font-size:.9rem;color:#b3261e">−${dto(p)} %</small>`:''}</p>${p.lanz?'<p style="font-size:.85rem;font-weight:700;color:#a07a2c;margin:-.2rem 0 .5rem">✦ Precio especial de lanzamiento</p>':''}${isCh?`<p class="ppw">${esc(p.peso)} · menos de ${eur(Math.ceil(p.pr/60*100)/100)} por lavado</p>`:p.peso?`<p class="ppw">${esc(p.peso)}</p>`:''}
- <div class="buy">${p.ok?`<button class="btn" id="pmAdd">Añadir al carrito · ${eur(p.pr)}</button><p style="font-size:.82rem;color:#777;margin-top:.4rem">Entra en el 4×3: de cada 4, el de menor precio gratis.</p>`:p.prox?'<button class="btn" disabled>Próximamente</button>'+(window.SaviaAvisame?SaviaAvisame.html(p.h):''):'<button class="btn" disabled>Agotado</button>'}</div>
+ <div class="buy">${p.ok?`<button class="btn" id="pmAdd">Añadir al carrito · ${eur(p.pr)}</button><p style="font-size:.82rem;color:#777;margin-top:.4rem">Entra en el 4×3: de cada 4, el de menor precio va de regalo.</p>`:p.prox?'<button class="btn" disabled>Próximamente</button>'+(window.SaviaAvisame?SaviaAvisame.html(p.h):''):'<button class="btn" disabled>Agotado</button>'}</div>
  ${p.f.length?`<div class="feat">${p.f.map(f=>`<span>${esc(f)}</span>`).join('')}</div>`:''}
  <div class="acc">${p.d?`<details open><summary>Qué es</summary><p>${esc(p.d)}</p>${p.ind?`<p>${esc(p.ind)}</p>`:''}</details>`:''}
  ${p.uso?`<details><summary>Cómo se usa</summary><p>${esc(p.uso)}</p></details>`:''}
