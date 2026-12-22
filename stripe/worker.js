@@ -535,10 +535,10 @@ async function crearCheckout(request, env, cors) {
     tarifa(1, envioB, nombreZona('baleares', envioB));
   }
   // Lo que vendemos no debe perderse al saltar a la página de pago.
-  const _reyesHasta = Date.parse('2026-12-31T10:00:00+01:00');
+  const _reyesHasta = Date.parse('2026-12-31T17:00:00+01:00');
   form.append('custom_text[submit][message]',
     '🎁 Va en caja de regalo, con tu tarjeta si la añadiste en el carrito. ' +
-    (Date.now() < _reyesHasta ? '👑 Pide hasta el jueves 31 a las 10:00 y llega para Reyes. ' : '') +
+    (Date.now() < _reyesHasta ? '👑 Pide hasta el jueves 31 a las 17:00 y llega para Reyes. ' : '') +
     'Preparamos en 1–2 días laborables y llega en 24–48 h (Península) o 48–72 h (Baleares) con CTT. Tienes 14 días para devolverlo.');
 
   // Guardamos las UNIDADES FÍSICAS del pedido (incluidos los regalos) para

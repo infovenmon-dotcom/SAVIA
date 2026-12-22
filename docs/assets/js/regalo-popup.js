@@ -82,6 +82,7 @@
     document.body.classList.remove('con-cinta');
   }
   function ponerCinta() {
+    return; // Cinta diagonal del −10 % retirada (22/12): demasiadas interrupciones a la vez en la portada.
     if (!cintaPermitida() || document.querySelector('.rg-cinta, .rg-fondo')) return;
     ponerCss();
     var c = document.createElement('div');
@@ -256,7 +257,15 @@
       var alBajar = function () { if (window.scrollY > window.innerHeight * 1.2) lanzar(); };
       window.addEventListener('scroll', alBajar, { passive: true });
       setTimeout(lanzar, 20000);
-    } else setTimeout(intentar, 5000);
+    } else {
+      // Sin anuncio: tampoco nada más entrar. Al bajar un poco, al ir a salir (ordenador) o a los 25 s.
+      var hecho = false, ir = function () { if (hecho) return; hecho = true; window.removeEventListener('scroll', baja); document.removeEventListener('mouseout', sale); intentar(); };
+      var baja = function () { if (window.scrollY > window.innerHeight * 1.2) ir(); };
+      var sale = function (e) { if (!e.relatedTarget && e.clientY <= 0) ir(); };
+      window.addEventListener('scroll', baja, { passive: true });
+      document.addEventListener('mouseout', sale);
+      setTimeout(ir, 25000);
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
   window.abrirRegalo = crear;

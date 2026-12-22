@@ -2119,3 +2119,4 @@ body:has(#panel-carrito.abierto) .ficha-barra { display: none !important; }
    la lista ocupa lo que necesita (hasta un 40 %) y el resumen el resto. */
 .panel-items { flex: 0 1 auto; max-height: 40%; }
 .panel-resumen { flex: 1 1 auto; max-height: none; }
+#cod-input::placeholder { text-transform: none; }

@@ -241,10 +241,13 @@ const Carrito = {
   añadir(handle, n = 1) {
     if (n > 0 && !this.vendible(handle)) return;
     if (n > 0) saviaEvento('carrito_anadir');
+    const estabaVacio = this.totalUnidades() === 0;
     this.items[handle] = (this.items[handle] || 0) + n;
     if (this.items[handle] <= 0) delete this.items[handle];
     this.guardar();
     this.render();
+    // Con el primer producto el carrito se abre solo, para que se vea el 4×3, el envío y el botón de pagar.
+    if (n > 0 && estabaVacio && typeof abrirCarrito === 'function' && !document.querySelector('#panel-carrito.abierto')) abrirCarrito();
   },
   fijar(handle, n) {
     if (n > 0 && !this.vendible(handle)) return;
@@ -413,12 +416,12 @@ function eur(n) {
 }
 
 /* Plazo de entrega y fecha límite para Reyes (se apaga sola al pasar la fecha). */
-const REYES_LIMITE = Date.parse('2026-12-31T10:00:00+01:00');
+const REYES_LIMITE = Date.parse('2026-12-31T17:00:00+01:00');
 const REYES_FIN = Date.parse('2027-01-06T23:59:59+01:00');
 function _textoPlazo() {
   const ahora = Date.now();
   const entrega = 'Preparamos en 1–2 días laborables y llega en 24–48 h (Península) o 48–72 h (Baleares) con CTT';
-  if (ahora < REYES_LIMITE) return { entrega, aviso: '👑 Para Reyes: pide antes del jueves 31 a las 10:00' };
+  if (ahora < REYES_LIMITE) return { entrega, aviso: '👑 Para Reyes: pide antes del jueves 31 a las 17:00' };
   if (ahora < REYES_FIN) return { entrega, aviso: 'Los pedidos de hoy ya llegan después de Reyes', tarde: true };
   return { entrega, aviso: '' };
 }
@@ -445,6 +448,11 @@ function _sugerencias(c) {
       </div>`).join('')}
     </div></div>`;
 }
+
+/* Avisos con fecha de caducidad (p. ej. «Para Reyes…»): se ocultan solos al pasar la fecha. */
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-hasta]').forEach(el => { if (Date.now() > Date.parse(el.dataset.hasta)) el.remove(); });
+});
 
 /* ---------- Panel lateral del carrito ---------- */
 function renderPanelCarrito(c) {
@@ -507,9 +515,6 @@ function renderPanelCarrito(c) {
 
   resumen.innerHTML = `
     ${regalo}
-    ${_sugerencias(c)}
-    ${envioAviso}
-    <div class="barra-envio"><span style="width:${pct}%"></span></div>
     ${_campana()
       ? `<p style="font-size:.74rem;color:var(--texto-suave);margin:0 0 10px;text-align:center">Durante el ${_campana().nombre} el −${_campana().pct} % no se acumula con otros códigos de descuento.</p>`
       : c.codigo
@@ -517,22 +522,24 @@ function renderPanelCarrito(c) {
            <span style="font-size:.8rem;color:var(--verde-oscuro)">🏷️ Código <strong>${c.codigo.code}</strong> aplicado${c.codigo.pct ? ' (−' + c.codigo.pct + '%)' : ''}</span>
            <button onclick="quitarCodigo()" style="background:none;border:none;color:#C0392B;font-size:.78rem;cursor:pointer;text-decoration:underline">quitar</button>
          </div>`
-      : `<details class="caja-codigo" style="margin:4px 0 8px"${_codigoAbierto ? ' open' : ''} ontoggle="_codigoAbierto=this.open">
-           <summary style="cursor:pointer;font-size:.85rem;font-weight:600;color:var(--verde-oscuro)">🏷️ ¿Tienes un código de descuento?</summary>
-           <div style="display:flex;gap:6px;margin-top:6px">
-             <input type="text" id="cod-input" placeholder="Escríbelo aquí" autocomplete="off" style="flex:1;padding:8px 10px;border:1px solid #cfcfcf;border-radius:8px;text-transform:uppercase;font:inherit"
+      : `<div class="caja-codigo" style="margin:4px 0 8px">
+           <div style="display:flex;gap:6px">
+             <input type="text" id="cod-input" placeholder="🏷️ ¿Código de descuento?" autocomplete="off" style="flex:1;padding:8px 10px;border:1px solid #cfcfcf;border-radius:8px;text-transform:uppercase;font:inherit"
                     onkeydown="if(event.key==='Enter'){aplicarCodigo();return false;}">
              <button class="btn btn-secundario btn-sm" onclick="aplicarCodigo()">Aplicar</button>
            </div>
-           <p id="cod-msg" style="font-size:.74rem;margin:5px 2px 0;min-height:1em"></p>
-         </details>`}
+           <p id="cod-msg" style="font-size:.74rem;margin:3px 2px 0"></p>
+         </div>`}
+    ${_cajaRegalo()}
+    ${_sugerencias(c)}
+    ${envioAviso}
+    <div class="barra-envio"><span style="width:${pct}%"></span></div>
     <div class="fila-cp" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0">
       <label style="font-size:.82rem;font-weight:600">Código postal
         <input type="text" inputmode="numeric" maxlength="5" value="${c.cp || ''}" oninput="fijarCP(this.value)" placeholder="Ej. 28320" style="width:90px;margin-left:6px;padding:6px 8px;border:1px solid #cfcfcf;border-radius:8px">
       </label>
       <span style="font-size:.74rem;color:var(--texto-suave)">${c.zonaNoDisponible ? '<span style="color:#C0392B">No enviamos a tu zona</span>' : (!c.cp ? 'opcional · para calcular el envío' : (c.envioZona === 'baleares' ? 'Baleares' : 'Península'))}</span>
     </div>
-    ${_cajaRegalo()}
     ${_campana() ? `<div style="background:#1a1a1a;color:#fff;border-radius:8px;padding:7px 10px;margin:4px 0 8px;font-size:.8rem;text-align:center">🖤 <strong>${_campana().nombre}:</strong> −${_campana().pct} % ya aplicado en cada producto</div>` : ''}
     <div class="fila-resumen"><span>Subtotal (${c.unidades} art.)</span><span>${eur(c.subtotal)}</span></div>
     ${c.ahorroPromo > 0 ? `<div class="fila-resumen"><span class="ahorro">Regalo 4×3 · ${c.gratisCount} de regalo</span><span class="ahorro">−${eur(c.ahorroPromo)}</span></div>` : ''}
