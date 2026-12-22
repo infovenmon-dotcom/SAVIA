@@ -58,7 +58,7 @@ def tarjeta_kit(nombre, txt, hs):
 
 FAQ = [
     ('¿Los pedidos llegan en caja de regalo?', 'Sí. Todos los pedidos van en caja de regalo y el paquete no lleva precios. Los sets llegan en su caja kraft.'),
-    ('¿Puedo añadir un mensaje para la persona que lo recibe?', 'Sí. Al pagar, marca «¿Es para regalar?» y escribe tu mensaje: lo incluimos en una tarjeta dentro de la caja, incluida.'),
+    ('¿Puedo añadir un mensaje para la persona que lo recibe?', 'Sí. En el carrito, marca «¿Es para regalar?» y escribe tu mensaje: lo incluimos en una tarjeta dentro de la caja, incluida.'),
     ('¿Cómo funciona el 4×3?', 'De cada 4 productos que elijas, el de menor precio va de regalo. Se aplica solo en el carrito y vale con cualquier combinación de la tienda.'),
     ('¿Cuánto tarda en llegar?', 'Preparamos los pedidos en 1–2 días laborables y llegan en 24–48 h en Península. El envío va incluido a partir de 20 €.'),
     ('¿Son productos naturales?', 'Es cosmética sólida hecha a mano en España, sin plástico y cruelty free, con muchas opciones veganas.'),

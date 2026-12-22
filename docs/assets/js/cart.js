@@ -114,7 +114,7 @@ function _cajaRegalo() {
   return `<div class="caja-regalo" style="border:1px dashed ${on ? '#b8924a' : '#d9cfbf'};background:${on ? '#fbf6ec' : 'transparent'};border-radius:10px;padding:9px 11px;margin:6px 0 10px">
     <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.86rem;font-weight:600">
       <input type="checkbox" ${on ? 'checked' : ''} onchange="toggleRegalo(this.checked)" style="width:17px;height:17px;accent-color:#1D6B50">
-      🎁 ¿Es para regalar? <span style="font-weight:400;color:var(--texto-suave);font-size:.76rem">Añade una tarjeta con tu mensaje · gratis</span>
+      🎁 ¿Es para regalar? <span style="font-weight:400;color:var(--texto-suave);font-size:.76rem">Añade una tarjeta con tu mensaje · incluida</span>
     </label>
     ${on ? `<div style="margin-top:9px;display:grid;gap:7px">
       <input id="reg-para" type="text" maxlength="${REGALO_MAX.para}" value="${_escRegalo(REGALO.para)}" oninput="fijarRegalo('para',this.value)" placeholder="Encabezado (p. ej. Para mamá, Feliz cumpleaños…)" style="${inp}">
@@ -348,11 +348,11 @@ const Carrito = {
     // Avisos tipo Temu al cruzar un umbral (solo tras una interaccion, no al cargar)
     if (this._prev) {
       if (c.gratisCount > this._prev.gratisCount) {
-        mostrarAvisoFlotante('🎁 ¡4×3 conseguido! El producto de menor precio te sale GRATIS');
+        mostrarAvisoFlotante('🎁 ¡4×3 conseguido! El producto de menor precio va de regalo');
         abrirCarrito();
       }
       if (c.envioGratis && !this._prev.envioGratis) {
-        mostrarAvisoFlotante('🚚 ¡Acabas de conseguir el ENVÍO GRATIS!');
+        mostrarAvisoFlotante('🚚 ¡Ya tienes el envío incluido!');
       }
     }
     this._prev = { gratisCount: c.gratisCount, envioGratis: c.envioGratis };
@@ -377,11 +377,11 @@ function actualizarBarraPromo(c) {
   const regalo = falta === 0
     ? `🎁 ¡Llevas <strong>${c.gratisCount} de regalo</strong>!`
     : (falta === 1
-        ? `🎁 <strong>1 producto más</strong> y el de menor precio te sale gratis`
+        ? `🎁 <strong>1 producto más</strong> y el de menor precio va de regalo`
         : `🎁 Añade <strong>${falta}</strong> y llévate 1 de regalo`);
   const envio = c.envioGratis
-    ? `🚚 <strong>¡Envío GRATIS!</strong>`
-    : `🚚 Te faltan <strong>${eur(c.faltaParaEnvio)}</strong> para el envío gratis`;
+    ? `🚚 <strong>¡Envío incluido!</strong>`
+    : `🚚 Te faltan <strong>${eur(c.faltaParaEnvio)}</strong> para el envío incluido`;
   bar.innerHTML = `<span>${regalo}</span><span class="barra-promo-sep">·</span><span>${envio}</span>`;
 }
 
@@ -410,6 +410,40 @@ function mostrarAvisoFlotante(msg) {
 
 function eur(n) {
   return n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+}
+
+/* Plazo de entrega y fecha límite para Reyes (se apaga sola al pasar la fecha). */
+const REYES_LIMITE = Date.parse('2026-12-31T10:00:00+01:00');
+const REYES_FIN = Date.parse('2027-01-06T23:59:59+01:00');
+function _textoPlazo() {
+  const ahora = Date.now();
+  const entrega = 'Preparamos en 1–2 días laborables y llega en 24–48 h (Península) o 48–72 h (Baleares) con CTT';
+  if (ahora < REYES_LIMITE) return { entrega, aviso: '👑 Para Reyes: pide antes del jueves 31 a las 10:00' };
+  if (ahora < REYES_FIN) return { entrega, aviso: 'Los pedidos de hoy ya llegan después de Reyes', tarde: true };
+  return { entrega, aviso: '' };
+}
+let _codigoAbierto = false;
+/* Con menos de 4 productos: 3 ideas para completar el 4×3 sin salir del carrito. */
+function _sugerencias(c) {
+  if (_campana() || !c.faltaParaProximoGratis || !window.SAVIA_DATA) return '';
+  const enCarrito = new Set(Object.keys(Carrito.items || {}));
+  const ok = p => !enCarrito.has(p.handle) && Carrito.vendible(p.handle) && !/^set-|^pack-|caja/.test(p.handle);
+  const P = window.SAVIA_DATA.products.filter(ok);
+  const top = P.filter(p => p.bestSeller).sort((a, b) => _precioCarrito(a) - _precioCarrito(b));
+  const accs = P.filter(p => /esponja-exfoliante|jabonera-bambu/.test(p.handle));
+  const lista = [...top.slice(0, 2), ...accs.slice(0, 1)];
+  while (lista.length < 3 && top.length > lista.length) lista.push(top[lista.length]);
+  if (!lista.length) return '';
+  return `<div class="sug-carrito" style="margin:4px 0 10px">
+    <div style="font-size:.78rem;font-weight:700;color:var(--verde-oscuro);margin:0 0 6px">Complétalo sin salir de aquí</div>
+    <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:2px">
+      ${lista.slice(0, 3).map(p => `<div style="flex:0 0 31%;min-width:96px;border:1px solid var(--borde);border-radius:10px;padding:6px;text-align:center;background:#fff">
+        <img src="${p.image}" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px">
+        <div style="font-size:.68rem;line-height:1.2;height:2.4em;overflow:hidden;margin:4px 0 2px">${typeof acc === 'function' ? acc(p.title) : p.title}</div>
+        <div style="font-size:.78rem;font-weight:700">${eur(_precioCarrito(p))}</div>
+        <button class="btn btn-secundario btn-sm" style="width:100%;margin-top:4px;padding:5px 0;font-size:.74rem" onclick="Carrito.añadir('${p.handle}', 1)">+ Añadir</button>
+      </div>`).join('')}
+    </div></div>`;
 }
 
 /* ---------- Panel lateral del carrito ---------- */
@@ -460,49 +494,58 @@ function renderPanelCarrito(c) {
   const pct = Math.min(100, (c.subtotalConPromo / ENVIO_GRATIS_DESDE) * 100);
   let envioAviso;
   if (c.envioGratis) {
-    envioAviso = '<div class="aviso-regalo conseguido">🚚 ¡Tienes <strong>ENVÍO GRATIS</strong>!</div>';
+    envioAviso = '<div class="aviso-regalo conseguido">🚚 ¡Ya tienes el <strong>envío incluido</strong>!</div>';
   } else {
-    envioAviso = `<div class="aviso-envio">🚚 Te faltan <strong>${eur(c.faltaParaEnvio)}</strong> para el <strong>envío gratis</strong>.</div>`;
+    envioAviso = `<div class="aviso-envio">🚚 Te faltan <strong>${eur(c.faltaParaEnvio)}</strong> para tener el <strong>envío incluido</strong>.</div>`;
   }
+  const plazo = _textoPlazo();
+  const desglose = [
+    c.zonaNoDisponible ? '' : (c.envioGratis ? 'Envío incluido' : 'Envío ' + eur(c.envio)),
+    c.ahorroPromo > 0 ? `${c.gratisCount} de regalo −${eur(c.ahorroPromo)}` : '',
+    c.descuentoCodigo > 0 ? `Código −${eur(c.descuentoCodigo)}` : '',
+  ].filter(Boolean).join(' · ');
 
   resumen.innerHTML = `
     ${regalo}
+    ${_sugerencias(c)}
     ${envioAviso}
     <div class="barra-envio"><span style="width:${pct}%"></span></div>
-    <div class="fila-cp" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0">
-      <label style="font-size:.82rem;font-weight:600">Código postal <span style="color:#C0392B">*</span>
-        <input type="text" inputmode="numeric" maxlength="5" value="${c.cp || ''}" oninput="fijarCP(this.value)" placeholder="Ej. 28320" style="width:90px;margin-left:6px;padding:6px 8px;border:1px solid #cfcfcf;border-radius:8px">
-      </label>
-      <span style="font-size:.74rem;color:var(--texto-suave)">${c.zonaNoDisponible ? '<span style="color:#C0392B">No enviamos a tu zona</span>' : (!c.cp ? 'para calcular el envío' : (c.envioZona === 'baleares' ? 'Baleares' : 'Península'))}</span>
-    </div>
-    ${_cajaRegalo()}
-    ${_campana() ? `<div style="background:#1a1a1a;color:#fff;border-radius:8px;padding:7px 10px;margin:4px 0 8px;font-size:.8rem;text-align:center">🖤 <strong>${_campana().nombre}:</strong> −${_campana().pct} % ya aplicado en cada producto</div>` : ''}
-    <div class="fila-resumen"><span>Subtotal (${c.unidades} art.)</span><span>${eur(c.subtotal)}</span></div>
-    ${c.ahorroPromo > 0 ? `<div class="fila-resumen"><span class="ahorro">Regalo · ${c.gratisCount} gratis</span><span class="ahorro">−${eur(c.ahorroPromo)}</span></div>` : ''}
-    ${c.descuentoCodigo > 0 ? `<div class="fila-resumen"><span class="ahorro">Código ${c.codigo.code}${c.codigo.pct ? ' · ' + c.codigo.pct + '%' : ''}</span><span class="ahorro">−${eur(c.descuentoCodigo)}</span></div>` : ''}
-    <div class="fila-resumen"><span>Envío${c.envioZona === 'baleares' ? ' (Baleares)' : ''}</span><span>${c.zonaNoDisponible ? '—' : (c.envioGratis ? 'GRATIS' : eur(c.envio))}</span></div>
-    <p style="font-size:.7rem;color:var(--texto-suave);text-align:center;margin:6px 0 6px">4×3: llévate 4, paga 3 (el de menor precio, gratis) · IVA incluido.</p>
-    <p style="font-size:.72rem;color:var(--texto-suave);text-align:center;margin:0 0 8px">🚚 Preparamos en 1–2 días laborables (lun–vie). Entrega en 24–48 h en Península y 48–72 h en Baleares, con CTT Express y seguimiento.</p>
     ${_campana()
       ? `<p style="font-size:.74rem;color:var(--texto-suave);margin:0 0 10px;text-align:center">Durante el ${_campana().nombre} el −${_campana().pct} % no se acumula con otros códigos de descuento.</p>`
       : c.codigo
-      ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#eef5f0;border:1px solid #cfe3d7;border-radius:8px;padding:7px 10px;margin:0 0 10px">
+      ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#eef5f0;border:1px solid #cfe3d7;border-radius:8px;padding:7px 10px;margin:4px 0 8px">
            <span style="font-size:.8rem;color:var(--verde-oscuro)">🏷️ Código <strong>${c.codigo.code}</strong> aplicado${c.codigo.pct ? ' (−' + c.codigo.pct + '%)' : ''}</span>
            <button onclick="quitarCodigo()" style="background:none;border:none;color:#C0392B;font-size:.78rem;cursor:pointer;text-decoration:underline">quitar</button>
          </div>`
-      : `<div style="margin:0 0 10px">
-           <div style="display:flex;gap:6px">
-             <input type="text" id="cod-input" placeholder="Código de descuento" autocomplete="off" style="flex:1;padding:8px 10px;border:1px solid #cfcfcf;border-radius:8px;text-transform:uppercase;font:inherit"
+      : `<details class="caja-codigo" style="margin:4px 0 8px"${_codigoAbierto ? ' open' : ''} ontoggle="_codigoAbierto=this.open">
+           <summary style="cursor:pointer;font-size:.85rem;font-weight:600;color:var(--verde-oscuro)">🏷️ ¿Tienes un código de descuento?</summary>
+           <div style="display:flex;gap:6px;margin-top:6px">
+             <input type="text" id="cod-input" placeholder="Escríbelo aquí" autocomplete="off" style="flex:1;padding:8px 10px;border:1px solid #cfcfcf;border-radius:8px;text-transform:uppercase;font:inherit"
                     onkeydown="if(event.key==='Enter'){aplicarCodigo();return false;}">
              <button class="btn btn-secundario btn-sm" onclick="aplicarCodigo()">Aplicar</button>
            </div>
            <p id="cod-msg" style="font-size:.74rem;margin:5px 2px 0;min-height:1em"></p>
-         </div>`}
+         </details>`}
+    <div class="fila-cp" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0">
+      <label style="font-size:.82rem;font-weight:600">Código postal
+        <input type="text" inputmode="numeric" maxlength="5" value="${c.cp || ''}" oninput="fijarCP(this.value)" placeholder="Ej. 28320" style="width:90px;margin-left:6px;padding:6px 8px;border:1px solid #cfcfcf;border-radius:8px">
+      </label>
+      <span style="font-size:.74rem;color:var(--texto-suave)">${c.zonaNoDisponible ? '<span style="color:#C0392B">No enviamos a tu zona</span>' : (!c.cp ? 'opcional · para calcular el envío' : (c.envioZona === 'baleares' ? 'Baleares' : 'Península'))}</span>
+    </div>
+    ${_cajaRegalo()}
+    ${_campana() ? `<div style="background:#1a1a1a;color:#fff;border-radius:8px;padding:7px 10px;margin:4px 0 8px;font-size:.8rem;text-align:center">🖤 <strong>${_campana().nombre}:</strong> −${_campana().pct} % ya aplicado en cada producto</div>` : ''}
+    <div class="fila-resumen"><span>Subtotal (${c.unidades} art.)</span><span>${eur(c.subtotal)}</span></div>
+    ${c.ahorroPromo > 0 ? `<div class="fila-resumen"><span class="ahorro">Regalo 4×3 · ${c.gratisCount} de regalo</span><span class="ahorro">−${eur(c.ahorroPromo)}</span></div>` : ''}
+    ${c.descuentoCodigo > 0 ? `<div class="fila-resumen"><span class="ahorro">Código ${c.codigo.code}${c.codigo.pct ? ' · ' + c.codigo.pct + '%' : ''}</span><span class="ahorro">−${eur(c.descuentoCodigo)}</span></div>` : ''}
+    <div class="fila-resumen"><span>Envío${c.envioZona === 'baleares' ? ' (Baleares)' : ''}</span><span>${c.zonaNoDisponible ? '—' : (c.envioGratis ? 'Incluido' : eur(c.envio))}</span></div>
+    <p style="font-size:.72rem;color:var(--texto-suave);text-align:center;margin:6px 0 8px">🚚 ${plazo.entrega} · 4×3: de cada 4, el de menor precio va de regalo · IVA incluido.</p>
     ${badgesPago()}
     ${_cajaGuardarCarrito()}
     <button class="btn btn-secundario btn-bloque" style="margin-top:8px" onclick="cerrarCarrito()">← Seguir comprando</button>
     <div class="panel-cierre">
-      <div class="fila-resumen total"><span>Total</span><span>${c.zonaNoDisponible ? '—' : eur(c.total)}</span></div>
+      ${plazo.aviso ? `<div style="font-size:.74rem;font-weight:600;color:${plazo.tarde ? '#8a5a00' : 'var(--verde-oscuro)'};text-align:center;margin:0 0 4px">${plazo.aviso}</div>` : ''}
+      <div class="fila-resumen total" style="margin-top:2px"><span>Total</span><span>${c.zonaNoDisponible ? '—' : eur(c.total)}</span></div>
+      ${desglose ? `<div style="font-size:.74rem;color:var(--texto-suave);margin:-4px 0 6px;text-align:right">${desglose}</div>` : ''}
       ${c.zonaNoDisponible
         ? '<button class="btn btn-secundario btn-bloque" disabled>No realizamos envíos a tu zona</button>'
         : '<a class="btn btn-primario btn-bloque" id="btn-finalizar" href="#" onclick="finalizarCompra();return false;">Finalizar compra</a>'}
@@ -604,7 +647,7 @@ function badgesPago() {
     klarna: `<svg viewBox="0 0 48 30" class="pago-logo" role="img" aria-label="Klarna"><rect width="48" height="30" rx="4" fill="#FFB3C7"/><text x="24" y="20" font-family="Arial,sans-serif" font-size="11.5" font-weight="700" fill="#0A0B09" text-anchor="middle">Klarna</text></svg>`,
     bizum: `<svg viewBox="0 0 48 30" class="pago-logo" role="img" aria-label="Bizum">${r}<text x="24" y="20" font-family="Arial,sans-serif" font-size="11.5" font-weight="700" fill="#00B0C7" text-anchor="middle">bizum</text></svg>`,
   };
-  const orden = ['visa', 'mastercard', 'apple', 'google', 'link', 'klarna', 'bizum'];
+  const orden = ['visa', 'mastercard', 'bizum', 'apple', 'google', 'klarna'];
   return `<div class="pago-seguro">
     <span class="pago-seguro-txt">🔒 Pago 100% seguro</span>
     <div class="pago-badges">${orden.map(k => logos[k]).join('')}</div>

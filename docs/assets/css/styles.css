@@ -2105,3 +2105,17 @@ a.card-img, a.combina-img { color: inherit; text-decoration: none; }
 }
 .gama-tapada .avisame-fila button { background: var(--t-fondo); }
 @media (max-width: 700px) { .gama-tapada .teaser-cuerpo { padding-top: 120px; padding-bottom: 110px; } }
+
+/* Con el carrito abierto, el aviso de cookies sube arriba para no tapar el botón de pagar,
+   y la cinta del −10 % no se muestra mientras el aviso de cookies está en pantalla. */
+body:has(#panel-carrito.abierto) #sv-cookies { top: 8px !important; bottom: auto !important; }
+body:has(#sv-cookies) .rg-cinta { display: none; }
+.caja-codigo summary { list-style: none; }
+.caja-codigo summary::-webkit-details-marker { display: none; }
+/* En las fichas, la barra fija «Añadir al carrito» (z-index 140) quedaba por encima
+   del carrito (131) y tapaba el botón «Finalizar compra». Con el carrito abierto, fuera. */
+body:has(#panel-carrito.abierto) .ficha-barra { display: none !important; }
+/* Con pocos productos sobraba un hueco vacío arriba y el resumen quedaba apretado:
+   la lista ocupa lo que necesita (hasta un 40 %) y el resumen el resto. */
+.panel-items { flex: 0 1 auto; max-height: 40%; }
+.panel-resumen { flex: 1 1 auto; max-height: none; }

@@ -236,6 +236,8 @@
   function hayAlgoAbierto() {
     // Portada: no tapar la intro del logo; esperar a que termine y dejar ver el inicio unos segundos.
     if (document.getElementById('loader') && !(window.saviaIntroFin && Date.now() - window.saviaIntroFin > 6000)) return true;
+    // Tampoco encima del aviso de cookies: primero que lo conteste (máximo 30 s de espera).
+    if (document.getElementById('sv-cookies') && performance.now() < 30000) return true;
     return !!document.querySelector('#panel-carrito.abierto, #panel-ficha.abierto, #pm.on, .rg-fondo');
   }
   function intentar() {

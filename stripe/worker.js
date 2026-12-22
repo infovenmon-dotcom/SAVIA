@@ -519,14 +519,27 @@ async function crearCheckout(request, env, cors) {
     i++;
   }
 
-  // Una sola tarifa, ya calculada según la zona del código postal.
-  const nombreEnvio = zonaEnvio === 'baleares'
-    ? 'Envío Baleares'
-    : (envio === 0 ? 'Envío GRATIS (Península)' : 'Envío Península');
-  form.append('shipping_options[0][shipping_rate_data][type]', 'fixed_amount');
-  form.append('shipping_options[0][shipping_rate_data][fixed_amount][amount]', String(Math.round(envio * 100)));
-  form.append('shipping_options[0][shipping_rate_data][fixed_amount][currency]', 'eur');
-  form.append('shipping_options[0][shipping_rate_data][display_name]', nombreEnvio);
+  // Tarifa de envío. Con código postal: una sola, ya calculada para su zona.
+  // Sin código postal: Península y Baleares, para que elija la suya (antes se
+  // cobraba siempre Península y alguien de Baleares pagaba de menos o se llevaba una sorpresa).
+  const tarifa = (n, importe, nombre) => {
+    form.append(`shipping_options[${n}][shipping_rate_data][type]`, 'fixed_amount');
+    form.append(`shipping_options[${n}][shipping_rate_data][fixed_amount][amount]`, String(Math.round(importe * 100)));
+    form.append(`shipping_options[${n}][shipping_rate_data][fixed_amount][currency]`, 'eur');
+    form.append(`shipping_options[${n}][shipping_rate_data][display_name]`, nombre);
+  };
+  const nombreZona = (z, imp) => (z === 'baleares' ? 'Envío a Baleares' : 'Envío a Península') + (imp === 0 ? ' · incluido' : '');
+  tarifa(0, envio, nombreZona(zonaEnvio, envio));
+  if (!zona) {
+    const envioB = calcular(itemsVendibles, productos, cfg, 'baleares').envio;
+    tarifa(1, envioB, nombreZona('baleares', envioB));
+  }
+  // Lo que vendemos no debe perderse al saltar a la página de pago.
+  const _reyesHasta = Date.parse('2026-12-31T10:00:00+01:00');
+  form.append('custom_text[submit][message]',
+    '🎁 Va en caja de regalo, con tu tarjeta si la añadiste en el carrito. ' +
+    (Date.now() < _reyesHasta ? '👑 Pide hasta el jueves 31 a las 10:00 y llega para Reyes. ' : '') +
+    'Preparamos en 1–2 días laborables y llega en 24–48 h (Península) o 48–72 h (Baleares) con CTT. Tienes 14 días para devolverlo.');
 
   // Guardamos las UNIDADES FÍSICAS del pedido (incluidos los regalos) para
   // poder bajar el stock en el webhook.
