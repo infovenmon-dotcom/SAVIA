@@ -3525,6 +3525,23 @@ async function manejarNewsletter(request, env, cors) {
   if (!env.ADMIN_PASSWORD || !igualSeguro(pass, env.ADMIN_PASSWORD)) return jsonResp({ error: 'no_autorizado' }, 401, cors);
   let body; try { body = await request.json(); } catch { body = {}; }
   const accion = body.accion || 'guardar';
+  // Baja a mano (p. ej. alguien responde «BAJA» a un correo): no vuelve a recibir newsletters.
+  if (accion === 'baja_manual') {
+    const email = String(body.email || '').trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return jsonResp({ ok: false, error: 'email' }, 400, cors);
+    if (env.SAVIA_KV) await env.SAVIA_KV.put('unsub:' + email, String(Math.floor(Date.now() / 1000)));
+    let brevo = null;
+    if (env.EMAIL_API_KEY) {
+      try {
+        const r = await fetch('https://api.brevo.com/v3/contacts/' + encodeURIComponent(email), {
+          method: 'PUT', headers: { 'api-key': env.EMAIL_API_KEY, 'content-type': 'application/json' },
+          body: JSON.stringify({ emailBlacklisted: true }),
+        });
+        brevo = r.status;
+      } catch (e) { brevo = 'error'; }
+    }
+    return jsonResp({ ok: true, email, brevo }, 200, cors);
+  }
   if (accion === 'guardar') {
     const ov = (body.override && body.override.tipo === 'producto' && body.override.handle)
       ? { tipo: 'producto', handle: String(body.override.handle) }
