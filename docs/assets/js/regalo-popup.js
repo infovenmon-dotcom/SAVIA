@@ -141,7 +141,7 @@
           '<p class="rg-bf-s">🖤 YA HA EMPEZADO · SOLO SUSCRIPTORES</p>' +
           '<div class="rg-bf">Black<br>Friday</div>' +
           '<h2 class="rg-tit">Hasta −40 %, 10 días antes que nadie</h2>' +
-          '<p class="rg-sub">Nuestros suscriptores ya tienen abierto el Black Friday: <strong>−20 % en todo + 4×3</strong>. Apúntate y <strong>te enviamos tu acceso al momento</strong> a tu correo.</p>' +
+          '<p class="rg-sub">Nuestros suscriptores ya tienen abierto el Black Friday: <strong>−20 % en todo + 3+1</strong>. Apúntate y <strong>te enviamos tu acceso al momento</strong> a tu correo.</p>' +
           '<form class="rg-form"><input type="email" name="email" required placeholder="Tu email" autocomplete="email" inputmode="email"><button type="submit">Quiero mi acceso</button></form>' +
           '<p class="rg-legal">Un correo a la semana, sin spam. Te das de baja cuando quieras. <a href="privacidad.html">Privacidad</a></p>' +
         '</div>' +
@@ -158,7 +158,7 @@
           '<span class="rg-tag">🎁 BIENVENIDA</span>' +
           '<h2 class="rg-tit">¿Es tu primera compra?</h2>' +
           '<p class="rg-sub">Déjanos tu correo, te apuntas a nuestra newsletter y te llevas un <strong>10 % de descuento</strong> en tu primer pedido.</p>' +
-          '<p class="rg-diez"><b>−10 %</b> en tu primer pedido<br><span style="font-size:13px;color:#666">y además, el <b style="font-size:14px">4×3</b> de siempre en todos los productos</span></p>' +
+          '<p class="rg-diez"><b>−10 %</b> en tu primer pedido<br><span style="font-size:13px;color:#666">y además, el <b style="font-size:14px">3+1</b> de siempre en todos los productos</span></p>' +
           '<form class="rg-form"><input type="email" name="email" required placeholder="Tu email" autocomplete="email" inputmode="email"><button type="submit">Quiero mi 10 %</button></form>' +
           '<p class="rg-legal">Un correo a la semana, sin spam. Te das de baja cuando quieras. <a href="privacidad.html">Privacidad</a></p>' +
         '</div>' +
@@ -297,7 +297,7 @@
     var nl = document.getElementById('newsletter');
     if (nl) {
       var h = nl.querySelector('h2'); if (h) h.textContent = 'Tu acceso anticipado al Black Friday';
-      var p = nl.querySelector('p'); if (p) p.innerHTML = 'Apúntate a nuestra newsletter y te enviamos <strong>al momento</strong> tu acceso: <strong>−20 % en toda la tienda + 4×3</strong> (hasta −40 %), 10 días antes que nadie.';
+      var p = nl.querySelector('p'); if (p) p.innerHTML = 'Apúntate a nuestra newsletter y te enviamos <strong>al momento</strong> tu acceso: <strong>−20 % en toda la tienda + 3+1</strong> (hasta −40 %), 10 días antes que nadie.';
       var bt2 = nl.querySelector('button[type=submit]'); if (bt2) bt2.textContent = 'Quiero mi acceso';
       var ok = document.getElementById('newsletter-ok'); if (ok) ok.innerHTML = '🖤 ¡Gracias! Revisa tu correo: te hemos enviado tu <strong>acceso al Black Friday</strong>.';
     }

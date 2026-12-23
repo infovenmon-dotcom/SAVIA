@@ -611,7 +611,7 @@ for (const p of PRODUCTOS) {
 
 /* --- Rituales de 4 y selector "Encuentra tu ritual" ---
    El contenido lo pinta assets/js/rituales.js (datos y precios en vivo,
-   con el 4×3 calculado igual que el carrito). Aqui va el esqueleto, los
+   con el 3+1 calculado igual que el carrito). Aqui va el esqueleto, los
    textos para buscadores y una version sin JavaScript con enlaces. */
 function paginaRitual({ ruta, titulo, meta, h1, intro, contId, sinJs }) {
   const url = `${SITIO}/${ruta}/`;
@@ -657,7 +657,7 @@ ${CABECERA}
       <h1>${esc(h1)}</h1>
       ${intro.map(t => `<p>${t}</p>`).join('\n      ')}
     </header>
-    <ul class="ritual-escala" aria-label="Cómo funciona el 4×3">
+    <ul class="ritual-escala" aria-label="Cómo funciona el 3+1">
       <li><strong>4</strong> productos <span>1 gratis</span></li>
       <li><strong>8</strong> productos <span>2 gratis</span></li>
       <li><strong>12</strong> productos <span>3 gratis</span></li>
@@ -687,12 +687,12 @@ ${PIE.replace('<script src="/assets/js/menu.js', `<script src="/assets/js/ritual
   fs.mkdirSync(path.join(RAIZ, 'rituales'), { recursive: true });
   fs.writeFileSync(path.join(RAIZ, 'rituales', 'index.html'), paginaRitual({
     ruta: 'rituales',
-    titulo: 'Rituales de cosmética sólida · Packs de 4 con el 4×3',
+    titulo: 'Rituales de cosmética sólida · Packs de 4 con el 3+1',
     meta: 'Rituales de 4 productos de cosmética sólida hecha a mano en España. Elige uno, cambia lo que quieras y el de menor precio va de regalo.',
     h1: 'Rituales de 4',
     intro: [
       'Cuidas de todo el mundo. ¿Y de ti, cuándo? Hemos juntado cuatro productos que se entienden bien entre ellos para que no tengas que pensarlo.',
-      'Cambia cualquiera por otro de su misma familia: el precio se recalcula al momento y, con el 4×3, <strong>el de menor precio va de regalo</strong>.',
+      'Cambia cualquiera por otro de su misma familia: el precio se recalcula al momento y, con el 3+1, <strong>el de menor precio va de regalo</strong>.',
       '🎁 ¿Es para regalar? Llega en caja de regalo y, al pagar, puedes añadir <strong>una tarjeta con tu mensaje, incluida</strong>.',
     ],
     contId: 'rituales-lista',

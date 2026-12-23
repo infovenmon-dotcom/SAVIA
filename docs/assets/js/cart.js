@@ -1,17 +1,17 @@
 /* ===========================================================================
    SAVIA DE ALMA — Carrito + promociones
    Reglas (espejo de la configuracion de Shopify):
-     - 4x3 · POR CADA 4 PRODUCTOS, 1 GRATIS: el de menor precio del pedido.
+     - 3+1 · POR CADA 4 PRODUCTOS, 1 GRATIS: el de menor precio del pedido.
        Escalable: 4 art. = 1 gratis, 8 = 2 gratis, 12 = 3 gratis...
      - Envio: Peninsula 3,95 EUR y Baleares 6 EUR. Gratis desde 20 EUR (ambas zonas).
      - Los precios YA incluyen IVA 21% (no se anaden impuestos).
    =========================================================================== */
 
 const ENVIO_GRATIS_DESDE = 20;
-const ENVIO_TOLERANCIA = 0.10; // se queda corto por <=0,10 € tras el 4x3 -> asumimos la diferencia y damos envío incluido
+const ENVIO_TOLERANCIA = 0.10; // se queda corto por <=0,10 € tras el 3+1 -> asumimos la diferencia y damos envío incluido
 const ENVIO_PENINSULA = 3.95;
 const ENVIO_BALEARES = 6;
-const GRUPO_GRATIS = 4; // 4x3: por cada 4 unidades, la mas barata es gratis
+const GRUPO_GRATIS = 4; // 3+1: por cada 4 unidades, la mas barata es gratis
 const STORAGE_KEY = 'savia_carrito';
 const CP_KEY = 'savia_cp';
 const COD_KEY = 'savia_codigo';
@@ -246,7 +246,7 @@ const Carrito = {
     if (this.items[handle] <= 0) delete this.items[handle];
     this.guardar();
     this.render();
-    // Con el primer producto el carrito se abre solo, para que se vea el 4×3, el envío y el botón de pagar.
+    // Con el primer producto el carrito se abre solo, para que se vea el 3+1, el envío y el botón de pagar.
     if (n > 0 && estabaVacio && typeof abrirCarrito === 'function' && !document.querySelector('#panel-carrito.abierto')) abrirCarrito();
   },
   fijar(handle, n) {
@@ -306,17 +306,17 @@ const Carrito = {
       zonaNoDisponible = true;
     } else if (zona === 'baleares') {
       envioZona = 'baleares';
-      // Gratis desde 20 € también en Baleares (con tolerancia de 0,10 € tras el 4x3).
+      // Gratis desde 20 € también en Baleares (con tolerancia de 0,10 € tras el 3+1).
       if (subtotalConPromo >= ENVIO_GRATIS_DESDE - ENVIO_TOLERANCIA) { envio = 0; envioGratis = true; }
       else envio = ENVIO_BALEARES;
     } else {
       // Península, o sin CP todavía (se muestra la estimación peninsular).
-      // Tolerancia: si tras el 4x3 se queda corto por <=0,10 €, envío incluido igual.
+      // Tolerancia: si tras el 3+1 se queda corto por <=0,10 €, envío incluido igual.
       if (subtotalConPromo >= ENVIO_GRATIS_DESDE - ENVIO_TOLERANCIA) { envio = 0; envioGratis = true; }
       else envio = ENVIO_PENINSULA;
     }
 
-    // Código de descuento: SOLO sobre los productos (subtotal con 4x3), nunca
+    // Código de descuento: SOLO sobre los productos (subtotal con 3+1), nunca
     // sobre el envío. El envío incluido ya se decidió arriba, antes del código.
     let descuentoCodigo = 0;
     // Durante la campaña (Black Friday) los códigos no se acumulan.
@@ -351,7 +351,7 @@ const Carrito = {
     // Avisos tipo Temu al cruzar un umbral (solo tras una interaccion, no al cargar)
     if (this._prev) {
       if (c.gratisCount > this._prev.gratisCount) {
-        mostrarAvisoFlotante('🎁 ¡4×3 conseguido! El producto de menor precio va de regalo');
+        mostrarAvisoFlotante('🎁 ¡3+1 conseguido! El producto de menor precio va de regalo');
         abrirCarrito();
       }
       if (c.envioGratis && !this._prev.envioGratis) {
@@ -380,8 +380,8 @@ function actualizarBarraPromo(c) {
   const regalo = falta === 0
     ? `🎁 ¡Llevas <strong>${c.gratisCount} de regalo</strong>!`
     : (falta === 1
-        ? `🎁 <strong>1 producto más</strong> y el de menor precio va de regalo`
-        : `🎁 Añade <strong>${falta}</strong> y llévate 1 de regalo`);
+        ? `🎁 ¡Ya tienes 3! <strong>El 4.º es de regalo</strong>: añade uno más`
+        : `🎁 Elige <strong>${falta - 1} más</strong> y el 4.º es de regalo`);
   const envio = c.envioGratis
     ? `🚚 <strong>¡Envío incluido!</strong>`
     : `🚚 Te faltan <strong>${eur(c.faltaParaEnvio)}</strong> para el envío incluido`;
@@ -426,7 +426,7 @@ function _textoPlazo() {
   return { entrega, aviso: '' };
 }
 let _codigoAbierto = false;
-/* Con menos de 4 productos: 3 ideas para completar el 4×3 sin salir del carrito. */
+/* Con menos de 4 productos: 3 ideas para completar el 3+1 sin salir del carrito. */
 function _sugerencias(c) {
   if (_campana() || !c.faltaParaProximoGratis || !window.SAVIA_DATA) return '';
   const enCarrito = new Set(Object.keys(Carrito.items || {}));
@@ -489,13 +489,13 @@ function renderPanelCarrito(c) {
   const pgRegalo = Math.round((c.progresoGrupo / c.grupoGratis) * 100);
   let regalo;
   if (falta === 0) {
-    regalo = `<div class="aviso-regalo conseguido">🎉 ¡Llevas <strong>${c.gratisCount} producto${c.gratisCount > 1 ? 's' : ''} de regalo</strong>! Añade <strong>${c.grupoGratis}</strong> más y consigue otro.
+    regalo = `<div class="aviso-regalo conseguido">🎉 ¡Llevas <strong>${c.gratisCount} producto${c.gratisCount > 1 ? 's' : ''} de regalo</strong>! Elige 3 más y el siguiente también es de regalo.
       <div class="barra-regalo"><span style="width:100%"></span></div></div>`;
   } else if (falta === 1) {
-    regalo = `<div class="aviso-regalo cerca">🎁 ¡Solo <strong>1 producto más</strong> y tienes <strong>1 de regalo</strong>!
+    regalo = `<div class="aviso-regalo cerca">🎁 ¡Ya tienes 3! <strong>El 4.º es de regalo</strong>: añade uno más.
       <div class="barra-regalo"><span style="width:${pgRegalo}%"></span></div></div>`;
   } else {
-    regalo = `<div class="aviso-regalo">🎁 Añade <strong>${falta} productos</strong> y consigue <strong>1 de regalo</strong> (4×3: llévate 4, paga 3).
+    regalo = `<div class="aviso-regalo">🎁 <strong>3+1 de regalo:</strong> elige <strong>${falta - 1} más</strong> y el 4.º es de regalo.
       <div class="barra-regalo"><span style="width:${pgRegalo}%"></span></div></div>`;
   }
 
@@ -542,10 +542,10 @@ function renderPanelCarrito(c) {
     </div>
     ${_campana() ? `<div style="background:#1a1a1a;color:#fff;border-radius:8px;padding:7px 10px;margin:4px 0 8px;font-size:.8rem;text-align:center">🖤 <strong>${_campana().nombre}:</strong> −${_campana().pct} % ya aplicado en cada producto</div>` : ''}
     <div class="fila-resumen"><span>Subtotal (${c.unidades} art.)</span><span>${eur(c.subtotal)}</span></div>
-    ${c.ahorroPromo > 0 ? `<div class="fila-resumen"><span class="ahorro">Regalo 4×3 · ${c.gratisCount} de regalo</span><span class="ahorro">−${eur(c.ahorroPromo)}</span></div>` : ''}
+    ${c.ahorroPromo > 0 ? `<div class="fila-resumen"><span class="ahorro">Regalo 3+1 · ${c.gratisCount} de regalo</span><span class="ahorro">−${eur(c.ahorroPromo)}</span></div>` : ''}
     ${c.descuentoCodigo > 0 ? `<div class="fila-resumen"><span class="ahorro">Código ${c.codigo.code}${c.codigo.pct ? ' · ' + c.codigo.pct + '%' : ''}</span><span class="ahorro">−${eur(c.descuentoCodigo)}</span></div>` : ''}
     <div class="fila-resumen"><span>Envío${c.envioZona === 'baleares' ? ' (Baleares)' : ''}</span><span>${c.zonaNoDisponible ? '—' : (c.envioGratis ? 'Incluido' : eur(c.envio))}</span></div>
-    <p style="font-size:.72rem;color:var(--texto-suave);text-align:center;margin:6px 0 8px">🚚 ${plazo.entrega} · 4×3: de cada 4, el de menor precio va de regalo · IVA incluido.</p>
+    <p style="font-size:.72rem;color:var(--texto-suave);text-align:center;margin:6px 0 8px">🚚 ${plazo.entrega} · 3+1: de cada 4, el de menor precio va de regalo · IVA incluido.</p>
     ${badgesPago()}
     ${_cajaGuardarCarrito()}
     <button class="btn btn-secundario btn-bloque" style="margin-top:8px" onclick="cerrarCarrito()">← Seguir comprando</button>

@@ -70,7 +70,7 @@ function bloquePrecio(p, { grande = false } = {}) {
         + `<span class="precio-ahora">${eur(bf)}</span> `
         + `<span class="precio-dto" style="background:#0b0b0b;color:#E0B83A">-${dtoPorcentaje(base, bf)}% BF</span> `
         + `<small>IVA incl.</small>`
-        + `<div style="font-size:.72rem;font-weight:600;color:#9a7a14;margin-top:3px;line-height:1.25">🖤 Y con 4×3: llévate 4, paga 3 · hasta −40 %</div></div>`;
+        + `<div style="font-size:.72rem;font-weight:600;color:#9a7a14;margin-top:3px;line-height:1.25">🖤 Y con 3+1: elige 3 y el 4.º es de regalo · hasta −40 %</div></div>`;
     }
   }
   if (antes !== null) {

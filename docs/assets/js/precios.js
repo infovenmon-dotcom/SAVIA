@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!c) return;
   document.documentElement.classList.add('en-campana');
   document.querySelectorAll('.banner-promo').forEach(function (b) {
-    b.innerHTML = '<strong>🖤 ' + c.nombre.toUpperCase() + ' · −' + c.pct + ' % EN TODO + 4×3</strong><span class="bp-extra"> · hasta −40 %</span> ' +
+    b.innerHTML = '<strong>🖤 ' + c.nombre.toUpperCase() + ' · −' + c.pct + ' % EN TODO + 3+1</strong><span class="bp-extra"> · hasta −40 %</span> ' +
       '<span class="banner-envio">🚚 ENVÍO INCLUIDO desde 20&nbsp;€</span><span class="bp-extra"> · Hasta el 30 de noviembre</span>';
   });
   document.querySelectorAll('.btn-regalo').forEach(function (b) { b.style.display = 'none'; });
@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '<div class="bf-cinta bf-delante">' +
         '<p class="bf-titulo">BLACK FRIDAY</p>' +
         '<p class="bf-grande"><small>HASTA</small> −40%</p>' +
-        '<p class="bf-hasta"><b>−' + c.pct + '% EN TODO + 4×3</b> · DEL 20 AL 30 DE NOVIEMBRE</p>' +
+        '<p class="bf-hasta"><b>−' + c.pct + '% EN TODO + 3+1</b> · DEL 20 AL 30 DE NOVIEMBRE</p>' +
       '</div>';
     const logo = hero.querySelector('.hero-logo');
     if (logo && logo.nextSibling) hero.insertBefore(bloque, logo.nextSibling); else hero.prepend(bloque);
@@ -187,7 +187,7 @@ document.addEventListener('DOMContentLoaded', function () {
   d.href = '/#regalo';
   d.setAttribute('role', 'note');
   d.style.cssText = 'background:#7a1f1f;color:#fff;text-align:center;font-size:.85rem;font-weight:600;padding:.45em .8em;line-height:1.3;letter-spacing:.01em;display:block;text-decoration:none';
-  d.innerHTML = '🎄 Pide hasta el <b>lunes 21</b> y llega para Navidad<span class="an-mas"> · Caja de regalo · 4×3 · Tarjeta con tu mensaje gratis</span>';
+  d.innerHTML = '🎄 Pide hasta el <b>lunes 21</b> y llega para Navidad<span class="an-mas"> · Caja de regalo · 3+1 · Tarjeta con tu mensaje gratis</span>';
   if (!document.getElementById('aviso-navidad-css')) { var st = document.createElement('style'); st.id = 'aviso-navidad-css'; st.textContent = '.aviso-navidad,.aviso-navidad:visited{color:#fff!important;text-decoration:none!important}.aviso-navidad:hover{text-decoration:underline!important}@media(max-width:640px){.aviso-navidad .an-mas{display:none}}'; document.head.appendChild(st); }
   var fija = document.querySelector('.barra-fija');
   var bar = document.getElementById('bar');

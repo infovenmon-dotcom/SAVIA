@@ -70,7 +70,7 @@
     ['', 'Me da igual', ''],
   ];
 
-  /* Para completar el 4×3: que sumar segun la zona elegida. */
+  /* Para completar el 3+1: que sumar segun la zona elegida. */
   var COMPLEMENTO = {
     cabello: ['acondicionador-coco', 'acondicionador-almendra', 'jabon-lavanda', 'exfoliante-cafe-coco'],
     rostro: ['jabon-aceite-arroz', 'exfoliante-zanahoria-lino', 'jabon-karite', 'champu-avena-almendra'],
@@ -118,7 +118,7 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
   var img = function (p) { var u = p.image || ''; return (u && u[0] !== '/' && !/^https?:/.test(u)) ? '/' + u : u; };
 
-  /* 4×3: por cada 4 unidades, la de menor precio gratis. */
+  /* 3+1: por cada 4 unidades, la de menor precio gratis. */
   function totales(handles) {
     var ps = handles.map(prod).filter(Boolean).map(precio).sort(function (a, b) { return a - b; });
     var total = ps.reduce(function (a, b) { return a + b; }, 0);
@@ -198,7 +198,7 @@
     var t = totales(elegidos(cont, rid));
     card.querySelector('.ritual-precio').innerHTML =
       '<s>' + eur(t.total) + '</s> <strong>' + eur(t.pagas) + '</strong>' +
-      '<span>' + ((typeof campanaActiva === 'function' && campanaActiva()) ? '🖤 Black Friday −20 % y con el 4×3' : 'Con el 4×3') + ', el de menor precio (' + eur(t.gratis) + ') va de regalo</span>';
+      '<span>' + ((typeof campanaActiva === 'function' && campanaActiva()) ? '🖤 Black Friday −20 % y con el 3+1' : 'Con el 3+1') + ', el de menor precio (' + eur(t.gratis) + ') va de regalo</span>';
   }
 
   /* ---------- Pagina /encuentra-tu-ritual/ ---------- */
@@ -241,7 +241,7 @@
       var tarjeta = function (hd, sug) {
         var p = prod(hd);
         return '<article class="sel-rec' + (sug ? ' sel-sug' : '') + '">' +
-          (sug ? '<span class="sel-etq">Para completar tu 4×3</span>' : '') +
+          (sug ? '<span class="sel-etq">Para completar tu 3+1</span>' : '') +
           '<a href="/producto/' + p.handle + '/"><img src="' + esc(img(p)) + '" alt="' + esc(p.title) + '" width="200" height="200" loading="lazy"></a>' +
           '<h3><a href="/producto/' + p.handle + '/">' + esc(p.title) + '</a></h3>' +
           '<p class="sel-short">' + esc((p.short || '').split('·')[0]) + '</p>' +
@@ -252,7 +252,7 @@
       return '<section class="sel-res" aria-live="polite"><h2>Tu ritual</h2>' +
         '<div class="sel-grid">' + recs.map(function (x) { return tarjeta(x, false); }).join('') + (cuarto ? tarjeta(cuarto, true) : '') + '</div>' +
         (todos.length === 4
-          ? '<div class="sel-total"><p><s>' + eur(t.total) + '</s> <strong>' + eur(t.pagas) + '</strong> los 4 con el 4×3</p>' +
+          ? '<div class="sel-total"><p><s>' + eur(t.total) + '</s> <strong>' + eur(t.pagas) + '</strong> los 4 con el 3+1</p>' +
             '<button class="btn btn-primario" type="button" data-anadir-todos="' + todos.join(',') + '">Añadir los 4 al carrito</button></div>'
           : '<div class="sel-total"><button class="btn btn-primario" type="button" data-anadir-todos="' + todos.join(',') + '">Añadir al carrito</button></div>') +
         '<p class="sel-nota">Recomendaciones según el tipo de cabello o piel y el aroma de cada producto. ¿Dudas? Escríbenos y te ayudamos a elegir.</p>' +

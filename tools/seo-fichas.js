@@ -1,10 +1,10 @@
 /* SEO de las fichas de producto: título de Google (<title>) y descripción.
    Estilo: lo que se busca + para quién + formato, como hacen los que salen
    primeros en "champú sólido". Sin promesas médicas nuevas: tipo de piel o
-   cabello, aroma y formato. La descripción cierra con el 4×3 y el envío.
+   cabello, aroma y formato. La descripción cierra con el 3+1 y el envío.
    Si un producto no está aquí, el generador usa su título y su "short". */
-const CIERRE = 'Vegano, hecho a mano en España. 4×3 y envío incluido desde 20 €.';
-const CIERRE_NOV = 'Hecho a mano en España. 4×3 y envío incluido desde 20 €.';
+const CIERRE = 'Vegano, hecho a mano en España. 3+1 de regalo y envío incluido desde 20 €.';
+const CIERRE_NOV = 'Hecho a mano en España. 3+1 de regalo y envío incluido desde 20 €.';
 const CIERRE_ACC = 'Envío incluido desde 20 €.';
 
 const SEO = {

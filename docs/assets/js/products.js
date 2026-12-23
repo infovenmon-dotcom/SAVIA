@@ -3146,7 +3146,7 @@ window.SAVIA_DATA = {
       "galeriaBloque": "Así es tu Ritual de Calma",
       "montaTuyo": {
         "titulo": "¿Prefieres montar el tuyo?",
-        "texto": "Elige 4 productos de toda la gama y paga solo 3: el de menor precio va de regalo. También llega en caja de regalo y con tu mensaje.",
+        "texto": "Elige 3 productos de toda la gama y el 4.º es de regalo (el de menor precio). También llega en caja de regalo y con tu mensaje.",
         "boton": "Montar mi ritual de 4 →",
         "url": "/regalo-4x3/",
         "productos": [
@@ -3207,7 +3207,7 @@ window.SAVIA_DATA = {
       "mensajeRegalo": "¿Es para regalar? Al pagar, escribe unas palabras para quien lo recibe y las incluimos en una tarjeta dentro de la caja. Va incluida.",
       "montaTuyo": {
         "titulo": "¿Prefieres montar el tuyo?",
-        "texto": "Elige 4 productos de toda la gama y paga solo 3: el de menor precio va de regalo. También llega en caja de regalo y con tu mensaje.",
+        "texto": "Elige 3 productos de toda la gama y el 4.º es de regalo (el de menor precio). También llega en caja de regalo y con tu mensaje.",
         "boton": "Montar mi ritual de 4 →",
         "url": "/regalo-4x3/",
         "productos": [
@@ -3281,7 +3281,7 @@ window.SAVIA_DATA = {
       "mensajeRegalo": "¿Es para regalar? Al pagar, escribe unas palabras para quien lo recibe y las incluimos en una tarjeta dentro de la caja. Va incluida.",
       "montaTuyo": {
         "titulo": "¿Prefieres montar el tuyo?",
-        "texto": "Elige 4 productos de toda la gama y paga solo 3: el de menor precio va de regalo. También llega en caja de regalo y con tu mensaje.",
+        "texto": "Elige 3 productos de toda la gama y el 4.º es de regalo (el de menor precio). También llega en caja de regalo y con tu mensaje.",
         "boton": "Montar mi ritual de 4 →",
         "url": "/regalo-4x3/",
         "productos": [

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Genera docs/ideas-regalo/index.html: página indexable con los sets de regalo,
-los kits con 4x3 y el acceso a «monta tu caja». Toma cabecera, pie y scripts de
+los kits con 3+1 y el acceso a «monta tu caja». Toma cabecera, pie y scripts de
 tienda.html y precios/fotos de products.js. Ejecutar tras generar-fichas.js."""
 import json, re, html, os
 RAIZ = os.path.join(os.path.dirname(__file__), '..', 'docs')
@@ -51,7 +51,7 @@ def tarjeta_kit(nombre, txt, hs):
     <h3>{e(nombre)}</h3>
     <p>{e(txt)}</p>
     <ul>{lis}</ul>
-    <div class="ir-pp"><s>{eur(s)}</s> <b>{eur(s - m)}</b><span>4×3: ahorras {eur(m)}</span></div>
+    <div class="ir-pp"><s>{eur(s)}</s> <b>{eur(s - m)}</b><span>3+1: ahorras {eur(m)}</span></div>
     <div class="ir-btns"><button class="btn btn-primario" onclick="{js};abrirCarrito()">Añadir el kit</button></div>
   </div>
 </article>'''
@@ -59,13 +59,13 @@ def tarjeta_kit(nombre, txt, hs):
 FAQ = [
     ('¿Los pedidos llegan en caja de regalo?', 'Sí. Todos los pedidos van en caja de regalo y el paquete no lleva precios. Los sets llegan en su caja kraft.'),
     ('¿Puedo añadir un mensaje para la persona que lo recibe?', 'Sí. En el carrito, marca «¿Es para regalar?» y escribe tu mensaje: lo incluimos en una tarjeta dentro de la caja, incluida.'),
-    ('¿Cómo funciona el 4×3?', 'De cada 4 productos que elijas, el de menor precio va de regalo. Se aplica solo en el carrito y vale con cualquier combinación de la tienda.'),
+    ('¿Cómo funciona el 3+1?', 'De cada 4 productos que elijas, el de menor precio va de regalo. Se aplica solo en el carrito y vale con cualquier combinación de la tienda.'),
     ('¿Cuánto tarda en llegar?', 'Preparamos los pedidos en 1–2 días laborables y llegan en 24–48 h en Península. El envío va incluido a partir de 20 €.'),
     ('¿Son productos naturales?', 'Es cosmética sólida hecha a mano en España, sin plástico y cruelty free, con muchas opciones veganas.'),
 ]
 
 titulo = 'Ideas para regalar · Sets y kits de cosmética natural · Savia de Alma'
-desc = 'Ideas de regalo de cosmética sólida natural: sets con sales de Epsom y jabones artesanos, kits de champú y jabón con 4×3, o monta tu propia caja de regalo con tu mensaje.'
+desc = 'Ideas de regalo de cosmética sólida natural: sets con sales de Epsom y jabones artesanos, kits de champú y jabón con el 3+1 de regalo, o monta tu propia caja de regalo con tu mensaje.'
 ld = [
     {"@context": "https://schema.org", "@type": "ItemList", "name": "Ideas para regalar",
      "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITIO}/producto/{h}/", "name": P[h]['title']} for i, (h, _, _) in enumerate(SETS)]},
@@ -111,8 +111,8 @@ cuerpo = f'''
   <section class="ir-hero"><div class="contenedor">
     <nav aria-label="Migas" style="font-size:.85rem;margin-bottom:8px"><a href="/">Inicio</a> › Ideas para regalar</nav>
     <h1>Ideas para regalar</h1>
-    <p>Regalos de cosmética natural que se usan de verdad: <strong>sets listos para regalar</strong>, <strong>kits con el 4×3</strong> o una <strong>caja que montas tú</strong> con 4 productos a elegir. Todos llegan en caja de regalo y, si quieres, con una tarjeta con tu mensaje incluida.</p>
-    <div class="ir-chips"><a href="#sets">🎁 Sets de regalo</a><a href="#kits">Kits con 4×3</a><a href="#monta">Monta tu caja</a></div>
+    <p>Regalos de cosmética natural que se usan de verdad: <strong>sets listos para regalar</strong>, <strong>kits con el 3+1</strong> o una <strong>caja que montas tú</strong> con 4 productos a elegir. Todos llegan en caja de regalo y, si quieres, con una tarjeta con tu mensaje incluida.</p>
+    <div class="ir-chips"><a href="#sets">🎁 Sets de regalo</a><a href="#kits">Kits con el 3+1</a><a href="#monta">Monta tu caja</a></div>
   </div></section>
 
   <section class="seccion ir-sec" id="sets"><div class="contenedor">
@@ -122,7 +122,7 @@ cuerpo = f'''
   </div></section>
 
   <section class="seccion ir-sec" id="kits"><div class="contenedor">
-    <h2>Kits con el 4×3</h2>
+    <h2>Kits con el 3+1</h2>
     <p>Cuatro productos que combinan bien: el de menor precio va de regalo.</p>
     <div class="ir-grid">{''.join(tarjeta_kit(*k) for k in KITS)}</div>
   </div></section>
@@ -132,8 +132,8 @@ cuerpo = f'''
       <div class="slots" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
       <div style="flex:1 1 300px">
         <h2>¿Prefieres montar el tuyo?</h2>
-        <p style="margin:6px 0 14px;line-height:1.6">Elige 4 productos de toda la tienda (champús, jabones, desodorantes, faciales…) y te los mandamos juntos en una caja de regalo. Con el 4×3, el de menor precio va de regalo.</p>
-        <a class="btn btn-primario" href="/#crea-tu-caja">🎁 Montar mi caja</a> <a class="ir-link" href="/regalo-4x3/" style="margin-left:10px;color:#2b1d0d">Ver toda la tienda con el 4×3 →</a>
+        <p style="margin:6px 0 14px;line-height:1.6">Elige 4 productos de toda la tienda (champús, jabones, desodorantes, faciales…) y te los mandamos juntos en una caja de regalo. Con el 3+1, el de menor precio va de regalo.</p>
+        <a class="btn btn-primario" href="/#crea-tu-caja">🎁 Montar mi caja</a> <a class="ir-link" href="/regalo-4x3/" style="margin-left:10px;color:#2b1d0d">Ver toda la tienda con el 3+1 →</a>
       </div>
     </div>
   </div></section>

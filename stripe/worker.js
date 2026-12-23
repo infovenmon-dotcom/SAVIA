@@ -515,7 +515,7 @@ async function crearCheckout(request, env, cors) {
     form.append(`line_items[${i}][quantity]`, String(qty));
     form.append(`line_items[${i}][price_data][currency]`, 'eur');
     form.append(`line_items[${i}][price_data][unit_amount]`, '0');
-    form.append(`line_items[${i}][price_data][product_data][name]`, '🎁 Regalo (gratis): ' + productos[handle].title);
+    form.append(`line_items[${i}][price_data][product_data][name]`, '🎁 De regalo (3+1): ' + productos[handle].title);
     i++;
   }
 
