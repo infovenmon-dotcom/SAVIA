@@ -1550,7 +1550,8 @@ async function pruebaTarjetaRegalo() {
   msg.textContent = 'Creando y enviando…';
   try {
     const d = await _postAdmin('/admin/tarjetas', { accion: 'prueba', importe: 25, para: 'Carmen', msg: 'Tarjeta de prueba de Savia de Alma.', de: 'Laura y Javier' });
-    msg.textContent = d.enviado ? 'Enviada: ' + d.code + ' (revisa el correo y luego anúlala)' : 'Creada ' + d.code + ' pero el correo falló (' + d.estado + ')';
+    if (d.error) { msg.textContent = 'Error: ' + d.error; return; }
+    msg.textContent = d.enviado ? 'Enviada: ' + d.code + ' (revisa el correo y luego anúlala)' : 'Creada ' + d.code + ' pero el correo falló (' + d.estado + ') ' + (d.detalle || '');
     cargarTarjetasRegalo();
   } catch (e) { msg.textContent = 'Error: ' + e.message; }
 }

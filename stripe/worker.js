@@ -331,7 +331,8 @@ async function buscarCodigoStripe(env, codigo) {
       return null;
     }
     const pc = j.data[0];
-    let cup = pc.coupon;
+    // Con la API de Stripe 2026 el cupón va en pc.promotion.coupon (antes, pc.coupon).
+    let cup = pc.coupon || (pc.promotion && pc.promotion.coupon);
     // El cupón puede venir como objeto o como id (string). Si falta el %/importe,
     // lo pedimos directamente a /coupons para leerlo con seguridad.
     if (!cup || typeof cup === 'string' || (cup.percent_off == null && cup.amount_off == null)) {
@@ -4069,6 +4070,17 @@ const SEG_CUPON_ID = 'SOSTENIBLE10';
 const SEG_PCT = 10;
 const SEG_VALIDEZ_DIAS = 30;
 
+/* Crea un código promocional para un cupón. La API de Stripe 2026 pide
+   promotion[type]=coupon + promotion[coupon]; las anteriores, coupon=. Se
+   prueba la nueva y, si Stripe no la reconoce, la antigua. */
+async function _crearPromoCode(env, cuponId, campos) {
+  let r = await _stripeForm(env, 'promotion_codes', { 'promotion[type]': 'coupon', 'promotion[coupon]': cuponId, ...campos });
+  if (!r.ok && /unknown|promotion/i.test(JSON.stringify(r.j && r.j.error || ''))) {
+    r = await _stripeForm(env, 'promotion_codes', { coupon: cuponId, ...campos });
+  }
+  return r;
+}
+
 async function _stripeForm(env, ruta, campos) {
   const r = await fetch('https://api.stripe.com/v1/' + ruta, {
     method: 'POST',
@@ -4098,8 +4110,8 @@ async function _codigoSostenible(env, email, prefijo = 'SOSTENIBLE', origen = 's
     const rnd = crypto.getRandomValues(new Uint8Array(5));
     for (const b of rnd) suf += abc[b % abc.length];
     const code = prefijo + '-' + suf;
-    const r = await _stripeForm(env, 'promotion_codes', {
-      coupon: SEG_CUPON_ID, code, max_redemptions: '1',
+    const r = await _crearPromoCode(env, SEG_CUPON_ID, {
+      code, max_redemptions: '1',
       expires_at: String(Math.floor(Date.now() / 1000) + SEG_VALIDEZ_DIAS * 86400),
       'metadata[email]': email, 'metadata[origen]': origen,
     });
@@ -4653,8 +4665,15 @@ export default {
       if (path === '/validar-codigo' && request.method === 'POST') {
         let b = {}; try { b = await request.json(); } catch { /* */ }
         if (campanaActiva(await getConfig(env))) return jsonResp({ valido: false, motivo: 'campana' }, 200, cors);
+        // Límite: 20 códigos fallidos por hora y conexión, para que nadie pruebe códigos en masa.
+        const kCod = 'codip:' + _ipCliente(request);
+        const fallos = env.SAVIA_KV ? (parseInt(await env.SAVIA_KV.get(kCod) || '0', 10) || 0) : 0;
+        if (fallos >= 20) return jsonResp({ valido: false, motivo: 'limite' }, 429, cors);
         const promo = await buscarCodigoStripe(env, b.codigo);
-        if (!promo) return jsonResp({ valido: false }, 200, cors);
+        if (!promo) {
+          if (env.SAVIA_KV) await env.SAVIA_KV.put(kCod, String(fallos + 1), { expirationTtl: 3600 });
+          return jsonResp({ valido: false }, 200, cors);
+        }
         return jsonResp({ valido: true, codigo: promo.code, pct: promo.pct, amountOff: promo.amountOff }, 200, cors);
       }
       // Tarjeta regalo digital: pago y gestión desde el panel.
@@ -4775,8 +4794,8 @@ async function emitirTarjeta(env, { importe, para, msg, de, email, origen, sesio
   if (!cup.ok) throw new Error('cupón tarjeta: ' + JSON.stringify(cup.j && cup.j.error));
   for (let intento = 0; intento < 4; intento++) {
     const code = _tarjetaCodigo();
-    const pc = await _stripeForm(env, 'promotion_codes', {
-      coupon: cup.j.id, code, max_redemptions: '1', expires_at: String(exp), 'metadata[tipo]': 'tarjeta',
+    const pc = await _crearPromoCode(env, cup.j.id, {
+      code, max_redemptions: '1', expires_at: String(exp), 'metadata[tipo]': 'tarjeta',
     });
     if (!pc.ok) { console.error('promo tarjeta:', pc.status, JSON.stringify(pc.j && pc.j.error)); continue; }
     const rec = {
@@ -4988,9 +5007,13 @@ async function manejarTarjetasAdmin(request, env, cors) {
   if (accion === 'prueba') {
     const importe = Number(b.importe) || 25;
     const destino = String(b.to || env.ORDER_EMAIL_TO || '').trim();
-    const rec = await emitirTarjeta(env, { importe, para: _tarjetaTexto(b.para, 40) || 'Prueba', msg: _tarjetaTexto(b.msg, 220), de: _tarjetaTexto(b.de, 40), email: destino, origen: 'prueba' });
-    const r = await enviarTarjeta(env, rec, destino);
-    return jsonResp({ ok: true, code: rec.code, enviado: r.ok, estado: r.status, proveedor: r.proveedor }, 200, cors);
+    try {
+      const rec = await emitirTarjeta(env, { importe, para: _tarjetaTexto(b.para, 40) || 'Prueba', msg: _tarjetaTexto(b.msg, 220), de: _tarjetaTexto(b.de, 40), email: destino, origen: 'prueba' });
+      const r = await enviarTarjeta(env, rec, destino);
+      return jsonResp({ ok: true, code: rec.code, enviado: r.ok, estado: r.status, proveedor: r.proveedor, detalle: r.ok ? '' : String(r.body || '').slice(0, 200) }, 200, cors);
+    } catch (e) {
+      return jsonResp({ ok: false, error: String(e && e.message || e).slice(0, 300) }, 200, cors);
+    }
   }
   if (accion === 'pdf') {
     // Vista previa del PDF (sin crear nada en Stripe).

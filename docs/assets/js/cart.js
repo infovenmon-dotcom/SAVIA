@@ -587,7 +587,7 @@ async function aplicarCodigoTexto(code) {
       // lo deducimos del número del propio código (convención: RAKEL10 = 10%).
       // Es SOLO para mostrar el descuento en el carrito; el descuento real lo
       // aplica Stripe al pagar (con el promotion_code), así que el cobro es exacto.
-      if (!pct && !amountOff) {
+      if (!pct && !amountOff && !/^SAVIA-/i.test(String(d.codigo || code))) {
         const m = String(d.codigo || code).match(/(\d{1,2})\s*$/);
         if (m) { const n = parseInt(m[1], 10); if (n >= 1 && n <= 90) pct = n; }
       }
