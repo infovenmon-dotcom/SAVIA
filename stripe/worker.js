@@ -981,7 +981,8 @@ async function manejarWebhook(request, env) {
       try { await venderTarjeta(sesion, env); } catch (e) { console.error('tarjeta regalo:', e); }
       return new Response('ok', { status: 200 });
     }
-    if (sesion.payment_status === 'paid') {
+    // 'no_payment_required': pedido de 0 € porque una tarjeta regalo lo cubre entero.
+    if (sesion.payment_status === 'paid' || sesion.payment_status === 'no_payment_required') {
       let cart = {};
       if (sesion.metadata && sesion.metadata.cart) {
         try { cart = JSON.parse(sesion.metadata.cart); } catch { cart = {}; }

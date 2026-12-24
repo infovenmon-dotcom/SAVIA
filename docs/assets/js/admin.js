@@ -1543,3 +1543,14 @@ async function pdfTarjetaRegalo() {
     msg.textContent = '';
   } catch (e) { msg.textContent = 'Error: ' + e.message; }
 }
+
+async function pruebaTarjetaRegalo() {
+  const msg = document.getElementById('tg-msg');
+  if (!confirm('Se creará una tarjeta REAL de 25 € (código válido) y te llegará al correo de avisos de pedidos. Luego puedes anularla aquí. ¿Seguir?')) return;
+  msg.textContent = 'Creando y enviando…';
+  try {
+    const d = await _postAdmin('/admin/tarjetas', { accion: 'prueba', importe: 25, para: 'Carmen', msg: 'Tarjeta de prueba de Savia de Alma.', de: 'Laura y Javier' });
+    msg.textContent = d.enviado ? 'Enviada: ' + d.code + ' (revisa el correo y luego anúlala)' : 'Creada ' + d.code + ' pero el correo falló (' + d.estado + ')';
+    cargarTarjetasRegalo();
+  } catch (e) { msg.textContent = 'Error: ' + e.message; }
+}
