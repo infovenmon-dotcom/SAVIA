@@ -437,3 +437,5 @@ html.intro-lock,html.intro-lock body{overflow:hidden;touch-action:none;height:10
 .tr-home-lista{list-style:none;padding:0;margin:1rem 0 1.6rem}
 .tr-home-lista li{padding:.35rem 0;font-size:.98rem}
 @media(max-width:860px){.tr-home{padding:3.2rem 1.1rem}.tr-home-in{grid-template-columns:1fr;gap:2rem}.tr-home-img{transform:none}}
+
+.btn-tarjeta{border-color:#d9b872!important;color:#f3d48a!important;justify-content:center;text-align:center}
