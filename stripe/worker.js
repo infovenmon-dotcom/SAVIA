@@ -4978,7 +4978,7 @@ async function enviarTarjeta(env, rec, to, { saldo = false } = {}) {
     <p style="margin:0 0 12px">${intro}</p>
     ${_tarjetaHtmlMail(rec)}
     <p style="margin:0 0 8px"><strong>Cómo se usa:</strong> elige los productos en <a href="https://saviadealma.com/tienda.html" style="color:#1f5c46">saviadealma.com</a> y escribe el código en el carrito, donde pone «¿Código de descuento?».</p>
-    <p style="margin:0;font-size:13px;color:#666">Se suma al 3+1 de regalo; no se acumula con otros códigos. Si el pedido es menor que el saldo, te enviamos lo que sobra en un código nuevo.</p>
+    <p style="margin:0;font-size:13px;color:#666">Si el pedido vale más, se descuenta la tarjeta y solo pagas la diferencia; si vale menos, te enviamos lo que sobra en un código nuevo. Se suma al 3+1 de regalo; no se acumula con otros códigos.</p>
   </div></div>`;
   return enviarEmail(env, {
     to, subject: titulo + ' · Savia de Alma', html,

@@ -424,3 +424,16 @@ html.intro-lock,html.intro-lock body{overflow:hidden;touch-action:none;height:10
 @media (max-width:760px){.col2{padding:3rem 1.2rem}.col2-tabs{flex-wrap:nowrap;overflow-x:auto;margin:.4rem -1.2rem 1.2rem;padding:0 1.2rem;scrollbar-width:none}.col2-tabs button{flex:0 0 auto}
 .col2-grid{grid-template-columns:1fr;gap:.6rem}.col2-art{width:min(62vw,300px);justify-self:center}.col2 h2{font-size:2.1rem}}
 @media (min-width:761px){.nat-in{padding-top:6.5rem;padding-bottom:5rem}.nat h1{font-size:clamp(3.4rem,7vw,6.6rem)}}
+
+/* Tarjeta regalo en la portada */
+.tr-home{background:#f6efe2;padding:5.5rem 1.25rem 4.5rem}
+.tr-home-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+.tr-home-img{display:block;border-radius:14px;overflow:hidden;box-shadow:0 22px 50px rgba(31,92,70,.25);transform:rotate(-1.5deg);transition:transform .3s}
+.tr-home-img:hover{transform:rotate(0) scale(1.02)}
+.tr-home-img img{display:block;width:100%;height:auto}
+.tr-home-txt .kick{color:#b8924a}
+.tr-home-txt h2{margin:.2rem 0 1rem;color:#1f5c46}
+.tr-home-txt p{line-height:1.6}
+.tr-home-lista{list-style:none;padding:0;margin:1rem 0 1.6rem}
+.tr-home-lista li{padding:.35rem 0;font-size:.98rem}
+@media(max-width:860px){.tr-home{padding:3.2rem 1.1rem}.tr-home-in{grid-template-columns:1fr;gap:2rem}.tr-home-img{transform:none}}
