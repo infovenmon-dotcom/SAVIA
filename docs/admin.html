@@ -316,6 +316,16 @@
         </div>
         <p class="nota" style="margin-top:10px">El IVA se calcula al 21% sobre el total (los precios ya incluyen IVA). Confírmalo con tu gestor; algunos productos podrían tener otro tipo.</p>
       </div>
+      <div class="admin-caja">
+        <h2 style="color:var(--verde-oscuro);font-size:1.2rem;margin:0 0 4px">🎁 Tarjetas regalo</h2>
+        <p class="nota" style="margin-bottom:12px">Las que se han vendido (y los saldos que sobran), con su código y si ya se usaron. Se venden en <a href="/tarjeta-regalo/" target="_blank">saviadealma.com/tarjeta-regalo/</a>.</p>
+        <div class="fila-top">
+          <button class="btn btn-primario" onclick="cargarTarjetasRegalo()">Ver tarjetas</button>
+          <button class="btn btn-secundario" onclick="pdfTarjetaRegalo()">Ver PDF de ejemplo</button>
+          <span class="msg" id="tg-msg"></span>
+        </div>
+        <div id="tg-lista" style="margin-top:12px"></div>
+      </div>
       </div><!-- /tab-cuentas -->
 
       <div id="tab-beneficio" class="oculto">
@@ -418,6 +428,6 @@
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/products.js?v=20261223-1"></script>
-  <script src="assets/js/admin.js?v=20261216-1"></script>
+  <script src="assets/js/admin.js?v=20261224-1"></script>
 </body>
 </html>

@@ -422,7 +422,7 @@ function _textoPlazo() {
   const ahora = Date.now();
   const entrega = 'Preparamos en 1–2 días laborables y llega en 24–48 h (Península) o 48–72 h (Baleares) con CTT';
   if (ahora < REYES_LIMITE) return { entrega, aviso: '👑 Para Reyes: pide antes del jueves 31 a las 17:00' };
-  if (ahora < REYES_FIN) return { entrega, aviso: 'Los pedidos de hoy ya llegan después de Reyes', tarde: true };
+  if (ahora < REYES_FIN) return { entrega, aviso: 'Los pedidos de hoy ya llegan después de Reyes · <a href="/tarjeta-regalo/" style="color:inherit">🎁 Regala una tarjeta: llega al momento</a>', tarde: true };
   return { entrega, aviso: '' };
 }
 let _codigoAbierto = false;
@@ -452,6 +452,8 @@ function _sugerencias(c) {
 /* Avisos con fecha de caducidad (p. ej. «Para Reyes…»): se ocultan solos al pasar la fecha. */
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-hasta]').forEach(el => { if (Date.now() > Date.parse(el.dataset.hasta)) el.remove(); });
+  // [data-desde]: solo aparece a partir de esa fecha (p. ej. la tarjeta regalo tras el corte de Reyes).
+  document.querySelectorAll('[data-desde]').forEach(el => { if (Date.now() < Date.parse(el.dataset.desde)) el.remove(); else el.hidden = false; });
 });
 
 /* ---------- Panel lateral del carrito ---------- */

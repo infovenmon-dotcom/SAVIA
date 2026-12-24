@@ -631,14 +631,17 @@ async function getSesionCompleta(sesion, env) {
    { ok, status, body, proveedor }. */
 function hayEmail(env) { return !!(env.RESEND_API_KEY || env.EMAIL_API_KEY); }
 
-async function enviarEmail(env, { to, subject, html, replyTo, fromName, soloBrevo }) {
+async function enviarEmail(env, { to, subject, html, replyTo, fromName, soloBrevo, adjuntos }) {
   const fromEmail = env.ORDER_EMAIL_FROM || env.ORDER_EMAIL_TO;
   const nombre = fromName || 'Savia de Alma';
   let resendFallo = false;
   if (!to || !fromEmail) return { ok: false, status: 0, body: 'faltan destinatario/remitente', proveedor: null };
+  // adjuntos: [{ nombre, base64 }] (p. ej. el PDF de la tarjeta regalo).
+  const adj = Array.isArray(adjuntos) ? adjuntos.filter(a => a && a.nombre && a.base64) : [];
   if (env.RESEND_API_KEY && !(soloBrevo && env.EMAIL_API_KEY)) {
     const cuerpo = { from: `${nombre} <${fromEmail}>`, to: [to], subject, html };
     if (replyTo) cuerpo.reply_to = replyTo;
+    if (adj.length) cuerpo.attachments = adj.map(a => ({ filename: a.nombre, content: a.base64 }));
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { 'Authorization': 'Bearer ' + String(env.RESEND_API_KEY).trim(), 'Content-Type': 'application/json' },
@@ -654,6 +657,7 @@ async function enviarEmail(env, { to, subject, html, replyTo, fromName, soloBrev
   if (env.EMAIL_API_KEY) {
     const payload = { sender: { email: fromEmail, name: nombre }, to: [{ email: to }], subject, htmlContent: html };
     if (replyTo) payload.replyTo = { email: replyTo };
+    if (adj.length) payload.attachment = adj.map(a => ({ name: a.nombre, content: a.base64 }));
     const r = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: { 'api-key': env.EMAIL_API_KEY, 'Content-Type': 'application/json', 'accept': 'application/json' },
@@ -971,6 +975,12 @@ async function manejarWebhook(request, env) {
 
   if (evento.type === 'checkout.session.completed') {
     const sesion = evento.data?.object || {};
+    // Compra de una TARJETA REGALO digital: no es un pedido físico (sin stock,
+    // envío ni factura). Se emite el código y se manda el PDF por correo.
+    if (sesion.payment_status === 'paid' && sesion.metadata && sesion.metadata.tipo === 'tarjeta') {
+      try { await venderTarjeta(sesion, env); } catch (e) { console.error('tarjeta regalo:', e); }
+      return new Response('ok', { status: 200 });
+    }
     if (sesion.payment_status === 'paid') {
       let cart = {};
       if (sesion.metadata && sesion.metadata.cart) {
@@ -1068,6 +1078,8 @@ async function manejarWebhook(request, env) {
           }
         }
       } catch (e) { console.error('registro pedido:', e); }
+      // 3b) Si pagó con una tarjeta regalo y le sobró saldo, se le envía el resto.
+      try { await canjeTarjeta(full, sesion, env, emailCli); } catch (e) { console.error('canje tarjeta:', e); }
       // 4) Generar y guardar la factura numerada.
       try { await generarFactura(full, env); } catch (e) { console.error('factura:', e); }
       // 5) Avisar por email del pedido al DUEÑO (sin romper el webhook si fallara).
@@ -4644,6 +4656,13 @@ export default {
         if (!promo) return jsonResp({ valido: false }, 200, cors);
         return jsonResp({ valido: true, codigo: promo.code, pct: promo.pct, amountOff: promo.amountOff }, 200, cors);
       }
+      // Tarjeta regalo digital: pago y gestión desde el panel.
+      if (path === '/tarjeta-regalo' && request.method === 'POST') {
+        return await crearCheckoutTarjeta(request, env, cors);
+      }
+      if (path === '/admin/tarjetas' && request.method === 'POST') {
+        return await manejarTarjetasAdmin(request, env, cors);
+      }
       // Pago: raíz o /checkout.
       if ((path === '/' || path === '/checkout') && request.method === 'POST') {
         return await crearCheckout(request, env, cors);
@@ -4677,3 +4696,325 @@ export default {
 /* deploy: 20260620T152910Z */
 
 // redeploy: fix cupon pct 20260901-1348
+
+/* ===================== TARJETA REGALO DIGITAL =====================
+   Bono de 25/35/50 € que se compra en /tarjeta-regalo/, llega al momento en
+   PDF por correo y se canjea escribiendo el código en el carrito.
+   Por dentro es un código promocional de Stripe de UN uso con un cupón de
+   importe fijo: el carrito y el pago ya lo entienden sin cambios. Se suma al
+   3+1 (que va en el precio) pero no a otros códigos (solo cabe uno).
+   Si el pedido gasta menos que el saldo, el resto se envía como código nuevo.
+   Registro en KV: gc:<CÓDIGO> y gcses:<sesión> (para no emitir dos veces). */
+const TARJETA_IMPORTES = [25, 35, 50];
+const TARJETA_MESES = 6;
+const TARJETA_LOGO_URL = 'https://saviadealma.com/assets/img/tarjeta-logo.jpg';
+
+function _tarjetaCodigo() {
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const b = crypto.getRandomValues(new Uint8Array(8));
+  let s = '';
+  for (let i = 0; i < 8; i++) { s += A[b[i] % A.length]; if (i === 3) s += '-'; }
+  return 'SAVIA-' + s;
+}
+function _tarjetaTexto(v, n) {
+  return String(v || '').replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, '').replace(/\n{2,}/g, '\n').trim().slice(0, n);
+}
+function _fechaES(ts) {
+  const d = new Date(ts * 1000);
+  return String(d.getUTCDate()).padStart(2, '0') + '/' + String(d.getUTCMonth() + 1).padStart(2, '0') + '/' + d.getUTCFullYear();
+}
+function _eurES(n) { return (Math.round(n * 100) / 100).toFixed(2).replace('.', ',').replace(',00', '') + ' €'; }
+
+async function crearCheckoutTarjeta(request, env, cors) {
+  let body = {};
+  try { body = await request.json(); } catch { /* */ }
+  const importe = Number(body.importe);
+  if (!TARJETA_IMPORTES.includes(importe)) return jsonResp({ error: 'importe' }, 400, cors);
+  const base = String(env.ALLOWED_ORIGIN || 'https://saviadealma.com').replace(/\/$/, '');
+  const _lim = v => String(v || '').toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 30);
+  const org = (body.origen && typeof body.origen === 'object') ? body.origen : {};
+  const form = new URLSearchParams();
+  form.append('mode', 'payment');
+  form.append('success_url', base + '/tarjeta-regalo/?pago=ok');
+  form.append('cancel_url', base + '/tarjeta-regalo/?pago=cancelado');
+  form.append('locale', 'es');
+  form.append('line_items[0][quantity]', '1');
+  form.append('line_items[0][price_data][currency]', 'eur');
+  form.append('line_items[0][price_data][unit_amount]', String(importe * 100));
+  form.append('line_items[0][price_data][product_data][name]', 'Tarjeta regalo Savia de Alma · ' + importe + ' €');
+  form.append('line_items[0][price_data][product_data][description]', 'Digital: llega al momento por correo en PDF. Válida ' + TARJETA_MESES + ' meses en saviadealma.com.');
+  form.append('metadata[tipo]', 'tarjeta');
+  form.append('metadata[importe]', String(importe));
+  form.append('metadata[para]', _tarjetaTexto(body.para, 40));
+  form.append('metadata[msg]', _tarjetaTexto(body.msg, 220));
+  form.append('metadata[de]', _tarjetaTexto(body.de, 40));
+  form.append('metadata[origen]', _lim(org.s) || 'directo');
+  if (_lim(org.c)) form.append('metadata[utm_campaign]', _lim(org.c));
+  form.append('custom_text[submit][message]', 'Recibirás la tarjeta en PDF en tu correo en un minuto, lista para imprimir o enviar por WhatsApp. Se canjea en saviadealma.com escribiendo el código en el carrito.');
+  const r = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer ' + env.STRIPE_SECRET_KEY, 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: form.toString(),
+  });
+  const s = await r.json();
+  if (!r.ok) { console.error('Stripe tarjeta:', s); return jsonResp({ error: 'Stripe', detalle: s.error?.message }, 502, cors); }
+  return jsonResp({ url: s.url }, 200, cors);
+}
+
+/* Crea en Stripe el cupón (importe fijo, un uso) y el código; guarda el registro. */
+async function emitirTarjeta(env, { importe, para, msg, de, email, origen, sesion }) {
+  const ahora = new Date();
+  const cad = new Date(Date.UTC(ahora.getUTCFullYear(), ahora.getUTCMonth() + TARJETA_MESES, ahora.getUTCDate(), 22, 59, 0));
+  const exp = Math.floor(cad.getTime() / 1000);
+  const cents = Math.round(importe * 100);
+  const cup = await _stripeForm(env, 'coupons', {
+    amount_off: String(cents), currency: 'eur', duration: 'once', max_redemptions: '1', redeem_by: String(exp),
+    name: 'Tarjeta regalo ' + _eurES(importe), 'metadata[tipo]': 'tarjeta',
+  });
+  if (!cup.ok) throw new Error('cupón tarjeta: ' + JSON.stringify(cup.j && cup.j.error));
+  for (let intento = 0; intento < 4; intento++) {
+    const code = _tarjetaCodigo();
+    const pc = await _stripeForm(env, 'promotion_codes', {
+      coupon: cup.j.id, code, max_redemptions: '1', expires_at: String(exp), 'metadata[tipo]': 'tarjeta',
+    });
+    if (!pc.ok) { console.error('promo tarjeta:', pc.status, JSON.stringify(pc.j && pc.j.error)); continue; }
+    const rec = {
+      code, importe, para: para || '', msg: msg || '', de: de || '', email: email || '',
+      origen: origen || 'compra', sesion: sesion || '', creada: Math.floor(Date.now() / 1000), caduca: exp,
+      promoId: pc.j.id, couponId: cup.j.id, usada: false,
+    };
+    if (env.SAVIA_KV) await env.SAVIA_KV.put('gc:' + code, JSON.stringify(rec));
+    return rec;
+  }
+  throw new Error('no se pudo crear el código de la tarjeta');
+}
+
+const TARJETA_FONDO_URL = 'https://saviadealma.com/assets/img/tarjeta-fondo.jpg';
+async function _logoTarjeta() { return _jpegRemoto(TARJETA_LOGO_URL); }
+async function _fondoTarjeta() { return _jpegRemoto(TARJETA_FONDO_URL); }
+async function _jpegRemoto(url) {
+  try {
+    const r = await fetch(url, { cf: { cacheTtl: 86400 } });
+    if (!r.ok) return null;
+    const b = new Uint8Array(await r.arrayBuffer());
+    // Tamaño del JPEG (marcador SOF0/SOF2).
+    for (let i = 2; i < b.length - 9;) {
+      if (b[i] !== 0xFF) { i++; continue; }
+      const m = b[i + 1], len = (b[i + 2] << 8) | b[i + 3];
+      if (m === 0xC0 || m === 0xC2) return { bytes: b, h: (b[i + 5] << 8) | b[i + 6], w: (b[i + 7] << 8) | b[i + 8] };
+      i += 2 + len;
+    }
+  } catch (e) { console.error('jpeg tarjeta:', e); }
+  return null;
+}
+
+/* PDF A5 apaisado de la tarjeta, hecho a mano (fuentes estándar del PDF,
+   texto en WinAnsi). Izquierda: franja verde con el logo. Derecha: texto. */
+function _pdfTarjeta(t, logo, fondo) {
+  const W = 595.28, H = 419.53;
+  const WIN = { '€': 128, '‚': 130, '„': 132, '…': 133, '•': 149, '–': 150, '—': 151, '‘': 145, '’': 146, '“': 147, '”': 148 };
+  const enc = s => {
+    let o = '';
+    for (const ch of String(s)) {
+      let c = WIN[ch] != null ? WIN[ch] : ch.codePointAt(0);
+      if (c > 255) c = 63;
+      if (c === 40 || c === 41 || c === 92) o += '\\' + ch;
+      else if (c < 32 || c > 126) o += '\\' + c.toString(8).padStart(3, '0');
+      else o += ch;
+    }
+    return o;
+  };
+  const txt = (font, size, x, y, s, rgb, tc) => `BT /${font} ${size} Tf ${rgb.join(' ')} rg ${tc ? tc + ' Tc ' : ''}${x} ${y} Td (${enc(s)}) Tj ${tc ? '0 Tc ' : ''}ET\n`;
+  const verde = ['0.122', '0.361', '0.275'], oro = ['0.722', '0.573', '0.290'], tinta = ['0.18', '0.17', '0.16'], suave = ['0.40', '0.38', '0.35'];
+  const wrap = (s, max) => {
+    const out = [];
+    for (const par of String(s).split('\n')) {
+      let l = '';
+      for (const w of par.split(/\s+/)) {
+        if (!w) continue;
+        if ((l + ' ' + w).trim().length > max) { if (l) out.push(l); l = w; } else l = (l + ' ' + w).trim();
+      }
+      if (l) out.push(l);
+    }
+    return out;
+  };
+  let c = '';
+  if (fondo) {
+    // Diseño con fondo (foto del taller + verde + marco dorado, ya con los textos
+    // fijos). Aquí solo va lo que cambia en cada tarjeta.
+    const oroF = ['0.851', '0.722', '0.447'], crema = ['0.965', '0.941', '0.902'], cremaS = ['0.86', '0.83', '0.77'];
+    const X = 262;
+    c += `q ${W} 0 0 ${H} 0 0 cm /Bg Do Q\n`;
+    c += txt('F4', 60, X, 298, _eurES(t.importe), oroF);
+    let y = 266;
+    if (t.para) { c += txt('F3', 20, X, y, 'Para ' + t.para, crema); y -= 22; }
+    for (const l of wrap(t.msg || '', 46).slice(0, 4)) { c += txt('F3', 12.5, X, y, l, crema); y -= 15.5; }
+    if (t.de) c += txt('F3', 12.5, X, y - 2, '— ' + t.de, cremaS);
+    c += txt('F2', 20, X + 12, 106, t.code, verde, 1.2);
+    c += txt('F1', 9, X, 80, 'Válida hasta el ' + _fechaES(t.caduca) + '.', crema);
+  } else {
+  c += `0.965 0.941 0.902 rg 0 0 ${W} ${H} re f\n`;
+  c += `${verde.join(' ')} rg 14 14 206 ${(H - 28).toFixed(2)} re f\n`;
+  c += `${oro.join(' ')} RG 1.2 w 14 14 ${(W - 28).toFixed(2)} ${(H - 28).toFixed(2)} re S\n`;
+  if (logo) {
+    const lw = 150, lh = Math.round(lw * logo.h / logo.w);
+    c += `q ${lw} 0 0 ${lh} ${14 + (206 - lw) / 2} ${((H - lh) / 2 + 14).toFixed(2)} cm /Logo Do Q\n`;
+  }
+  c += txt('F2', 8, 52, 40, 'saviadealma.com', ['0.95', '0.90', '0.80'], 1.5);
+  const X = 248;
+  c += txt('F2', 10, X, 364, 'TARJETA REGALO', oro, 2.5);
+  c += txt('F4', 46, X, 318, _eurES(t.importe), verde);
+  let y = 282;
+  if (t.para) { c += txt('F3', 18, X, y, 'Para ' + t.para, tinta); y -= 24; }
+  for (const l of wrap(t.msg || '', 50).slice(0, 5)) { c += txt('F3', 12.5, X, y, l, tinta); y -= 16; }
+  if (t.de) { c += txt('F3', 12.5, X, y - 2, '— ' + t.de, suave); }
+  c += `1 1 1 rg ${oro.join(' ')} RG 1 w ${X} 98 300 46 re B\n`;
+  c += txt('F1', 7.5, X + 12, 132, 'TU CÓDIGO', suave, 1.5);
+  c += txt('F2', 19, X + 12, 107, t.code, verde, 1);
+  c += txt('F1', 9, X, 78, 'Válida hasta el ' + _fechaES(t.caduca) + '.', tinta);
+  c += txt('F1', 8.2, X, 62, 'Elige tus productos en saviadealma.com y escribe el código en el carrito.', suave);
+  c += txt('F1', 8.2, X, 50, 'Se suma al 3+1 de regalo; no se acumula con otros códigos.', suave);
+  c += txt('F1', 8.2, X, 38, 'Si el pedido es menor, te enviamos el saldo que sobra en un código nuevo.', suave);
+  }
+
+  const enc8 = new TextEncoder();
+  const partes = []; const offs = []; let len = 0;
+  const add = x => { const b = typeof x === 'string' ? enc8.encode(x) : x; partes.push(b); len += b.length; };
+  add('%PDF-1.4\n');
+  const obj = (n, cuerpo) => { offs[n] = len; add(`${n} 0 obj\n`); if (Array.isArray(cuerpo)) cuerpo.forEach(add); else add(cuerpo); add('\nendobj\n'); };
+  const fuentes = { F1: 'Helvetica', F2: 'Helvetica-Bold', F3: 'Times-Italic', F4: 'Times-Bold' };
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  const fontRefs = Object.keys(fuentes).map((k, i) => `/${k} ${5 + i} 0 R`).join(' ');
+  const img = fondo || logo;
+  const nombreImg = fondo ? 'Bg' : 'Logo';
+  obj(3, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Contents 4 0 R /Resources << /Font << ${fontRefs} >>${img ? ` /XObject << /${nombreImg} 9 0 R >>` : ''} >> >>`);
+  const cs = enc8.encode(c);
+  obj(4, [`<< /Length ${cs.length} >>\nstream\n`, cs, '\nendstream']);
+  Object.values(fuentes).forEach((f, i) => obj(5 + i, `<< /Type /Font /Subtype /Type1 /BaseFont /${f} /Encoding /WinAnsiEncoding >>`));
+  const nObj = img ? 10 : 9;
+  if (img) obj(9, [`<< /Type /XObject /Subtype /Image /Width ${img.w} /Height ${img.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.bytes.length} >>\nstream\n`, img.bytes, '\nendstream']);
+  const xref = len;
+  let x = `xref\n0 ${nObj}\n0000000000 65535 f \n`;
+  for (let n = 1; n < nObj; n++) x += String(offs[n] || 0).padStart(10, '0') + ' 00000 n \n';
+  add(x + `trailer\n<< /Size ${nObj} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  const out = new Uint8Array(len); let p = 0;
+  for (const b of partes) { out.set(b, p); p += b.length; }
+  return out;
+}
+function _b64(u8) {
+  let s = '';
+  for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+/* Correo con el PDF adjunto. `saldo` = es el resto de otra tarjeta. */
+async function enviarTarjeta(env, rec, to, { saldo = false } = {}) {
+  const pdf = _pdfTarjeta(rec, await _logoTarjeta(), await _fondoTarjeta());
+  const e = _escHtml;
+  const titulo = saldo ? 'Te queda saldo en tu tarjeta regalo' : 'Tu tarjeta regalo de ' + _eurES(rec.importe);
+  const intro = saldo
+    ? 'En tu último pedido no gastaste todo el saldo de tu tarjeta regalo. Aquí tienes el resto en un código nuevo:'
+    : '¡Gracias! Te adjuntamos la tarjeta en PDF, lista para imprimir o enviar por WhatsApp.' + (rec.para ? ' Es para <strong>' + e(rec.para) + '</strong>.' : '');
+  const html = `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#2e2b28">
+  <div style="background:#1f5c46;color:#fff;padding:22px;border-radius:12px 12px 0 0;text-align:center">
+    <div style="font-size:13px;letter-spacing:2px;color:#f3d48a">SAVIA DE ALMA</div>
+    <h1 style="font-family:Georgia,serif;font-size:26px;margin:8px 0 0">${e(titulo)}</h1>
+  </div>
+  <div style="background:#f6f0e6;padding:22px;border-radius:0 0 12px 12px">
+    <p style="margin:0 0 12px">${intro}</p>
+    <div style="background:#fff;border:1px solid #b8924a;border-radius:10px;padding:14px;text-align:center;margin:14px 0">
+      <div style="font-size:12px;color:#666;letter-spacing:1px">CÓDIGO · ${e(_eurES(rec.importe))}</div>
+      <div style="font-size:24px;font-weight:bold;color:#1f5c46;letter-spacing:2px;margin-top:4px">${e(rec.code)}</div>
+      <div style="font-size:12px;color:#666;margin-top:4px">Válida hasta el ${_fechaES(rec.caduca)}</div>
+    </div>
+    <p style="margin:0 0 8px"><strong>Cómo se usa:</strong> elige los productos en <a href="https://saviadealma.com/tienda.html" style="color:#1f5c46">saviadealma.com</a> y escribe el código en el carrito, donde pone «¿Código de descuento?».</p>
+    <p style="margin:0;font-size:13px;color:#666">Se suma al 3+1 de regalo; no se acumula con otros códigos. Si el pedido es menor que el saldo, te enviamos lo que sobra en un código nuevo.</p>
+  </div></div>`;
+  return enviarEmail(env, {
+    to, subject: titulo + ' · Savia de Alma', html,
+    adjuntos: [{ nombre: 'Tarjeta-regalo-Savia-de-Alma-' + rec.code + '.pdf', base64: _b64(pdf) }],
+  });
+}
+
+async function venderTarjeta(sesion, env) {
+  if (env.SAVIA_KV && sesion.id) {
+    if (await env.SAVIA_KV.get('gcses:' + sesion.id)) return; // ya emitida (reintento de Stripe)
+    await env.SAVIA_KV.put('gcses:' + sesion.id, '1', { expirationTtl: 60 * 86400 });
+  }
+  const m = sesion.metadata || {};
+  const comprador = String((sesion.customer_details && sesion.customer_details.email) || '').toLowerCase();
+  const importe = (sesion.amount_total || 0) / 100 || Number(m.importe) || 0;
+  const rec = await emitirTarjeta(env, { importe, para: m.para, msg: m.msg, de: m.de, email: comprador, origen: 'compra', sesion: sesion.id });
+  const r = await enviarTarjeta(env, rec, comprador);
+  if (!r.ok) console.error('correo tarjeta:', r.status, r.body);
+  if (env.ORDER_EMAIL_TO) {
+    await enviarEmail(env, {
+      to: env.ORDER_EMAIL_TO,
+      subject: `🎁 Tarjeta regalo vendida · ${_eurES(importe)} · ${rec.code}`,
+      html: `<p>Nueva tarjeta regalo de <strong>${_eurES(importe)}</strong>.</p><p>Código: <strong>${_escHtml(rec.code)}</strong><br>Comprador: ${_escHtml(comprador)}<br>Para: ${_escHtml(rec.para)}<br>Origen: ${_escHtml(m.origen || '')}<br>Correo al cliente: ${r.ok ? 'enviado' : 'ERROR (' + r.status + ')'}</p><p>No es un pedido: no hay que enviar nada.</p>`,
+    }).catch(() => {});
+  }
+}
+
+/* Tras un pedido: si el código usado es de tarjeta regalo, se marca como usada
+   y, si sobró saldo, se emite un código nuevo con el resto. */
+async function canjeTarjeta(full, sesion, env, emailCli) {
+  const code = String(_codigoDeSesion(full, sesion) || '').toUpperCase();
+  if (!/^SAVIA-/.test(code) || !env.SAVIA_KV) return;
+  const raw = await env.SAVIA_KV.get('gc:' + code);
+  if (!raw) return;
+  const rec = JSON.parse(raw);
+  if (rec.usada) return;
+  const usado = ((full.total_details && full.total_details.amount_discount) || 0) / 100;
+  rec.usada = true; rec.usadaEn = sesion.id || ''; rec.usadoImporte = usado; rec.usadaFecha = Math.floor(Date.now() / 1000);
+  const resto = Math.round((rec.importe - usado) * 100) / 100;
+  if (resto >= 1) {
+    const destino = emailCli || rec.email;
+    const nuevo = await emitirTarjeta(env, { importe: resto, para: rec.para, msg: '', de: '', email: destino, origen: 'saldo:' + code });
+    rec.saldoEn = nuevo.code;
+    if (destino) await enviarTarjeta(env, nuevo, destino, { saldo: true });
+  }
+  await env.SAVIA_KV.put('gc:' + code, JSON.stringify(rec));
+}
+
+/* Panel: listar, emitir una de prueba (sin cobro) y anular. */
+async function manejarTarjetasAdmin(request, env, cors) {
+  if (!_authAdmin(request, env)) return jsonResp({ error: 'no_autorizado' }, 401, cors);
+  let b = {};
+  try { b = await request.json(); } catch { /* */ }
+  const accion = b.accion || 'lista';
+  if (accion === 'prueba') {
+    const importe = Number(b.importe) || 25;
+    const destino = String(b.to || env.ORDER_EMAIL_TO || '').trim();
+    const rec = await emitirTarjeta(env, { importe, para: _tarjetaTexto(b.para, 40) || 'Prueba', msg: _tarjetaTexto(b.msg, 220), de: _tarjetaTexto(b.de, 40), email: destino, origen: 'prueba' });
+    const r = await enviarTarjeta(env, rec, destino);
+    return jsonResp({ ok: true, code: rec.code, enviado: r.ok, estado: r.status, proveedor: r.proveedor }, 200, cors);
+  }
+  if (accion === 'pdf') {
+    // Vista previa del PDF (sin crear nada en Stripe).
+    const caduca = Math.floor(Date.now() / 1000) + 182 * 86400;
+    const pdf = _pdfTarjeta({ importe: Number(b.importe) || 35, para: _tarjetaTexto(b.para, 40), msg: _tarjetaTexto(b.msg, 220), de: _tarjetaTexto(b.de, 40), code: 'SAVIA-AB12-CD34', caduca }, await _logoTarjeta(), await _fondoTarjeta());
+    return jsonResp({ pdf: _b64(pdf) }, 200, cors);
+  }
+  if (accion === 'anular') {
+    const code = String(b.code || '').toUpperCase();
+    const raw = env.SAVIA_KV && await env.SAVIA_KV.get('gc:' + code);
+    if (!raw) return jsonResp({ error: 'no_existe' }, 404, cors);
+    const rec = JSON.parse(raw);
+    const r = await _stripeForm(env, 'promotion_codes/' + rec.promoId, { active: 'false' });
+    rec.anulada = true; rec.usada = true;
+    await env.SAVIA_KV.put('gc:' + code, JSON.stringify(rec));
+    return jsonResp({ ok: r.ok }, 200, cors);
+  }
+  const lista = [];
+  let cursor;
+  for (let i = 0; i < 10; i++) {
+    const l = await env.SAVIA_KV.list({ prefix: 'gc:', cursor });
+    for (const k of l.keys) { const v = await env.SAVIA_KV.get(k.name); if (v) lista.push(JSON.parse(v)); }
+    if (l.list_complete) break;
+    cursor = l.cursor;
+  }
+  lista.sort((a, b2) => b2.creada - a.creada);
+  return jsonResp({ tarjetas: lista }, 200, cors);
+}

@@ -1507,3 +1507,39 @@ ${n.para ? `<div class="para">${e(n.para)}</div>` : ''}
   w.document.open(); w.document.write(html); w.document.close();
 }
 window.imprimirTarjetaRegalo = imprimirTarjetaRegalo;
+
+
+/* ---------- Tarjetas regalo ---------- */
+async function cargarTarjetasRegalo() {
+  const msg = document.getElementById('tg-msg'), cont = document.getElementById('tg-lista');
+  msg.textContent = 'Cargando…';
+  try {
+    const d = await _postAdmin('/admin/tarjetas', { accion: 'lista' });
+    const L = d.tarjetas || [];
+    msg.textContent = L.length ? '' : 'Todavía no hay tarjetas.';
+    const f = ts => ts ? new Date(ts * 1000).toLocaleDateString('es-ES') : '';
+    const vend = L.filter(t => t.origen === 'compra');
+    cont.innerHTML = (vend.length ? `<p style="margin:0 0 8px"><strong>${vend.length}</strong> vendidas · <strong>${vend.reduce((a, t) => a + t.importe, 0).toFixed(2).replace('.', ',')} €</strong></p>` : '') +
+      '<div style="overflow-x:auto"><table class="tabla"><thead><tr><th>Fecha</th><th>Código</th><th>Importe</th><th>Para</th><th>Origen</th><th>Estado</th><th>Caduca</th><th></th></tr></thead><tbody>' +
+      L.map(t => `<tr><td>${f(t.creada)}</td><td><strong>${_escA(t.code)}</strong></td><td>${Number(t.importe).toFixed(2).replace('.', ',')} €</td><td>${_escA(t.para)}</td><td>${_escA(t.origen)}</td>` +
+        `<td>${t.anulada ? 'Anulada' : t.usada ? 'Usada ' + f(t.usadaFecha) + (t.saldoEn ? ' · saldo en ' + _escA(t.saldoEn) : '') : 'Sin usar'}</td><td>${f(t.caduca)}</td>` +
+        `<td>${!t.usada ? `<button class="btn btn-secundario" style="padding:4px 10px" onclick="anularTarjetaRegalo('${_escA(t.code)}')">Anular</button>` : ''}</td></tr>`).join('') +
+      '</tbody></table></div>';
+  } catch (e) { msg.textContent = 'Error: ' + e.message; }
+}
+async function anularTarjetaRegalo(code) {
+  if (!confirm('¿Anular la tarjeta ' + code + '? Ya no se podrá usar.')) return;
+  try { await _postAdmin('/admin/tarjetas', { accion: 'anular', code }); cargarTarjetasRegalo(); }
+  catch (e) { document.getElementById('tg-msg').textContent = 'Error: ' + e.message; }
+}
+async function pdfTarjetaRegalo() {
+  const msg = document.getElementById('tg-msg');
+  msg.textContent = 'Generando…';
+  try {
+    const d = await _postAdmin('/admin/tarjetas', { accion: 'pdf', importe: 35, para: 'Carmen', msg: 'Para que te cuides tanto como nos cuidas tú.', de: 'Laura y Javier' });
+    const bin = atob(d.pdf), u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    window.open(URL.createObjectURL(new Blob([u], { type: 'application/pdf' })), '_blank');
+    msg.textContent = '';
+  } catch (e) { msg.textContent = 'Error: ' + e.message; }
+}
