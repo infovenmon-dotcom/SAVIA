@@ -439,3 +439,13 @@ html.intro-lock,html.intro-lock body{overflow:hidden;touch-action:none;height:10
 @media(max-width:860px){.tr-home{padding:3.2rem 1.1rem}.tr-home-in{grid-template-columns:1fr;gap:2rem}.tr-home-img{transform:none}}
 
 .btn-tarjeta{border-color:#d9b872!important;color:#f3d48a!important;justify-content:center;text-align:center}
+
+/* Tarjeta regalo dentro de los kits */
+.kit-tarjeta{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.1fr;gap:1.6rem;align-items:center;background:linear-gradient(135deg,#1f5c46,#174634);color:#f6efe2;text-decoration:none;border:2px solid #d9b872}
+.kit-tarjeta img{width:100%;height:auto;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.kit-tarjeta .kt-kick{margin:0 0 .3rem;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:#d9b872;font-weight:700}
+.kit-tarjeta h3{color:#f3d48a;margin:0 0 .6rem}
+.kit-tarjeta p{margin:0 0 1rem;line-height:1.55;color:#f6efe2}
+.kit-tarjeta .btn{background:#d9b872;color:#1f2a22;display:inline-block}
+.kit-tarjeta.urg{box-shadow:0 0 0 4px rgba(217,184,114,.35)}
+@media(max-width:760px){.kit-tarjeta{grid-template-columns:1fr}}
