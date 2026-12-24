@@ -4929,6 +4929,39 @@ function _b64(u8) {
 }
 
 /* Correo con el PDF adjunto. `saldo` = es el resto de otra tarjeta. */
+/* La tarjeta dentro del correo, con el mismo diseño que el PDF (caja blanca a
+   la izquierda, panel verde y dorado a la derecha) y la frase del comprador.
+   Hecha con tablas y colores de celda para que se vea igual en Gmail, Outlook
+   y el móvil (no usa imágenes de fondo ni posiciones absolutas). */
+function _tarjetaHtmlMail(rec) {
+  const e = _escHtml;
+  const oro = '#d9b872', crema = '#f6efe2', verde = '#1f5c46';
+  const msg = rec.msg ? e(rec.msg).replace(/\n/g, '<br>') : '';
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;margin:16px 0;border:2px solid #b8924a">
+  <tr>
+    <td width="34%" valign="middle" bgcolor="#f6efe2" style="background:#f6efe2;padding:0;border-right:2px solid #b8924a">
+      <img src="https://saviadealma.com/assets/img/tarjeta-caja-mail.jpg" width="100%" alt="Caja regalo Savia de Alma" style="display:block;width:100%;height:auto;border:0">
+    </td>
+    <td width="66%" valign="top" bgcolor="${verde}" style="background:${verde};padding:16px 14px 14px">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
+        <td valign="top" style="font-family:Arial,sans-serif;font-size:11px;letter-spacing:3px;color:${oro};font-weight:bold">TARJETA REGALO</td>
+        <td valign="top" align="right"><img src="https://saviadealma.com/assets/img/tarjeta-logo.jpg" width="40" alt="Savia de Alma" style="display:block;width:40px;height:auto;border:0"></td>
+      </tr></table>
+      <div style="font-family:Georgia,'Times New Roman',serif;font-weight:bold;font-size:44px;line-height:1.05;color:${oro};margin:6px 0 8px">${e(_eurES(rec.importe))}</div>
+      ${rec.para ? `<div style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:19px;color:${crema};margin:0 0 6px">Para ${e(rec.para)}</div>` : ''}
+      ${msg ? `<div style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:14px;line-height:1.45;color:${crema};margin:0 0 4px">${msg}</div>` : ''}
+      ${rec.de ? `<div style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:14px;color:#e6dcc8;margin:0 0 4px">— ${e(rec.de)}</div>` : ''}
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:14px"><tr>
+        <td bgcolor="${crema}" style="background:${crema};border:1px solid ${oro};padding:8px 10px">
+          <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:2px;color:#7a6a4f">TU CÓDIGO</div>
+          <div style="font-family:Arial,sans-serif;font-size:15px;font-weight:bold;letter-spacing:.5px;white-space:nowrap;color:${verde};margin-top:2px">${e(rec.code)}</div>
+        </td>
+      </tr></table>
+      <div style="font-family:Arial,sans-serif;font-size:11px;color:${crema};margin-top:8px">Válida hasta el ${_fechaES(rec.caduca)}.</div>
+    </td>
+  </tr></table>`;
+}
+
 async function enviarTarjeta(env, rec, to, { saldo = false } = {}) {
   const pdf = _pdfTarjeta(rec, await _logoTarjeta(), await _fondoTarjeta());
   const e = _escHtml;
@@ -4943,11 +4976,7 @@ async function enviarTarjeta(env, rec, to, { saldo = false } = {}) {
   </div>
   <div style="background:#f6f0e6;padding:22px;border-radius:0 0 12px 12px">
     <p style="margin:0 0 12px">${intro}</p>
-    <div style="background:#fff;border:1px solid #b8924a;border-radius:10px;padding:14px;text-align:center;margin:14px 0">
-      <div style="font-size:12px;color:#666;letter-spacing:1px">CÓDIGO · ${e(_eurES(rec.importe))}</div>
-      <div style="font-size:24px;font-weight:bold;color:#1f5c46;letter-spacing:2px;margin-top:4px">${e(rec.code)}</div>
-      <div style="font-size:12px;color:#666;margin-top:4px">Válida hasta el ${_fechaES(rec.caduca)}</div>
-    </div>
+    ${_tarjetaHtmlMail(rec)}
     <p style="margin:0 0 8px"><strong>Cómo se usa:</strong> elige los productos en <a href="https://saviadealma.com/tienda.html" style="color:#1f5c46">saviadealma.com</a> y escribe el código en el carrito, donde pone «¿Código de descuento?».</p>
     <p style="margin:0;font-size:13px;color:#666">Se suma al 3+1 de regalo; no se acumula con otros códigos. Si el pedido es menor que el saldo, te enviamos lo que sobra en un código nuevo.</p>
   </div></div>`;
