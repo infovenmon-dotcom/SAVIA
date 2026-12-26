@@ -416,12 +416,12 @@ function eur(n) {
 }
 
 /* Plazo de entrega y fecha límite para Reyes (se apaga sola al pasar la fecha). */
-const REYES_LIMITE = Date.parse('2026-12-31T17:00:00+01:00');
+const REYES_LIMITE = Date.parse('2026-12-30T17:00:00+01:00');
 const REYES_FIN = Date.parse('2027-01-06T23:59:59+01:00');
 function _textoPlazo() {
   const ahora = Date.now();
   const entrega = 'Preparamos en 1–2 días laborables y llega en 24–48 h (Península) o 48–72 h (Baleares) con CTT';
-  if (ahora < REYES_LIMITE) return { entrega, aviso: '👑 Para Reyes (Península): pide antes del jueves 31 a las 17:00' };
+  if (ahora < REYES_LIMITE) return { entrega, aviso: '👑 Para Reyes (Península): pide antes del miércoles 30 a las 17:00' };
   if (ahora < REYES_FIN) return { entrega, aviso: 'Los pedidos de hoy ya llegan después de Reyes · <a href="/tarjeta-regalo/" style="color:inherit">🎁 Regala una tarjeta: llega al momento</a>', tarde: true };
   return { entrega, aviso: '' };
 }

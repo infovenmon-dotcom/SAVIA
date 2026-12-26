@@ -122,9 +122,9 @@ $('#kitsGrid').addEventListener('click',e=>{const b=e.target.closest('[data-kit]
  const ir=()=>{if(location.hash==='#crea-tu-caja'){D.classList.add('in','on','vis');[0,400,1200].forEach(t=>setTimeout(()=>D.scrollIntoView({block:'start'}),t))}};ir();addEventListener('hashchange',ir);addEventListener('load',ir)})();
 
 /* ---------- tarjeta regalo en los kits (24/12) ----------
-   Va después de «Monta tu caja». Del 31/12 a las 17:00 al 6/1 sube la primera,
+   Va después de «Monta tu caja». Del 30/12 a las 17:00 al 6/1 sube la primera,
    porque los pedidos físicos ya no llegan para Reyes y la tarjeta sí. */
-(()=>{const g=$('#kitsGrid');if(!g)return;const n=Date.now(),ini=Date.parse('2026-12-31T17:00:00+01:00'),fin=Date.parse('2027-01-06T23:59:00+01:00'),urg=n>=ini&&n<=fin;
+(()=>{const g=$('#kitsGrid');if(!g)return;const n=Date.now(),ini=Date.parse('2026-12-30T17:00:00+01:00'),fin=Date.parse('2027-01-06T23:59:00+01:00'),urg=n>=ini&&n<=fin;
  const T=document.createElement('a');T.href='/tarjeta-regalo/';T.className='kit kit-tarjeta reveal'+(urg?' urg':'');
  T.innerHTML=`<img src="/portada/img/tarjeta-regalo-portada.webp" alt="Tarjeta regalo de Savia de Alma" loading="lazy" width="1100" height="776"><div class="kt-txt"><p class="kt-kick">${urg?'¿Ya no llega para Reyes?':'¿No sabes qué elegir?'}</p><h3>${urg?'Regala la tarjeta: llega al momento':'Tarjeta regalo de Savia de Alma'}</h3><p>Elige 25, 35 o 50 €, escribe tu mensaje y <b>llega al momento por correo</b> en PDF, lista para imprimir o enviar por WhatsApp. Quien la recibe elige lo que quiera de toda la tienda (y si gasta más, solo paga la diferencia).</p><span class="btn">💌 Regalar una tarjeta</span></div>`;
  if(urg)g.prepend(T);else g.appendChild(T)})();

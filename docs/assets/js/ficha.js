@@ -84,8 +84,8 @@
 
     // Fecha límite de Reyes bajo el botón de compra (se apaga sola; no sale si está agotado).
     const conf = document.querySelector('.ficha-confianza');
-    if (btn && conf && !p.proximamente && !estaAgotado(p) && !document.getElementById('ficha-reyes') && Date.now() < Date.parse('2026-12-31T17:00:00+01:00')) {
-      conf.insertAdjacentHTML('beforebegin', '<p id="ficha-reyes" style="margin:10px 0 0;padding:9px 12px;border-radius:12px;background:#fbf1dc;color:#6b4a10;font-weight:600;font-size:.92rem;line-height:1.35;text-align:center">👑 Llega antes de Reyes (Península): pide hasta el jueves 31 a las 17:00</p>');
+    if (btn && conf && !p.proximamente && !estaAgotado(p) && !document.getElementById('ficha-reyes') && Date.now() < Date.parse('2026-12-30T17:00:00+01:00')) {
+      conf.insertAdjacentHTML('beforebegin', '<p id="ficha-reyes" style="margin:10px 0 0;padding:9px 12px;border-radius:12px;background:#fbf1dc;color:#6b4a10;font-weight:600;font-size:.92rem;line-height:1.35;text-align:center">👑 Llega antes de Reyes (Península): pide hasta el miércoles 30 a las 17:00</p>');
     }
 
     // Barra de compra fija (móvil): mismo precio que la ficha; fuera si está agotado.

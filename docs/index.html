@@ -108,7 +108,7 @@
 </header>
 
 <main>
-<script>(function(){var n=Date.now(),h=document.documentElement;if(n<Date.parse('2027-01-07T00:00:00+01:00')){h.classList.add('reyes');if(n>=Date.parse('2026-12-31T17:00:00+01:00'))h.classList.add('reyes-tarde')}})()</script>
+<script>(function(){var n=Date.now(),h=document.documentElement;if(n<Date.parse('2027-01-07T00:00:00+01:00')){h.classList.add('reyes');if(n>=Date.parse('2026-12-30T17:00:00+01:00'))h.classList.add('reyes-tarde')}})()</script>
 <section class="nat" id="inicio">
   <!-- Portada de Reyes: se ve hasta el 6/1 y luego vuelve sola la de siempre -->
   <div class="nr" id="natReyes">
@@ -117,7 +117,7 @@
       <p class="nr-t">El regalo de Reyes que <em>siempre acierta</em></p>
       <p class="nr-s">Elige 3 y <b>el 4.º va de regalo</b>. Con caja y tarjeta con tu mensaje incluidas.</p>
       <a href="#crea-tu-caja" class="btn gold nr-b1">🎁 Monta tu regalo 3+1</a>
-      <p class="nr-f">👑 Llega antes de Reyes (Península):<br>pide hasta el <b>jueves 31 a las 17:00</b></p>
+      <p class="nr-f">👑 Llega antes de Reyes (Península):<br>pide hasta el <b>miércoles 30 a las 17:00</b></p>
       <a href="/tarjeta-regalo/" class="btn nr-b2">💌 Tarjeta regalo · llega al momento</a>
       <p class="nr-p"><b>★★★★★</b> <span id="nrRating"></span></p>
     </div>
@@ -130,8 +130,8 @@
     <h1 class="split"><span class="l1">Champú y jabón</span><span class="l2"><em>sin bote.</em></span></h1>
     <p class="sub">Hechos a mano en España con aceites vegetales y plantas. Más de <b>60 lavados</b> por pastilla y <b>cero plástico</b>.</p>
     <div class="ctas"><a href="#crea-tu-caja" class="btn gold">🎁 Monta tu regalo</a><a href="#kits" class="btn btn-glass">Regalos de Reyes</a><a href="/tarjeta-regalo/" class="btn btn-glass btn-tarjeta">💌 Tarjeta regalo · llega al momento</a></div>
-    <p class="reyes-nota" data-hasta="2026-12-31T17:00:00+01:00" style="margin:10px 0 0;font-size:.92rem;font-weight:600;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)">👑 Para Reyes: pide antes del jueves 31 a las 17:00 · Caja de regalo y tarjeta incluidas</p>
-    <p class="reyes-nota" hidden data-desde="2026-12-31T17:00:00+01:00" data-hasta="2027-01-06T23:59:00+01:00" style="margin:10px 0 0;font-size:.92rem;font-weight:600;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)">🎁 ¿Ya no llegas para Reyes? <a href="/tarjeta-regalo/" style="color:#f3d48a">Regala una tarjeta: llega al momento por correo →</a></p>
+    <p class="reyes-nota" data-hasta="2026-12-30T17:00:00+01:00" style="margin:10px 0 0;font-size:.92rem;font-weight:600;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)">👑 Para Reyes: pide antes del miércoles 30 a las 17:00 · Caja de regalo y tarjeta incluidas</p>
+    <p class="reyes-nota" hidden data-desde="2026-12-30T17:00:00+01:00" data-hasta="2027-01-06T23:59:00+01:00" style="margin:10px 0 0;font-size:.92rem;font-weight:600;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)">🎁 ¿Ya no llegas para Reyes? <a href="/tarjeta-regalo/" style="color:#f3d48a">Regala una tarjeta: llega al momento por correo →</a></p>
     <div class="htop" id="heroTop" aria-label="Los más vendidos"></div>
     <div class="proof"><div><b class="stars">★★★★★</b> <span id="proofRating"></span></div><div><b>+120.000</b> clientes</div></div>
   </div>
@@ -141,8 +141,8 @@
 if(h.contains('reyes-tarde')){r.querySelector('.nr-s').innerHTML='Una tarjeta regalo que llega <b>al momento</b> a tu correo, con tu mensaje. Quien la recibe elige lo que más le guste.';var a=r.querySelector('.nr-b1'),b=r.querySelector('.nr-b2');a.href='/tarjeta-regalo/';a.textContent='💌 Regalar una tarjeta';b.href='#crea-tu-caja';b.textContent='🎁 Monta tu regalo 3+1';r.querySelector('.nr-f').innerHTML='👑 La tarjeta llega a tiempo <b>hasta el mismo día de Reyes</b>'}
 var o=document.getElementById('proofRating'),d=document.getElementById('nrRating');function c(){d.textContent=o.textContent}c();new MutationObserver(c).observe(o,{childList:true,characterData:true,subtree:true})})()</script>
 
-<!-- Reyes: Ritual de Calma y el 3+1 en tres pasos (se quita solo el 31/12 a las 17:00) -->
-<section class="rr" data-hasta="2026-12-31T17:00:00+01:00">
+<!-- Reyes: Ritual de Calma y el 3+1 en tres pasos (se quita solo el 30/12 a las 17:00) -->
+<section class="rr" data-hasta="2026-12-30T17:00:00+01:00">
 <style>.rr{background:var(--cream);padding:clamp(1.6rem,4vw,3.4rem) clamp(1.2rem,5vw,4rem)}.rr-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(1.2rem,3vw,2.4rem)}
 .rr h2{font-family:var(--serif);color:#1f5c46;font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.1;margin:0}.rr p{margin:0}
 .rr-set{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;display:grid;grid-template-columns:.95fr 1fr}.rr-set img{width:100%;height:100%;object-fit:contain;background:#fff}
@@ -372,13 +372,13 @@ var o=document.getElementById('proofRating'),d=document.getElementById('nrRating
 <script src="/assets/js/reviews.js"></script>
 <script src="/assets/js/config.js?v=20261216-1"></script>
 <script src="/assets/js/precios.js?v=20261223-1"></script>
-<script src="/assets/js/cart.js?v=20261226-1"></script>
+<script src="/assets/js/cart.js?v=20261226-2"></script>
 <script src="/assets/js/regalo-popup.js?v=20261223-1"></script>
 <script src="/assets/js/checkout.js?v=20261212-2"></script>
 <script src="/assets/js/avisame.js?v=20261205-1"></script>
 <script src="/portada/data.js?v=11"></script>
 <script src="/assets/js/teaser.js?v=20261205-1"></script>
-<script src="/portada/sa.js?v=39"></script>
+<script src="/portada/sa.js?v=39a"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "55b5e0bbafb34a94bc832c5a8500b78d"}'></script>
 <script src="/assets/js/accesibilidad.js"></script>
 <script src="/assets/js/pixeles.js?v=20261218-1" defer></script>
