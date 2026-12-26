@@ -199,7 +199,7 @@
 }
 /* Avisos flotantes (toast) que "saltan" al desbloquear regalo/envio */
 #avisos-flotantes {
-  position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+  position: fixed; top: 156px; left: 50%; transform: translateX(-50%); /* bajo la cinta y el menú, sin taparlos */
   z-index: 200; display: flex; flex-direction: column; gap: 8px;
   width: max-content; max-width: 92vw; pointer-events: none;
 }

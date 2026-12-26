@@ -421,7 +421,7 @@ const REYES_FIN = Date.parse('2027-01-06T23:59:59+01:00');
 function _textoPlazo() {
   const ahora = Date.now();
   const entrega = 'Preparamos en 1–2 días laborables y llega en 24–48 h (Península) o 48–72 h (Baleares) con CTT';
-  if (ahora < REYES_LIMITE) return { entrega, aviso: '👑 Para Reyes: pide antes del jueves 31 a las 17:00' };
+  if (ahora < REYES_LIMITE) return { entrega, aviso: '👑 Para Reyes (Península): pide antes del jueves 31 a las 17:00' };
   if (ahora < REYES_FIN) return { entrega, aviso: 'Los pedidos de hoy ya llegan después de Reyes · <a href="/tarjeta-regalo/" style="color:inherit">🎁 Regala una tarjeta: llega al momento</a>', tarde: true };
   return { entrega, aviso: '' };
 }
@@ -656,7 +656,7 @@ function badgesPago() {
     klarna: `<svg viewBox="0 0 48 30" class="pago-logo" role="img" aria-label="Klarna"><rect width="48" height="30" rx="4" fill="#FFB3C7"/><text x="24" y="20" font-family="Arial,sans-serif" font-size="11.5" font-weight="700" fill="#0A0B09" text-anchor="middle">Klarna</text></svg>`,
     bizum: `<svg viewBox="0 0 48 30" class="pago-logo" role="img" aria-label="Bizum">${r}<text x="24" y="20" font-family="Arial,sans-serif" font-size="11.5" font-weight="700" fill="#00B0C7" text-anchor="middle">bizum</text></svg>`,
   };
-  const orden = ['visa', 'mastercard', 'bizum', 'apple', 'google', 'klarna'];
+  const orden = ['visa', 'mastercard', 'bizum', 'apple', 'klarna'];
   return `<div class="pago-seguro">
     <span class="pago-seguro-txt">🔒 Pago 100% seguro</span>
     <div class="pago-badges">${orden.map(k => logos[k]).join('')}</div>
