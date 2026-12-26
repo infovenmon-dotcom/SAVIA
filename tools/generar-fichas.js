@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+/* OJO (26/12/2026): este generador esta desfasado respecto a docs/. Si se ejecuta,
+   devuelve textos antiguos ("2 gratis"), quita la tarjeta regalo del menu y borra la
+   guia de limpiador-facial-solido y los bloques "Combinalo con". No ejecutar sin ponerlo al dia. */
 /* Genera una pagina estatica por producto a partir de products.js.
    El precio y los datos viven SOLO en products.js: estas paginas se
    regeneran, no se editan a mano.

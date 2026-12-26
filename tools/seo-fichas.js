@@ -10,15 +10,15 @@ const CIERRE_ACC = 'Envío incluido desde 20 €.';
 const SEO = {
   // ---------- Champús ----------
   'champu-cafeina-canela': ['Champú sólido anticaída de cafeína y canela · Cabello fino · 65 g', 'Champú sólido anticaída de cafeína y canela para cabello fino o sin vida. Estimulante, sin sulfatos. 65 g ≈ 60 lavados.'],
-  'champu-indigo-lavanda': ['Champú sólido de índigo y lavanda · Canas y cabello sensible · 65 g', 'Champú sólido de índigo y lavanda para canas, rubios y cuero cabelludo sensible. Sin sulfatos, aroma lavanda. 65 g.'],
-  'champu-cacao': ['Champú sólido de cacao · Cabello seco y castigado · 65 g', 'Champú sólido de cacao para cabello seco o castigado por el sol, planchas y secador. Nutre y da brillo. Aroma chocolate. 65 g.'],
-  'champu-betaina-sal': ['Champú sólido de betaína y sal marina · Cabello graso · 65 g', 'Champú sólido de betaína y sal marina para cabello graso o con poco volumen. Limpieza suave para uso frecuente. 65 g.'],
+  'champu-indigo-lavanda': ['Champú sólido para canas: índigo y lavanda', 'Champú sólido matizador para canas y pelo rubio, con índigo y lavanda. Más de 60 lavados por pastilla, sin plástico. 3+1 de regalo.', 'tal'],
+  'champu-cacao': ['Champú sólido de cacao para pelo seco', 'Champú sólido de cacao para pelo seco o castigado por el sol y las planchas. Brillo y aroma a chocolate. 65 g, sin plástico. 3+1 de regalo.', 'tal'],
+  'champu-betaina-sal': ['Champú sólido con sal marina, pelo graso', 'Champú sólido con sal marina y betaína para pelo graso o sin volumen. Suave para lavar a menudo. 65 g, sin plástico. 3+1 de regalo.', 'tal'],
   'champu-te-matcha': ['Champú sólido de té matcha · Uso diario y cuero cabelludo graso · 65 g', 'Champú sólido de té matcha para uso diario, todo tipo de cabello y cuero cabelludo graso. Antioxidante y purificante. 65 g.'],
   'champu-cebolla-arcilla': ['Champú sólido de cebolla roja y arcilla · Densidad y exceso de sebo · 65 g', 'Champú sólido de cebolla roja y arcilla para dar densidad y equilibrar el cuero cabelludo con exceso de sebo. 65 g.'],
   'champu-avena-almendra': ['Champú sólido de avena y almendra · Cabello rizado o seco · 65 g', 'Champú sólido de avena y almendra para cabello rizado, ondulado o seco y cuero cabelludo sensible. Sin sulfatos. 65 g.'],
   'champu-romero-quina': ['Champú sólido de romero y quina · Anticaída y anticaspa · 65 g', 'Champú sólido de romero y quina, anticaída y anticaspa, para cabello fino o quebradizo. Favorece el crecimiento. 65 g.'],
   'champu-cade-enebro': ['Champú sólido de cade de enebro · Cuero cabelludo sensible y caspa · 65 g', 'Champú sólido de cade de enebro para cuero cabelludo sensible o con caspa. Fórmula vegetal, aroma ahumado. 65 g.'],
-  'champu-barba-carbon': ['Champú sólido para barba de carbón activo · 65 g', 'Champú sólido para barba con carbón activo: limpia en profundidad y neutraliza olores. Sin sulfatos. 65 g.'],
+  'champu-barba-carbon': ['Champú sólido para barba con carbón', 'Champú sólido para barba con carbón activo: limpia a fondo y neutraliza el olor a humo y comida. 65 g, sin plástico. 3+1 de regalo.', 'tal'],
   // ---------- Jabones ----------
   'jabon-cbd': ['Jabón artesanal premium de CBD · Calmante · Piel sensible · 100 g', 'Jabón artesanal premium de CBD, calmante y antiinflamatorio para piel sensible o reactiva. 100 g.'],
   'jabon-naranja-canela': ['Jabón artesanal de naranja y canela · Aroma cítrico · 100 g', 'Jabón artesanal de naranja y canela para una ducha energizante y piel normal. Aroma cítrico y especiado. 100 g.'],
@@ -45,15 +45,15 @@ const SEO = {
   'acondicionador-coco': ['Acondicionador sólido de coco · Cabello seco o encrespado · 55 g', 'Acondicionador sólido de coco sin siliconas para cabello seco o encrespado. Suavidad y brillo. 55 g.'],
   'acondicionador-almendra': ['Acondicionador sólido de almendra · Cabello rizado · 55 g', 'Acondicionador sólido de aceite de almendra sin siliconas para cabello rizado u ondulado. Define y controla el frizz. 55 g.'],
   // ---------- Faciales ----------
-  'limpiador-facial-rosa-mosqueta': ['Limpiador facial sólido de rosa mosqueta · Piel sensible · 65 g', 'Limpiador facial sólido de rosa mosqueta para piel sensible que busca luminosidad. Limpia sin resecar. 65 g.'],
-  'limpiador-facial-aloe-pepino': ['Limpiador facial sólido de aloe vera y pepino · Piel mixta · 65 g', 'Limpiador facial sólido de aloe vera y pepino para piel mixta o normal. Refrescante, mañana y noche. 65 g.'],
+  'limpiador-facial-rosa-mosqueta': ['Limpiador facial sólido de rosa mosqueta', 'Limpiador facial sólido de rosa mosqueta para piel seca o madura. Limpia sin resecar y sin bote. 65 g, hecho a mano en España. 3+1 de regalo.', 'tal'],
+  'limpiador-facial-aloe-pepino': ['Limpiador facial sólido de aloe y pepino', 'Limpiador facial sólido de aloe vera y pepino para piel mixta o normal. Fresco, mañana y noche. 65 g, hecho a mano en España. 3+1 de regalo.', 'tal'],
   // ---------- Afeitado y depilación ----------
   'espuma-afeitar-avellana': ['Espuma de afeitar sólida de aceite de avellana · 90 g', 'Espuma de afeitar sólida con aceite de avellana: espuma cremosa para un afeitado cómodo, también en piel sensible. 90 g.'],
-  'espuma-depilacion-uva': ['Espuma sólida de depilación de pepita de uva · 90 g', 'Espuma sólida para depilación con pepita de uva: calma e hidrata la piel después. 90 g.'],
-  'espuma-depilacion-aloe': ['Espuma sólida de depilación de aloe vera · Piel sensible · 90 g', 'Espuma sólida para depilación con aloe vera, calmante para piel sensible. 90 g.'],
+  'espuma-depilacion-uva': ['Espuma de depilar sólida de pepita de uva', 'Espuma sólida de pepita de uva para depilarte con cuchilla: ayuda a que deslice y deja la piel suave. 90 g, sin aerosol. 3+1 de regalo.', 'tal'],
+  'espuma-depilacion-aloe': ['Espuma de depilar sólida de aloe vera', 'Espuma sólida de aloe vera para depilarte con cuchilla: ayuda a que deslice y cuida la piel sensible. 90 g, sin aerosol. 3+1 de regalo.', 'tal'],
   // ---------- Exfoliantes y ceras ----------
-  'exfoliante-cafe-coco': ['Exfoliante corporal sólido de café y coco · 75 g', 'Exfoliante corporal sólido de café y coco para codos, talones y rodillas: exfolia y nutre. 75 g.'],
-  'exfoliante-zanahoria-lino': ['Exfoliante corporal sólido de zanahoria y lino · Piel sensible · 75 g', 'Exfoliante corporal sólido de zanahoria y lino: exfoliación suave apta para piel sensible. 75 g.'],
+  'exfoliante-cafe-coco': ['Exfoliante corporal sólido de café y coco', 'Exfoliante corporal sólido de café y coco para codos, talones y rodillas. Piel suave, sin plástico y hecho a mano en España. 3+1 de regalo.', 'tal'],
+  'exfoliante-zanahoria-lino': ['Exfoliante corporal de zanahoria y lino', 'Exfoliante corporal sólido de zanahoria y lino: exfoliación suave, también para piel sensible. Sin plástico, hecho en España. 3+1 de regalo.', 'tal'],
   'cera-peinado': ['Cera de peinado sólida natural · 55 g', 'Cera de peinado sólida natural para moldear, definir rizos o texturizar el pelo corto y medio. Sin plástico. 55 g.'],
   // ---------- Accesorios y sales ----------
   'jabonera-bambu': ['Jabonera de bambú para jabón sólido', 'Jabonera de bambú natural que mantiene seco tu jabón sólido para que dure más. Para jabones y pastillas grandes.', 'acc'],
@@ -74,6 +74,7 @@ function seoDe(p) {
   const e = SEO[p.handle];
   if (!e) return null;
   const [titulo, desc, tipo] = e;
+  if (tipo === 'tal') return { titulo, desc }; // ya trae su cierre
   return { titulo, desc: desc + ' ' + (tipo === 'acc' ? CIERRE_ACC : tipo === 'nov' ? CIERRE_NOV : CIERRE) };
 }
 
