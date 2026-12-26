@@ -141,6 +141,24 @@
 if(h.contains('reyes-tarde')){r.querySelector('.nr-s').innerHTML='Una tarjeta regalo que llega <b>al momento</b> a tu correo, con tu mensaje. Quien la recibe elige lo que más le guste.';var a=r.querySelector('.nr-b1'),b=r.querySelector('.nr-b2');a.href='/tarjeta-regalo/';a.textContent='💌 Regalar una tarjeta';b.href='#crea-tu-caja';b.textContent='🎁 Monta tu regalo 3+1';r.querySelector('.nr-f').innerHTML='👑 La tarjeta llega a tiempo <b>hasta el mismo día de Reyes</b>'}
 var o=document.getElementById('proofRating'),d=document.getElementById('nrRating');function c(){d.textContent=o.textContent}c();new MutationObserver(c).observe(o,{childList:true,characterData:true,subtree:true})})()</script>
 
+<!-- Reyes: Ritual de Calma y el 3+1 en tres pasos (se quita solo el 31/12 a las 17:00) -->
+<section class="rr" data-hasta="2026-12-31T17:00:00+01:00">
+<style>.rr{background:var(--cream);padding:clamp(1.6rem,4vw,3.4rem) clamp(1.2rem,5vw,4rem)}.rr-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(1.2rem,3vw,2.4rem)}
+.rr h2{font-family:var(--serif);color:#1f5c46;font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.1;margin:0}.rr p{margin:0}
+.rr-set{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;display:grid;grid-template-columns:.95fr 1fr}.rr-set img{width:100%;height:100%;object-fit:contain;background:#fff}
+.rr-tx{padding:1.4rem 1.5rem 1.5rem;display:flex;flex-direction:column;justify-content:center;gap:.65rem}.rr-tx small{color:#a8742a;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.74rem}
+.rr-pr{font-size:1.7rem;font-weight:800;color:#1f5c46}.rr-pr s{font-size:1rem;color:#8b857a;font-weight:500;margin-right:.4rem}
+.rr-3{background:#1f5c46;color:#fff;border-radius:26px;padding:1.5rem 1.6rem;display:flex;flex-direction:column;justify-content:center;gap:1rem}.rr-3 h2{color:#fff}.rr-3 h2 em{color:#f0cf86}
+.rr-3 ol{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}.rr-3 li{display:grid;grid-template-columns:38px 1fr;gap:.8rem;align-items:center;line-height:1.35}.rr-3 li i{width:38px;height:38px;border-radius:50%;background:#d9b872;color:#1f2a22;font:800 1.05rem/38px var(--serif);text-align:center}
+@media(max-width:860px){.rr-in{grid-template-columns:1fr}}@media(max-width:560px){.rr-set{grid-template-columns:1fr}.rr-set img{height:230px}.rr-tx{padding:.6rem 1.2rem 1.3rem}.rr .btn{width:100%}}</style>
+<div class="rr-in">
+  <div class="rr-set"><a href="/producto/set-ritual-calma/"><img src="/assets/img/products/set-ritual-calma/1-principal.webp" alt="Set Ritual de Calma en caja kraft: sales de Epsom, tres jabones, jabonera y bolsita de sisal" loading="lazy" width="600" height="600"></a>
+    <div class="rr-tx"><small>Listo para regalar</small><h2>Ritual de Calma</h2><p>Sales de Epsom, 3 jabones artesanos, jabonera de bambú y bolsita de sisal, en su caja de regalo.</p><p class="rr-pr"><s>41,44 €</s>29,95 €</p><a class="btn" href="/producto/set-ritual-calma/">Ver el Ritual de Calma</a></div></div>
+  <div class="rr-3"><h2>O monta el tuyo con el <em>3+1</em></h2>
+    <ol><li><i>1</i><span>Elige <b>4 productos</b> de toda la gama.</span></li><li><i>2</i><span>El de menor precio <b>va de regalo</b>. Se descuenta solo.</span></li><li><i>3</i><span>Escribe tu mensaje y lo enviamos <b>en caja de regalo</b>.</span></li></ol>
+    <a class="btn gold" href="#crea-tu-caja">🎁 Monta tu regalo 3+1</a></div>
+</div></section>
+
 <section class="savia" id="savia">
   <div class="savia-art">
     <div class="blob"><img src="/portada/img/savia-arbol.webp" alt="Savia brotando de un árbol" loading="lazy"></div>
