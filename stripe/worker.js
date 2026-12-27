@@ -2709,6 +2709,8 @@ const ENVIOS_PROGRAMADOS = [
   { id: 'nav-duo-3', cuando: '2026-12-20T10:00:00+01:00', hasta: '2026-12-21T18:00:00+01:00' },
   // Lanzamiento del jabón de mazapán (edición limitada). Viernes 18 por la mañana.
   { id: 'nav-mazapan', cuando: '2026-12-18T10:00:00+01:00', hasta: '2026-12-19T10:00:00+01:00' },
+  // Reyes: últimas unidades (mazapán, Ritual de Calma, Raíces y Caprichos). Domingo 27 a las 18:00; caduca el 29 a las 12:00.
+  { id: 'nav-reyes-ultimas', cuando: '2026-12-27T18:00:00+01:00', hasta: '2026-12-29T12:00:00+01:00', loteCron: 34 },
 ];
 
 /* ---------- Sorteo Black Friday ----------
@@ -2901,7 +2903,7 @@ async function procesarCola(env, desdeCron = false) {
     try { ctxBF = { prods: await cargarCatalogoCompleto(env.PRODUCTS_URL), cfg: await getConfig(env) }; } catch (e) { console.error('ctx bf-domingo', e); }
   }
   let ctxNav = null;
-  if (String(job.tpl).startsWith('nav-duo') || job.tpl === 'nav-mazapan') ctxNav ={ prods: await cargarCatalogoCompleto(env.PRODUCTS_URL) };
+  if (String(job.tpl).startsWith('nav-duo') || job.tpl === 'nav-mazapan' || job.tpl === 'nav-reyes-ultimas') ctxNav ={ prods: await cargarCatalogoCompleto(env.PRODUCTS_URL) };
   let n = 0;
   /* Campañas con prisa (loteCron): desde el temporizador se mandan tandas más
      grandes para que salgan todos en ~1 h. Desde las visitas, siempre la normal. */
@@ -3474,8 +3476,71 @@ function construirCorreoUltimaHora(unsub, ctx) {
   return { subject: '⏰ Aún llega para Navidad: pide antes de mañana a las 10:00', html };
 }
 
+/* Reyes · últimas unidades (mazapán, Set Ritual de Calma, colecciones Raíces y Caprichos). Domingo 27/12 a las 18:00. */
+function construirCorreoReyesUltimas(unsub) {
+  const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:560px;margin:0 auto;color:#333;line-height:1.6">
+<div style="text-align:center;padding:18px 0 6px"><img src="${NL_SITE}/assets/img/logo-negro.png" alt="Savia de Alma" width="90" style="width:90px;height:auto"></div>
+<div style="background:#1f3a2b;color:#fff;text-align:center;padding:16px 16px 14px;border-radius:12px">
+<div style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#E0B83A;font-weight:700">Últimas unidades</div>
+<div style="font-size:15px;margin-top:6px;font-weight:600">👑 Pide hasta el <strong>miércoles 30 a las 17:00</strong> y llega antes de Reyes (Península)</div>
+<div style="font-size:13px;color:#d9e4d2;margin-top:4px">Caja de regalo · Tarjeta con tu mensaje incluida · 3+1 de regalo · Envío incluido desde 20&nbsp;€</div></div>
+<h1 style="text-align:center;font-family:Georgia,serif;font-weight:400;color:#2f3d22;font-size:27px;line-height:1.25;margin:20px 0 10px">Se están acabando</h1>
+<p>Algunos de los favoritos de estas fiestas están a punto de agotarse. Si los tenías pensados para Reyes, este es el momento: quedan muy pocas unidades.</p>
+
+<div style="border:1px solid #e7ded2;border-radius:14px;overflow:hidden;margin:6px 0 18px;background:#fff">
+<a href="${NL_SITE}/producto/jabon-mazapan/?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=reyes-ultimas&amp;utm_content=mazapan" style="display:block;text-decoration:none"><img src="${NL_SITE}/assets/img/products/jabon-mazapan.jpg" alt="Jabón Nochebuena · Almendra dulce y mazapán" width="560" style="width:100%;max-width:560px;height:auto;display:block"></a>
+<div style="padding:16px 18px 18px">
+<div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#B07A2E;font-weight:700">Edición limitada de Navidad · Últimas unidades</div>
+<div style="font-family:Georgia,serif;font-size:21px;color:#2f3d22;margin:4px 0 2px">Jabón Nochebuena · Almendra dulce y mazapán</div>
+<p style="margin:8px 0 0;font-size:14px">Aceite de almendras dulces y ese aroma a mazapán que huele a casa en diciembre. Pastilla grande de 155 g con cordón.</p>
+<p style="margin:16px 0 0;text-align:center"><a href="${NL_SITE}/producto/jabon-mazapan/?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=reyes-ultimas&amp;utm_content=mazapan" style="display:inline-block;background:#1D6B50;color:#fff;padding:13px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:16px">Quiero el de mazapán</a></p>
+</div></div>
+
+<div style="border:1px solid #e7ded2;border-radius:14px;overflow:hidden;margin:6px 0 18px;background:#fff">
+<a href="${NL_SITE}/producto/set-ritual-calma/?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=reyes-ultimas&amp;utm_content=ritual" style="display:block;text-decoration:none"><img src="${NL_SITE}/assets/img/products/set-ritual-calma.jpg" alt="Set Ritual de Calma" width="560" style="width:100%;max-width:560px;height:auto;display:block"></a>
+<div style="padding:16px 18px 18px">
+<div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#B07A2E;font-weight:700">Últimas unidades</div>
+<div style="font-family:Georgia,serif;font-size:21px;color:#2f3d22;margin:4px 0 2px">Set Ritual de Calma</div>
+<p style="margin:8px 0 0;font-size:14px">Sales de Epsom y 3 jabones artesanos, con la guía «Ritual de Calma» para preparar un baño de verdad. El regalo para quien necesita parar.</p>
+<p style="margin:16px 0 0;text-align:center"><a href="${NL_SITE}/producto/set-ritual-calma/?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=reyes-ultimas&amp;utm_content=ritual" style="display:inline-block;background:#1D6B50;color:#fff;padding:13px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:16px">Ver el set</a></p>
+</div></div>
+
+<div style="border:1px solid #e7ded2;border-radius:14px;overflow:hidden;margin:6px 0 18px;background:#fff">
+<a href="${NL_SITE}/producto/set-raices/?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=reyes-ultimas&amp;utm_content=raices" style="display:block;text-decoration:none"><img src="${NL_SITE}/assets/img/products/set-raices.jpg" alt="Set Colección Raíces" width="560" style="width:100%;max-width:560px;height:auto;display:block"></a>
+<div style="padding:16px 18px 18px">
+<div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#B07A2E;font-weight:700">Nueva colección · Últimas unidades</div>
+<div style="font-family:Georgia,serif;font-size:21px;color:#2f3d22;margin:4px 0 2px">Colección Raíces</div>
+<p style="margin:8px 0 0;font-size:14px">Abrazo de Avena, Amanecer de Hibisco y Huerta de Verano. El set lleva los 3 jabones, sales de Epsom, jabonera de bambú y bolsita de sisal en caja de regalo.</p>
+<p style="margin:16px 0 0;text-align:center"><a href="${NL_SITE}/producto/set-raices/?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=reyes-ultimas&amp;utm_content=raices" style="display:inline-block;background:#1D6B50;color:#fff;padding:13px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:16px">Ver Raíces</a></p>
+</div></div>
+
+<div style="border:1px solid #e7ded2;border-radius:14px;overflow:hidden;margin:6px 0 18px;background:#fff">
+<a href="${NL_SITE}/producto/set-caprichos/?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=reyes-ultimas&amp;utm_content=caprichos" style="display:block;text-decoration:none"><img src="${NL_SITE}/assets/img/products/set-caprichos.jpg" alt="Set Colección Caprichos" width="560" style="width:100%;max-width:560px;height:auto;display:block"></a>
+<div style="padding:16px 18px 18px">
+<div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#B07A2E;font-weight:700">Nueva colección · Últimas unidades</div>
+<div style="font-family:Georgia,serif;font-size:21px;color:#2f3d22;margin:4px 0 2px">Colección Caprichos</div>
+<p style="margin:8px 0 0;font-size:14px">Hoguera de Otoño, Brindis y Violetas de Madrid. El set lleva los 3 jabones, sales de Epsom, jabonera de bambú y bolsita de sisal en caja de regalo.</p>
+<p style="margin:16px 0 0;text-align:center"><a href="${NL_SITE}/producto/set-caprichos/?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=reyes-ultimas&amp;utm_content=caprichos" style="display:inline-block;background:#1D6B50;color:#fff;padding:13px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:16px">Ver Caprichos</a></p>
+</div></div>
+
+<div style="background:#eef3e6;border-radius:14px;padding:16px 18px;margin:0 0 20px">
+<div style="font-weight:700;color:#2f3d22;margin-bottom:6px">🎁 Si es para regalar</div>
+<p style="margin:0 0 6px;font-size:14px">Todos los pedidos van en <strong>caja de regalo</strong>. Al pagar, marca <strong>«¿Es para regalar?»</strong> y escribe tu mensaje: lo imprimimos en una tarjeta y la ponemos en la caja, incluida.</p>
+<p style="margin:0;font-size:14px">👑 Para que llegue antes de Reyes (Península), <strong>pide hasta el miércoles 30 a las 17:00</strong>.</p></div>
+
+<div style="border:2px solid #E0B83A;background:#fffaf0;border-radius:14px;padding:16px 18px;margin:6px 0 20px;text-align:center">
+<div style="font-size:12px;letter-spacing:2px;color:#9a7a14;font-weight:800">¿YA NO TE DA TIEMPO?</div>
+<p style="margin:8px 0 6px">La <strong>tarjeta regalo</strong> te llega al momento por correo y esa persona especial elige a su gusto.</p>
+<p style="margin:10px 0 0"><a href="${NL_SITE}/tarjeta-regalo/?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=reyes-ultimas&amp;utm_content=tarjeta" style="color:#1D6B50;font-weight:700;text-decoration:none">Regalar una tarjeta →</a></p></div>
+
+<p style="color:#1D6B50;font-weight:600;margin-top:24px">Felices Reyes 💚<br>Savia de Alma</p>
+<hr style="border:none;border-top:1px solid #eee"><p style="color:#aaa;font-size:12px">Recibes este correo porque estás suscrito a la newsletter de Savia de Alma. <a href="${unsub}" style="color:#aaa">Darme de baja</a>.</p></div>`;
+  return { subject: 'Últimas unidades para Reyes 🎁', html };
+}
+
 function construirCorreoNavidad(tipo, unsub, ctx) {
   if (tipo === 'nav-mazapan') return construirCorreoMazapan(unsub, ctx);
+  if (tipo === 'nav-reyes-ultimas') return construirCorreoReyesUltimas(unsub);
   if (tipo === 'nav-duo-3') return construirCorreoUltimoAviso(unsub, ctx);
   const d = NAV_DUOS[tipo] || NAV_DUOS['nav-duo-1'];
   const utm = `utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=navidad-${tipo}`;
@@ -3581,7 +3646,7 @@ async function manejarNewsletter(request, env, cors) {
   }
   if (accion === 'prueba_navidad') {
     const to = body.to || env.ORDER_EMAIL_TO;
-    const tipos = body.tipo === 'nav-mazapan' ? ['nav-mazapan'] : NAV_DUOS[body.tipo] ? [body.tipo] : Object.keys(NAV_DUOS);
+    const tipos = body.tipo === 'nav-mazapan' ? ['nav-mazapan'] : body.tipo === 'nav-reyes-ultimas' ? ['nav-reyes-ultimas'] : NAV_DUOS[body.tipo] ? [body.tipo] : Object.keys(NAV_DUOS);
     const ctx = { prods: await cargarCatalogoCompleto(env.PRODUCTS_URL) };
     const token = await nlToken(to, env);
     const res = [];
