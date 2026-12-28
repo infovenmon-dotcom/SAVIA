@@ -2711,6 +2711,8 @@ const ENVIOS_PROGRAMADOS = [
   { id: 'nav-mazapan', cuando: '2026-12-18T10:00:00+01:00', hasta: '2026-12-19T10:00:00+01:00' },
   // Reyes: últimas unidades (mazapán, Ritual de Calma, Raíces y Caprichos). Domingo 27 a las 18:00; caduca el 29 a las 12:00.
   { id: 'nav-reyes-ultimas', cuando: '2026-12-27T18:00:00+01:00', hasta: '2026-12-29T12:00:00+01:00', loteCron: 34 },
+  // Reyes: tarjeta regalo, cuando ya no llega un paquete. Miércoles 30 a las 18:00.
+  { id: 'nav-reyes-tarjeta', cuando: '2026-12-30T18:00:00+01:00', hasta: '2027-01-05T12:00:00+01:00', loteCron: 34 },
 ];
 
 /* ---------- Sorteo Black Friday ----------
@@ -2903,6 +2905,7 @@ async function procesarCola(env, desdeCron = false) {
     try { ctxBF = { prods: await cargarCatalogoCompleto(env.PRODUCTS_URL), cfg: await getConfig(env) }; } catch (e) { console.error('ctx bf-domingo', e); }
   }
   let ctxNav = null;
+  if (job.tpl === 'nav-reyes-tarjeta') ctxNav = {}; // no lleva productos
   if (String(job.tpl).startsWith('nav-duo') || job.tpl === 'nav-mazapan' || job.tpl === 'nav-reyes-ultimas') ctxNav ={ prods: await cargarCatalogoCompleto(env.PRODUCTS_URL) };
   let n = 0;
   /* Campañas con prisa (loteCron): desde el temporizador se mandan tandas más
@@ -3538,7 +3541,25 @@ function construirCorreoReyesUltimas(unsub) {
   return { subject: 'Últimas unidades para Reyes 🎁', html };
 }
 
+/* Reyes · tarjeta regalo. Miércoles 30/12 a las 18:00, cerrado ya el plazo de los paquetes. */
+function construirCorreoReyesTarjeta(unsub) {
+  const url = c => `${NL_SITE}/tarjeta-regalo/?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=reyes-tarjeta&amp;utm_content=${c}`;
+  const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:560px;margin:0 auto;color:#333;line-height:1.6">
+<div style="text-align:center;padding:14px 0 8px"><img src="${NL_SITE}/assets/img/logo-negro.png" alt="Savia de Alma" width="90" style="width:90px;height:auto"></div>
+<div style="background:#1f5c46;color:#fff;text-align:center;padding:13px 14px;border-radius:12px;font-size:16px">💌 Llega a tiempo <strong>hasta el mismo día de Reyes</strong></div>
+<h1 style="text-align:center;font-family:Georgia,serif;font-weight:400;color:#2f3d22;font-size:28px;line-height:1.2;margin:22px 0 12px">¿Te falta un regalo? Este llega en un minuto</h1>
+<p>Los paquetes ya van justos para Reyes. La tarjeta regalo no: la recibes en tu correo en un minuto, en PDF, para imprimir o enviar por WhatsApp.</p>
+<a href="${url('foto')}"><img src="${NL_SITE}/assets/img/correo/tarjeta-regalo-reyes.jpg" alt="Tarjeta regalo de Savia de Alma, ejemplo de 35 €" width="560" style="width:100%;max-width:560px;height:auto;display:block;border-radius:14px"></a>
+<p style="text-align:center;margin:18px 0 6px">Elige <strong>25, 35 o 50 €</strong>, pon su nombre y escribe tu mensaje. Quien la recibe escoge lo que más le guste.</p>
+<p style="margin:16px 0 22px;text-align:center"><a href="${url('boton')}" style="display:inline-block;background:#1f5c46;color:#fff;padding:15px 28px;border-radius:8px;text-decoration:none;font-weight:700;font-size:17px">Regalar una tarjeta</a></p>
+<div style="background:#eef3e6;border-radius:14px;padding:14px 18px;margin:0 0 18px">🗓️ Válida 6 meses en toda la tienda.<br>🎁 Se suma al 3+1 de regalo (no se acumula con otros códigos).<br>💶 Si gasta menos, el saldo que sobra le llega en un código nuevo.<br>🛍️ Si gasta más, solo paga la diferencia.</div>
+<p style="color:#1f5c46;font-weight:600">Felices Reyes 💚<br>Savia de Alma</p>
+<hr style="border:none;border-top:1px solid #eee"><p style="color:#888;font-size:12px">Recibes este correo porque te apuntaste en saviadealma.com. <a href="${unsub}" style="color:#888">Darme de baja</a>.</p></div>`;
+  return { subject: '¿Te falta un regalo de Reyes? Este llega en un minuto 💌', html };
+}
+
 function construirCorreoNavidad(tipo, unsub, ctx) {
+  if (tipo === 'nav-reyes-tarjeta') return construirCorreoReyesTarjeta(unsub);
   if (tipo === 'nav-mazapan') return construirCorreoMazapan(unsub, ctx);
   if (tipo === 'nav-reyes-ultimas') return construirCorreoReyesUltimas(unsub);
   if (tipo === 'nav-duo-3') return construirCorreoUltimoAviso(unsub, ctx);
@@ -3646,7 +3667,7 @@ async function manejarNewsletter(request, env, cors) {
   }
   if (accion === 'prueba_navidad') {
     const to = body.to || env.ORDER_EMAIL_TO;
-    const tipos = body.tipo === 'nav-mazapan' ? ['nav-mazapan'] : body.tipo === 'nav-reyes-ultimas' ? ['nav-reyes-ultimas'] : NAV_DUOS[body.tipo] ? [body.tipo] : Object.keys(NAV_DUOS);
+    const tipos = body.tipo === 'nav-mazapan' ? ['nav-mazapan'] : ['nav-reyes-ultimas', 'nav-reyes-tarjeta'].includes(body.tipo) ? [body.tipo] : NAV_DUOS[body.tipo] ? [body.tipo] : Object.keys(NAV_DUOS);
     const ctx = { prods: await cargarCatalogoCompleto(env.PRODUCTS_URL) };
     const token = await nlToken(to, env);
     const res = [];
