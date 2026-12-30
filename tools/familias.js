@@ -10,10 +10,10 @@ module.exports = [
     ruta: 'champu-solido',
     titulo: 'Champú sólido natural hecho a mano',
     h1: 'Champús sólidos naturales',
-    meta: 'Champús sólidos artesanales hechos a mano en España: sin plástico, sin SLS, veganos y con más de 60 lavados por pastilla. Elige el tuyo según tu cabello.',
+    meta: 'Champús sólidos artesanales hechos a mano en España: sin plástico, veganos y con más de 60 lavados por pastilla. Elige el tuyo según tu cabello.',
     intro: [
       'Un champú sólido es lo mismo que el de bote, pero sin el agua ni el envase de plástico. Cada pastilla de 65 g da para más de 60 lavados, cabe en la palma de la mano y no se derrama en la maleta.',
-      'Los nuestros se elaboran a mano y en frío, en lotes muy pequeños, y se prensan uno a uno en España. La base es SCS, un tensioactivo suave derivado del aceite de coco: no llevan SLS, ni SCI, ni siliconas. Todos son veganos y cruelty free.',
+      'Los nuestros se elaboran a mano y en frío, en lotes muy pequeños, y se prensan uno a uno en España. La base es Sodium Coco-Sulfate (SCS), un limpiador derivado del aceite de coco. No llevan siliconas. Todos son veganos y cruelty free.',
       'Como no llevan agua, no se rompen ni se deshacen: se gastan de forma uniforme hasta quedar finos como una oblea.',
     ],
     elegir: [
@@ -139,7 +139,7 @@ module.exports = [
     intro: [
       'Para depilarte con cuchilla sin espuma en aerosol. Al frotar la pastilla sobre la piel mojada se forma una crema espumosa que ayuda a que la cuchilla deslice.',
       'Las dos llevan aceite de coco, manteca de karité, que hidrata, y manteca de cacao, que ayuda a que la piel no pierda humedad. Así la piel no queda seca después de pasar la cuchilla.',
-      'Se elaboran a mano en España, en frío y una a una, con un 98 % de ingredientes naturales según la norma Cosmos. No llevan SLS ni SCI, son veganas y vienen sin plástico.',
+      'Se elaboran a mano en España, en frío y una a una, con un 98 % de ingredientes naturales según la norma Cosmos. Son veganas y vienen sin plástico.',
     ],
     elegir: [
       'Aloe vera, con aloe canario, si buscas una sensación fresca y calmante después de depilarte.',

@@ -72,9 +72,9 @@ window.SAVIA_DATA = {
     {
       "handle": "champu-cafeina-canela",
       "title": "Champú Sólido Cafeína y Canela",
-      "short": "Anticaída, estimulante, sin sulfatos, vegano, hecho a mano en España",
+      "short": "Anticaída, estimulante, vegano, hecho a mano en España",
       "features": [
-        "Sin sulfatos ni siliconas",
+        "Con limpiador derivado del coco, sin siliconas",
         "Más de 60 usos",
         "Zero waste, sin plástico",
         "Hecho a mano en España",
@@ -105,7 +105,7 @@ window.SAVIA_DATA = {
         "EFECTO ANTICAÍDA: la cafeína estimula el crecimiento y frena la fase de caída.",
         "CANELA PURIFICANTE: limpia los folículos y ayuda a un cuero cabelludo sano.",
         "PELO MÁS FUERTE Y DENSO: indicado para cabello débil o fino.",
-        "92,5% INGREDIENTES NATURALES (Cosmos): sin SLS ni SCI, vegano y sin plástico.",
+        "92,5% INGREDIENTES NATURALES (Cosmos): vegano y sin plástico.",
         "65 g · +60 LAVADOS: elaborado a mano, uno a uno, en España."
       ],
       "exclusiveWeb": false,
@@ -119,15 +119,15 @@ window.SAVIA_DATA = {
         "natural": "92,5% ingredientes naturales (Norma Cosmos)",
         "inci": "Sodium Coco-Sulfate, Cocos nucifera Oil, Aqua, Parfum, Coffea arabica seed Powder, Caffeine, Cinnamomum cassia Bark, Benzyl Benzoate, Cinnamal, Cinnamyl Alcohol, Coumarin, Eugenol.",
         "peso": "65 g · más de 60 lavados",
-        "fabricacion": "Elaborado a mano, uno a uno. Sin SLS ni SCI. Sin plástico (cero residuos). Vegano."
+        "fabricacion": "Elaborado a mano, uno a uno. Sin plástico (cero residuos). Vegano."
       }
     },
     {
       "handle": "champu-indigo-lavanda",
       "title": "Champú Sólido Índigo y Lavanda",
-      "short": "Calmante, anticaspa, cuero cabelludo sensible, sin sulfatos, vegano",
+      "short": "Calmante, anticaspa, cuero cabelludo sensible, vegano",
       "features": [
-        "Sin sulfatos ni siliconas",
+        "Con limpiador derivado del coco, sin siliconas",
         "Más de 60 usos",
         "Zero waste, sin plástico",
         "Hecho a mano en España",
@@ -158,7 +158,7 @@ window.SAVIA_DATA = {
         "MATIZA CANAS Y PELO BLANCO: el índigo natural neutraliza los tonos amarillos.",
         "ACEITE ESENCIAL DE LAVANDA: calma, fortalece el folículo y aporta aroma natural.",
         "BRILLO Y CUIDADO DEL COLOR: apto para uso diario sin resecar el cabello.",
-        "96,5% INGREDIENTES NATURALES (Cosmos): sin SLS ni SCI, vegano y sin plástico.",
+        "96,5% INGREDIENTES NATURALES (Cosmos): vegano y sin plástico.",
         "65 g · +60 LAVADOS: elaborado a mano, uno a uno, en España."
       ],
       "exclusiveWeb": false,
@@ -172,7 +172,7 @@ window.SAVIA_DATA = {
         "natural": "96,5% ingredientes naturales (Norma Cosmos)",
         "inci": "Sodium Coco-Sulfate, Cocos nucifera Oil, Aqua, Lavandula Angustifolia Flower Oil, Parfum, Indigofera Tinctoria Leaf Powder, CI 77007, Alpha-Isomethyl Ionone, Hydroxycitronellal, Limonene, Linalool.",
         "peso": "65 g · más de 60 lavados",
-        "fabricacion": "Elaborado a mano, uno a uno. Sin SLS ni SCI. Sin plástico (cero residuos). Vegano."
+        "fabricacion": "Elaborado a mano, uno a uno. Sin plástico (cero residuos). Vegano."
       }
     },
     {
@@ -180,7 +180,7 @@ window.SAVIA_DATA = {
       "title": "Champú Sólido Cacao",
       "short": "Nutrición intensa, brillo, cabello seco, aroma chocolate, vegano",
       "features": [
-        "Sin sulfatos ni siliconas",
+        "Con limpiador derivado del coco, sin siliconas",
         "Más de 60 usos",
         "Zero waste, sin plástico",
         "Hecho a mano en España",
@@ -211,7 +211,7 @@ window.SAVIA_DATA = {
         "REPARACIÓN PROFUNDA: para cabello seco, dañado o teñido que necesita hidratación extra.",
         "MANTECA DE CACAO Y KARITÉ: aportan suavidad, brillo y flexibilidad como acondicionador.",
         "AROMA A COOKIES: original y goloso, deja el pelo sedoso.",
-        "96,5% INGREDIENTES NATURALES (Cosmos): sin SLS ni SCI, vegano y sin plástico.",
+        "96,5% INGREDIENTES NATURALES (Cosmos): vegano y sin plástico.",
         "65 g · +60 LAVADOS: elaborado a mano, uno a uno, en España."
       ],
       "exclusiveWeb": false,
@@ -225,7 +225,7 @@ window.SAVIA_DATA = {
         "natural": "96,5% ingredientes naturales (Norma Cosmos)",
         "inci": "Sodium Coco-Sulfate, Theobroma cacao seed powder, Aqua, Cocos nucifera Oil, Parfum, Butyrospermum parkii butter, Theobroma cacao seed butter, Cinnamal, Coumarine.",
         "peso": "65 g · más de 60 lavados",
-        "fabricacion": "Elaborado a mano, uno a uno. Sin SLS ni SCI. Sin plástico (cero residuos). Vegano."
+        "fabricacion": "Elaborado a mano, uno a uno. Sin plástico (cero residuos). Vegano."
       }
     },
     {
@@ -233,7 +233,7 @@ window.SAVIA_DATA = {
       "title": "Champú Sólido Betaína y Sal Marina",
       "short": "Suavidad extrema, limpieza suave, uso frecuente, vegano",
       "features": [
-        "Sin sulfatos ni siliconas",
+        "Con limpiador derivado del coco, sin siliconas",
         "Más de 60 usos",
         "Zero waste, sin plástico",
         "Hecho a mano en España",
@@ -263,7 +263,7 @@ window.SAVIA_DATA = {
         "PARA CABELLO GRASO: betaína y sal marina regulan el exceso de grasa del cuero cabelludo.",
         "SENSACIÓN DE LIMPIO MÁS DÍAS: equilibra y permite espaciar los lavados.",
         "AROMA POMELO: fresco y duradero, apto para uso diario.",
-        "96% INGREDIENTES NATURALES (Cosmos): sin SLS ni SCI, vegano y sin plástico.",
+        "96% INGREDIENTES NATURALES (Cosmos): vegano y sin plástico.",
         "65 g · +60 LAVADOS: elaborado a mano, uno a uno, en España."
       ],
       "exclusiveWeb": false,
@@ -277,7 +277,7 @@ window.SAVIA_DATA = {
         "natural": "96% ingredientes naturales (Norma Cosmos)",
         "inci": "Sodium Coco-Sulfate, Cocos nucifera Oil, Cocamidopropyl Betaine, Aqua, Parfum, Sodium Chloride, Amyl Cinnamal, Benzyl Alcohol, Benzyl Salicylate, Citral, Geraniol, Hexyl Cinnamal, Limonene, Linalool, CI 19140.",
         "peso": "65 g · más de 60 lavados",
-        "fabricacion": "Elaborado a mano, uno a uno. Sin SLS ni SCI. Sin plástico (cero residuos). Vegano."
+        "fabricacion": "Elaborado a mano, uno a uno. Sin plástico (cero residuos). Vegano."
       }
     },
     {
@@ -285,7 +285,7 @@ window.SAVIA_DATA = {
       "title": "Champú Sólido Te Matcha",
       "short": "Antioxidante, purificante, cuero cabelludo graso, vegano",
       "features": [
-        "Sin sulfatos ni siliconas",
+        "Con limpiador derivado del coco, sin siliconas",
         "Más de 60 usos",
         "Zero waste, sin plástico",
         "Hecho a mano en España",
@@ -316,7 +316,7 @@ window.SAVIA_DATA = {
         "USO FRECUENTE PARA TODA LA FAMILIA: fórmula suave para cabello normal, ni seco ni graso.",
         "ANTIOXIDANTE NATURAL: el te verde ayuda a proteger del envejecimiento y la agresión externa.",
         "HIDRATA CON ACEITE DE COCO: limpia y cuida el cabello sin resecarlo.",
-        "94,5% INGREDIENTES NATURALES (Cosmos): sin SLS ni SCI, vegano y sin plástico.",
+        "94,5% INGREDIENTES NATURALES (Cosmos): vegano y sin plástico.",
         "65 g · +60 LAVADOS: elaborado a mano, uno a uno, en España."
       ],
       "exclusiveWeb": false,
@@ -330,7 +330,7 @@ window.SAVIA_DATA = {
         "natural": "94,5% ingredientes naturales (Norma Cosmos)",
         "inci": "Sodium Coco-Sulfate, Cocos nucifera Oil, Aqua, Camellia Sinensis Leaf Extract, Parfum, Geraniol, Hexyl Cinnamal, Limonene, Linalool, CI 74160, CI 21100.",
         "peso": "65 g · más de 60 lavados",
-        "fabricacion": "Elaborado a mano, uno a uno. Sin SLS ni SCI. Sin plástico (cero residuos). Vegano."
+        "fabricacion": "Elaborado a mano, uno a uno. Sin plástico (cero residuos). Vegano."
       }
     },
     {
@@ -338,7 +338,7 @@ window.SAVIA_DATA = {
       "title": "Champú Sólido Cebolla Roja y Arcilla",
       "short": "Anticaída, estimula el crecimiento, control de sebo, vegano",
       "features": [
-        "Sin sulfatos ni siliconas",
+        "Con limpiador derivado del coco, sin siliconas",
         "Más de 60 usos",
         "Zero waste, sin plástico",
         "Hecho a mano en España",
@@ -369,7 +369,7 @@ window.SAVIA_DATA = {
         "EFECTO CRECIMIENTO: extracto de cebolla rico en azufre y quercetina que estimula el folículo.",
         "ANTICAÍDA Y FORTALECEDOR: mejora la circulación del cuero cabelludo y da fuerza al cabello.",
         "ARCILLA ROJA PURIFICANTE: limpieza profunda del cuero cabelludo sin resecar.",
-        "98% INGREDIENTES NATURALES (Cosmos): sin SLS ni SCI, vegano y sin plástico.",
+        "98% INGREDIENTES NATURALES (Cosmos): vegano y sin plástico.",
         "65 g · +60 LAVADOS: elaborado a mano, uno a uno, en España."
       ],
       "exclusiveWeb": false,
@@ -383,15 +383,15 @@ window.SAVIA_DATA = {
         "natural": "98% ingredientes naturales (Norma Cosmos)",
         "inci": "Sodium Coco-Sulfate, Cocos nucifera Oil, Aqua, Allium cepa bulb Extract, Parfum, Illite, Limonene.",
         "peso": "65 g · más de 60 lavados",
-        "fabricacion": "Elaborado a mano, uno a uno. Sin SLS ni SCI. Sin plástico (cero residuos). Vegano."
+        "fabricacion": "Elaborado a mano, uno a uno. Sin plástico (cero residuos). Vegano."
       }
     },
     {
       "handle": "champu-avena-almendra",
       "title": "Champú Sólido Avena y Almendra",
-      "short": "Cuero cabelludo sensible, sin sulfatos, suavizante, vegano",
+      "short": "Cuero cabelludo sensible, suavizante, vegano",
       "features": [
-        "Sin sulfatos ni siliconas",
+        "Con limpiador derivado del coco, sin siliconas",
         "Más de 60 usos",
         "Zero waste, sin plástico",
         "Hecho a mano en España",
@@ -422,7 +422,7 @@ window.SAVIA_DATA = {
         "PARA PELO RIZADO: define el rizo y le aporta movimiento y flexibilidad.",
         "EXTRACTO DE AVENA: emoliente y suavizante natural, calma e hidrata.",
         "ACEITE DE ALMENDRA: nutre, refuerza la fibra capilar y da brillo.",
-        "INGREDIENTES NATURALES (Cosmos): sin SLS ni SCI, vegano y sin plástico.",
+        "INGREDIENTES NATURALES (Cosmos): vegano y sin plástico.",
         "65 g · +60 LAVADOS: elaborado a mano, uno a uno, en España."
       ],
       "exclusiveWeb": false,
@@ -436,7 +436,7 @@ window.SAVIA_DATA = {
         "natural": "Ingredientes naturales (Norma Cosmos)",
         "inci": "Sodium Coco-Sulfate, Cocos nucifera Oil, Aqua, Kaolin, Illite, Avena Sativa Kernel Extract, Prunus Amygdalus Dulcis Oil, Parfum, Citronellol, Alpha-Isomethyl Ionone, Hexyl Cinnamal, Limonene, Linalool.",
         "peso": "65 g · más de 60 lavados",
-        "fabricacion": "Elaborado a mano, uno a uno. Sin SLS ni SCI. Sin plástico (cero residuos). Vegano."
+        "fabricacion": "Elaborado a mano, uno a uno. Sin plástico (cero residuos). Vegano."
       }
     },
     {
@@ -444,7 +444,7 @@ window.SAVIA_DATA = {
       "title": "Champú Sólido Romero y Quina",
       "short": "Crecimiento capilar, anticaspa, anticaída, vegano",
       "features": [
-        "Sin sulfatos ni siliconas",
+        "Con limpiador derivado del coco, sin siliconas",
         "Más de 60 usos",
         "Zero waste, sin plástico",
         "Hecho a mano en España",
@@ -475,7 +475,7 @@ window.SAVIA_DATA = {
         "VOLUMEN Y CUERPO: ideal para cabello fino, lacio y sin volumen.",
         "ROMERO + QUINA (RONQUINA): tónico natural anticaída que densifica la fibra capilar.",
         "REGULA LA GRASA: arcilla astringente que activa la circulación del folículo.",
-        "98% INGREDIENTES NATURALES (Cosmos): sin SLS ni SCI, vegano y sin plástico.",
+        "98% INGREDIENTES NATURALES (Cosmos): vegano y sin plástico.",
         "65 g · +60 LAVADOS: elaborado a mano, uno a uno, en España."
       ],
       "exclusiveWeb": false,
@@ -489,7 +489,7 @@ window.SAVIA_DATA = {
         "natural": "98% ingredientes naturales (Norma Cosmos)",
         "inci": "Sodium Coco-Sulfate, Cocos nucifera Oil, Aqua, Cinchona calisaya bark Extract, Rosmarinus officinalis leaf Extract, Illite, Kaolin, Alcohol Denat, Parfum, Benzyl Benzoate, Cinnamal, Citral, Citronellol, Coumarin, Eugenol, Farnesol, Alpha-Isomethyl Ionone, Geraniol, Hydroxycitronellal, Isoeugenol, Limonene, Linalool.",
         "peso": "65 g · más de 60 lavados",
-        "fabricacion": "Elaborado a mano, uno a uno. Sin SLS ni SCI. Sin plástico (cero residuos). Vegano."
+        "fabricacion": "Elaborado a mano, uno a uno. Sin plástico (cero residuos). Vegano."
       }
     },
     {
@@ -497,7 +497,7 @@ window.SAVIA_DATA = {
       "title": "Champú Sólido Cade de Enebro",
       "short": "Anticaspa, dermatitis, psoriasis capilar, vegano",
       "features": [
-        "Sin sulfatos ni siliconas",
+        "Con limpiador derivado del coco, sin siliconas",
         "Más de 60 usos",
         "Zero waste, sin plástico",
         "Hecho a mano en España",
@@ -529,7 +529,7 @@ window.SAVIA_DATA = {
         "ALIVIA CASPA, PSORIASIS Y ECCEMAS: aceite de cade de enebro (brea) sobre cuero cabelludo sensible.",
         "CALMA EL PICOR: propiedades antisépticas, antieccemáticas y fungicidas.",
         "DESCAMANTE NATURAL: ayuda a eliminar la caspa y a que no vuelva a formarse.",
-        "92,5% INGREDIENTES NATURALES (Cosmos): sin SLS ni SCI, vegano y sin plástico.",
+        "92,5% INGREDIENTES NATURALES (Cosmos): vegano y sin plástico.",
         "65 g · +60 LAVADOS: elaborado a mano, uno a uno, en España."
       ],
       "exclusiveWeb": false,
@@ -543,18 +543,18 @@ window.SAVIA_DATA = {
         "natural": "92,5% ingredientes naturales (Norma Cosmos)",
         "inci": "Sodium Coco-Sulfate, Cocos nucifera Oil, Aqua, Juniperus oxycedrus Wood Oil.",
         "peso": "65 g · más de 60 lavados",
-        "fabricacion": "Elaborado a mano, uno a uno. Sin SLS ni SCI. Sin plástico (cero residuos). Vegano."
+        "fabricacion": "Elaborado a mano, uno a uno. Sin plástico (cero residuos). Vegano."
       }
     },
     {
       "handle": "champu-barba-carbon",
       "title": "Champú Sólido para Barba - Carbón Activo",
-      "short": "Limpieza detox, neutraliza olores, sin sulfatos, vegano, exclusivo web",
+      "short": "Limpieza detox, neutraliza olores, vegano, exclusivo web",
       "features": [
         "Carbón activo - limpieza detox profunda",
         "Aceite de coco - nutre y suaviza la barba",
         "Más de 60 usos, sin plástico, 65g",
-        "Sin sulfatos, sin parabenos, vegano, cruelty free",
+        "Sin parabenos, vegano, cruelty free",
         "Exclusivo web - hecho a mano en España"
       ],
       "tags": [
@@ -583,7 +583,7 @@ window.SAVIA_DATA = {
         "CAPTURA y neutraliza el mal olor del pelo sin enmascararlo.",
         "CARBÓN activado desintoxicante que regula el exceso de grasa.",
         "IDEAL para barba y cabello, con aroma a eucalipto refrescante.",
-        "VEGANO y sostenible, sin SLS ni SCI, cero residuos plásticos.",
+        "VEGANO y sostenible, cero residuos plásticos.",
         "DURA más de 60 lavados, elaborado a mano en frío."
       ],
       "exclusiveWeb": true,
@@ -1709,7 +1709,7 @@ window.SAVIA_DATA = {
         "HIDRATA y nutre la piel con aceite de pepita de uva.",
         "FACILITA el deslizar de la cuchilla con una crema espumosa.",
         "PROTEGE con manteca de karité y cacao, reduciendo la sequedad.",
-        "VEGANA, 98% ingredientes naturales, sin SLS ni SCI.",
+        "VEGANA, 98% ingredientes naturales.",
         "SÓLIDA y cero residuos, con aroma a frutos rojos."
       ],
       "exclusiveWeb": true,
@@ -1761,7 +1761,7 @@ window.SAVIA_DATA = {
         "HIDRATA y calma la piel tras el rasurado con aloe vera canario.",
         "FACILITA el deslizar de la cuchilla con una crema espumosa.",
         "NUTRE con manteca de karité y cacao, protegiendo la piel.",
-        "VEGANA, 98% ingredientes naturales, sin SLS ni SCI.",
+        "VEGANA, 98% ingredientes naturales.",
         "SÓLIDA y cero residuos, elaborada a mano una a una."
       ],
       "exclusiveWeb": true,
@@ -2231,7 +2231,7 @@ window.SAVIA_DATA = {
         "REGENERA la piel y estimula la producción natural de colágeno.",
         "ANTIARRUGAS natural, rico en vitaminas C y E antioxidantes.",
         "IDEAL para piel seca o madura, unifica el tono.",
-        "PH semejante al de la piel, sin SCI ni SLS.",
+        "PH semejante al de la piel.",
         "ECOLÓGICO y sólido, dura más de 100 usos, hecho en España."
       ],
       "exclusiveWeb": false,
@@ -2279,7 +2279,7 @@ window.SAVIA_DATA = {
       "bullets": [
         "HIDRATA y calma la piel gracias al aloe vera.",
         "AROMA a pepino relajante que convierte la limpieza en un ritual.",
-        "PH semejante al de la piel, sin SCI ni SLS.",
+        "PH semejante al de la piel.",
         "ECOLÓGICO y sólido, alternativa sin envase plástico.",
         "DURA más de 100 usos, elaborado a mano en España."
       ],
@@ -2305,7 +2305,7 @@ window.SAVIA_DATA = {
         "Espuma cremosa de larga duración",
         "Más de 60 usos, sin plástico, 90g",
         "Vegano, cruelty free, hecho a mano en España",
-        "Sin SLS ni SCI, apto uso diario"
+        "Apto para uso diario"
       ],
       "tags": [
         "espuma afeitar",
@@ -2336,7 +2336,7 @@ window.SAVIA_DATA = {
       ],
       "exclusiveWeb": false,
       "bestSeller": true,
-      "descripcion": "El aceite de avellana nutre y suaviza la piel mientras genera una espuma cremosa de larga duración que facilita un apurado sin irritación. Sin SLS ni SCI.",
+      "descripcion": "El aceite de avellana nutre y suaviza la piel mientras genera una espuma cremosa de larga duración que facilita un apurado sin irritación.",
       "indicado": "Ideal para un afeitado apurado y cómodo, también en pieles sensibles. Uso diario.",
       "modoUso": "Frota la pastilla sobre la zona humeda hasta generar espuma (o emulsiónala con brocha). Aféitate y aclara. Conserva en seco entre usos.",
       "lema": "Un afeitado cremoso, sin plástico y sin irritación.",
@@ -2499,7 +2499,7 @@ window.SAVIA_DATA = {
         "EXFOLIA Y RENUEVA: el café arábica y el ácido cítrico arrastran las células muertas y dejan la piel más lisa y luminosa, sin microplásticos ni granos sintéticos.",
         "NUTRE MIENTRAS EXFOLIA: la manteca de karité, el aceite de coco y la vitamina E (antioxidante) hidratan a la vez; la piel queda suave y no necesita crema después.",
         "PARA TUS ZONAS MÁS ÁSPERAS: ideal en codos, talones, rodillas y pies, y suave en escote y cuello. Ayuda a regular el pH de la piel.",
-        "98,5% NATURAL (Cosmos) · VEGANO · SIN COLORANTES: sin SLS ni SCI; un tensoactivo suave derivado del coco hace una ligera espuma fácil de aclarar.",
+        "98,5% NATURAL (Cosmos) · VEGANO · SIN COLORANTES: un tensoactivo suave derivado del coco hace una ligera espuma fácil de aclarar.",
         "ZERO WASTE · HECHO A MANO EN ESPAÑA: pastilla sólida sin plástico ni packaging, elaborada artesanalmente en pequeños lotes. Aroma a café energizante."
       ],
       "exclusiveWeb": true,
@@ -2513,7 +2513,7 @@ window.SAVIA_DATA = {
         "natural": "98,5% ingredientes naturales (Norma Cosmos)",
         "inci": "Sodium Coco-Sulfate, Citric Acid, Cocos nucifera Oil, Butyrospermum parkii Butter, Coffea arabica Seed Powder, Tocopherol (Vitamina E).",
         "peso": "~75 g",
-        "fabricacion": "Elaborado a mano en España. Sin SLS ni SCI. Sin plástico (cero residuos). Vegano."
+        "fabricacion": "Elaborado a mano en España. Sin plástico (cero residuos). Vegano."
       }
     },
     {
@@ -2549,7 +2549,7 @@ window.SAVIA_DATA = {
         "EXFOLIACIÓN SUAVE QUE ILUMINA: la zanahoria y el lino renuevan la piel con delicadeza y le aportan luminosidad.",
         "NUTRE Y SUAVIZA: manteca de karité y aceite de coco hidratan mientras exfolias; la piel queda suave sin crema después.",
         "APTO PARA TODO TIPO DE PIEL: exfoliación delicada, también para pieles sensibles. Ayuda a regular el pH.",
-        "98,5% NATURAL (Cosmos) · VEGANO · SIN COLORANTES: sin SLS ni SCI, sin plástico ni packaging.",
+        "98,5% NATURAL (Cosmos) · VEGANO · SIN COLORANTES: sin plástico ni packaging.",
         "HECHO A MANO EN ESPAÑA: elaborado artesanalmente en pequeños lotes."
       ],
       "exclusiveWeb": true,
@@ -2563,7 +2563,7 @@ window.SAVIA_DATA = {
         "natural": "98,5% ingredientes naturales (Norma Cosmos)",
         "inci": "Sodium Coco-Sulfate, Citric Acid, Cocos nucifera Oil, Butyrospermum parkii Butter, Daucus carota Extract, Linum usitatissimum Seed.",
         "peso": "~75 g",
-        "fabricacion": "Elaborado a mano en España. Sin SLS ni SCI. Sin plástico (cero residuos). Vegano."
+        "fabricacion": "Elaborado a mano en España. Sin plástico (cero residuos). Vegano."
       }
     },
     {

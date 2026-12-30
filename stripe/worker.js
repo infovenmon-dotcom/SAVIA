@@ -2240,7 +2240,7 @@ const NL_MINIGUIAS = [
   { t: '¿Cómo elegir tu champú sólido?', x: 'El primer paso es conocer tu cabello y tu cuero cabelludo, porque no todos necesitan lo mismo:<br><br>• <strong>Graso:</strong> fórmulas purificantes (arcilla, carbón, cafeína).<br>• <strong>Seco o apagado:</strong> mejor nutritivas e hidratantes (coco, cacao, karité).<br>• <strong>Con caspa o sensible:</strong> opciones suaves y calmantes.<br>• <strong>Sin volumen:</strong> fórmulas ligeras que no apelmazan.<br><br>Ante la duda, empieza por uno suave y observa cómo responde tu pelo durante un par de semanas: la piel y el cabello necesitan un tiempo de adaptación al cambio.' },
   { t: '¿Cómo conservar un jabón sólido para que dure más?', x: 'Un jabón bien cuidado puede durarte semanas más, y el secreto es uno solo: que se seque entre usos.<br><br>• Guárdalo en una <strong>jabonera con drenaje</strong>, nunca en un plato donde se acumule el agua.<br>• Colócalo <strong>lejos del chorro directo</strong> de la ducha.<br>• Si tienes varios, ve <strong>alternándolos</strong>: descansados aguantan más.<br><br>El agua estancada es lo único que de verdad “se come” un jabón natural.' },
   { t: '¿Por qué los cosméticos sólidos duran más?', x: 'Puede sorprender, pero una pastilla suele rendir tanto o más que un bote grande. El motivo es sencillo:<br><br>• Va <strong>concentrada y sin agua añadida</strong>: casi todo lo que compras es producto útil.<br>• En un champú o gel líquido, buena parte del envase es <strong>agua</strong>.<br>• Al usar poca cantidad en cada lavado, cunde muchísimo.<br><br>Menos envase, menos transporte y menos desperdicio… y más lavados por producto.' },
-  { t: 'Sulfatos y tensioactivos suaves', x: 'Los tensioactivos son los ingredientes que limpian: atrapan la grasa y la suciedad para que el agua se las lleve. Pero no todos son iguales:<br><br>• Los <strong>sulfatos fuertes</strong> limpian mucho, pero pueden resecar y sensibilizar.<br>• Los <strong>tensioactivos suaves</strong> limpian respetando mejor la barrera de la piel y del cuero cabelludo.<br><br>Por eso elegimos fórmulas amables: limpian de sobra sin dejar esa sensación de tirantez.' },
+  { t: '¿Qué es lo que limpia en un champú sólido?', x: 'Los tensioactivos son los ingredientes que limpian: atrapan la grasa y la suciedad para que el agua se las lleve. En nuestros champús sólidos:<br><br>• El que limpia es el <strong>Sodium Coco-Sulfate</strong>, un sulfato que se obtiene del aceite de coco.<br>• Lo acompañan <strong>aceites y extractos vegetales</strong>, distintos según el tipo de cabello.<br><br>Tienes la lista completa de ingredientes en la ficha de cada producto. Y si evitas alguno en concreto, escríbenos y te ayudamos a elegir.' },
   { t: '¿Cómo empezar en la cosmética sólida?', x: 'Pasar a sólido es más fácil de lo que parece. Un buen orden para no agobiarte:<br><br>• Empieza por <strong>un solo producto</strong> (el champú o el jabón de manos suelen ser la mejor puerta de entrada).<br>• Dale <strong>un par de semanas</strong> de adaptación a tu piel o cabello.<br>• Cuando le cojas el punto, ve <strong>sumando</strong> otros: acondicionador, desodorante, facial…<br><br>No hace falta cambiarlo todo de golpe. Cada pequeño paso ya suma.' },
 ];
 
@@ -3214,7 +3214,7 @@ const NAV_PROPS = {
       '<strong>Café en polvo:</strong> favorece un crecimiento más sano.',
       '<strong>Canela:</strong> rica en vitamina C, tiamina y niacina. Purifica, limpia a fondo los folículos y ayuda a regular el pH del cuero cabelludo.',
       '<strong>Aroma especiado a canela</strong>, cálido y muy de invierno.',
-      '92,5 % de ingredientes naturales (norma Cosmos), sin SLS ni SCI, vegano y sin plástico.',
+      '92,5 % de ingredientes naturales (norma Cosmos), vegano y sin plástico.',
     ],
     truco: 'Termina con un aclarado de agua templada o fría: el poro del pelo se cierra y se estimula el riego del cuero cabelludo.',
   },
@@ -3249,7 +3249,7 @@ const NAV_PROPS = {
       '<strong>Extracto de avena:</strong> emoliente y suavizante natural, hidratante y calmante para el cuero cabelludo.',
       '<strong>Más grosor:</strong> el omega 3 de la avena hace más resistente el folículo.',
       '<strong>Rizos suaves, flexibles y con movimiento</strong>, sin apelmazar.',
-      'Aroma a hoja de higuera. Sin SLS ni SCI, vegano y sin plástico.',
+      'Aroma a hoja de higuera. Vegano y sin plástico.',
     ],
   },
   'acondicionador-almendra': {
@@ -3282,7 +3282,7 @@ const NAV_PROPS = {
       '<strong>Manteca de karité:</strong> hidrata y repara la fibra de raíz a puntas.',
       '<strong>Actúa como un suave acondicionador:</strong> suavidad, brillo y flexibilidad.',
       '<strong>Previene el pelo quebradizo</strong> y deja la melena sedosa.',
-      'Aroma a cookies: el más goloso de la casa. 96,5 % de ingredientes naturales (norma Cosmos), sin SLS ni SCI y vegano.',
+      'Aroma a cookies: el más goloso de la casa. 96,5 % de ingredientes naturales (norma Cosmos) y vegano.',
     ],
   },
   'acondicionador-aguacate': {

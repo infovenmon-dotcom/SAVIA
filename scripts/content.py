@@ -213,7 +213,7 @@ CONTENT = {
 
     # ---------------- AFEITADO ----------------
     "espuma-afeitar-avellana": {
-        "descripcion": "El aceite de avellana nutre y suaviza la piel mientras genera una espuma cremosa de larga duracion que facilita un apurado sin irritacion. Sin SLS ni SCI.",
+        "descripcion": "El aceite de avellana nutre y suaviza la piel mientras genera una espuma cremosa de larga duracion que facilita un apurado sin irritacion.",
         "indicado": "Ideal para un afeitado apurado y comodo, tambien en pieles sensibles. Uso diario.",
         "modoUso": "Frota la pastilla sobre la zona humeda hasta generar espuma (o emulsionala con brocha). Afeitate y aclara. Conserva en seco entre usos.",
         "lema": "Un afeitado cremoso, sin plastico y sin irritacion.",

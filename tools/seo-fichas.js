@@ -9,13 +9,13 @@ const CIERRE_ACC = 'Envío incluido desde 20 €.';
 
 const SEO = {
   // ---------- Champús ----------
-  'champu-cafeina-canela': ['Champú sólido anticaída de cafeína y canela · Cabello fino · 65 g', 'Champú sólido anticaída de cafeína y canela para cabello fino o sin vida. Estimulante, sin sulfatos. 65 g ≈ 60 lavados.'],
+  'champu-cafeina-canela': ['Champú sólido anticaída de cafeína y canela · Cabello fino · 65 g', 'Champú sólido anticaída de cafeína y canela para cabello fino o sin vida. Estimulante. 65 g ≈ 60 lavados.'],
   'champu-indigo-lavanda': ['Champú sólido para canas: índigo y lavanda', 'Champú sólido matizador para canas y pelo rubio, con índigo y lavanda. Más de 60 lavados por pastilla, sin plástico. 3+1 de regalo.', 'tal'],
   'champu-cacao': ['Champú sólido de cacao para pelo seco', 'Champú sólido de cacao para pelo seco o castigado por el sol y las planchas. Brillo y aroma a chocolate. 65 g, sin plástico. 3+1 de regalo.', 'tal'],
   'champu-betaina-sal': ['Champú sólido con sal marina, pelo graso', 'Champú sólido con sal marina y betaína para pelo graso o sin volumen. Suave para lavar a menudo. 65 g, sin plástico. 3+1 de regalo.', 'tal'],
   'champu-te-matcha': ['Champú sólido de té matcha · Uso diario y cuero cabelludo graso · 65 g', 'Champú sólido de té matcha para uso diario, todo tipo de cabello y cuero cabelludo graso. Antioxidante y purificante. 65 g.'],
   'champu-cebolla-arcilla': ['Champú sólido de cebolla roja y arcilla · Densidad y exceso de sebo · 65 g', 'Champú sólido de cebolla roja y arcilla para dar densidad y equilibrar el cuero cabelludo con exceso de sebo. 65 g.'],
-  'champu-avena-almendra': ['Champú sólido de avena y almendra · Cabello rizado o seco · 65 g', 'Champú sólido de avena y almendra para cabello rizado, ondulado o seco y cuero cabelludo sensible. Sin sulfatos. 65 g.'],
+  'champu-avena-almendra': ['Champú sólido de avena y almendra · Cabello rizado o seco · 65 g', 'Champú sólido de avena y almendra para cabello rizado, ondulado o seco y cuero cabelludo sensible. 65 g.'],
   'champu-romero-quina': ['Champú sólido de romero y quina · Anticaída y anticaspa · 65 g', 'Champú sólido de romero y quina, anticaída y anticaspa, para cabello fino o quebradizo. Favorece el crecimiento. 65 g.'],
   'champu-cade-enebro': ['Champú sólido de cade de enebro · Cuero cabelludo sensible y caspa · 65 g', 'Champú sólido de cade de enebro para cuero cabelludo sensible o con caspa. Fórmula vegetal, aroma ahumado. 65 g.'],
   'champu-barba-carbon': ['Champú sólido para barba con carbón', 'Champú sólido para barba con carbón activo: limpia a fondo y neutraliza el olor a humo y comida. 65 g, sin plástico. 3+1 de regalo.', 'tal'],

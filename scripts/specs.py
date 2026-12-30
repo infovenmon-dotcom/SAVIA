@@ -9,7 +9,7 @@ peso y nº de usos. Datos disponibles para los champus solidos.
 # Datos genericos de la gama de champus solidos.
 GENERICO_CHAMPU = {
     "peso": "65 g · mas de 60 lavados",
-    "fabricacion": "Elaborado a mano, uno a uno. Sin SLS ni SCI. Sin plastico (cero residuos). Vegano.",
+    "fabricacion": "Elaborado a mano, uno a uno. Sin plastico (cero residuos). Vegano.",
 }
 
 SPECS = {
