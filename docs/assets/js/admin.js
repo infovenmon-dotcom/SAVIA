@@ -1482,6 +1482,7 @@ html,body{width:100mm;height:150mm;background:#fff;color:#111}
 .msg span{display:block}
 .de{font-family:'Great Vibes',cursive;font-size:22pt;line-height:1.15;margin-top:4mm}
 .pie{width:22mm;border-top:.6px solid #111;margin-top:4mm}
+.solo{flex:1 1 auto;display:flex;align-items:center;justify-content:center;width:100%;margin:0;padding:0 2mm;font-size:34pt;line-height:1.2;text-wrap:balance}
 .ayuda{position:fixed;top:8px;left:8px;font:12px sans-serif;background:#fffbe6;border:1px solid #e6d58a;padding:6px 8px;border-radius:6px}
 @media print{.ayuda{display:none}}
 </style></head><body>
@@ -1489,16 +1490,18 @@ html,body{width:100mm;height:150mm;background:#fff;color:#111}
 <div class="t"><div class="b1"></div><div class="b2"></div><div class="in">
 <div class="marca">Savia de Alma</div>
 <div class="div"><i></i><b></b><i></i></div>
-${n.para ? `<div class="para">${e(n.para)}</div>` : ''}
-<div class="msg" id="msg"><span>${e(n.msg)}</span></div>
+${n.para ? `<div class="para${n.msg ? '' : ' solo'}">${e(n.para)}</div>` : ''}
+${n.msg || !n.para ? `<div class="msg" id="msg"><span>${e(n.msg)}</span></div>` : ''}
 <div class="de">${n.de ? 'Con cariño,<br>' + e(n.de) : 'Con cariño'}</div>
 <div class="pie"></div>
 </div></div>
 <script>
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){
-  var box=document.getElementById('msg'), sp=box.firstChild, fs=15;
+  // Sin mensaje (solo encabezado) no hay nada que ajustar: va centrado en grande.
+  var box=document.getElementById('msg');
+  if(box){var sp=box.firstChild, fs=15;
   sp.style.fontSize=fs+'pt';
-  while((sp.scrollHeight>box.clientHeight) && fs>8){fs-=.5;sp.style.fontSize=fs+'pt';}
+  while((sp.scrollHeight>box.clientHeight) && fs>8){fs-=.5;sp.style.fontSize=fs+'pt';}}
   setTimeout(function(){window.print();},300);
 });
 <\/script></body></html>`;

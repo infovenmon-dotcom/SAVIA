@@ -210,6 +210,9 @@ const Carrito = {
     catch { this.items = {}; }
     try { this.codigo = JSON.parse(localStorage.getItem(COD_KEY)) || null; }
     catch { this.codigo = null; }
+    // Al volver de un pago correcto se olvida el código: el 10 % de bienvenida es
+    // para la primera compra y, guardado, se volvía a aplicar solo en la siguiente.
+    if (/[?&]pago=ok(&|$)/.test(location.search)) { this.codigo = null; this.guardarCodigo(); }
   },
   guardar() {
     // Con el almacenamiento bloqueado (Safari con cookies bloqueadas, algunos
